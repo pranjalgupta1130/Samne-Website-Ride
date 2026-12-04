@@ -117,6 +117,16 @@
   }
 }
 
+/* Metric Value Transition */
+.metric-value {
+  transition: opacity 160ms ease, transform 160ms var(--ease-out);
+}
+
+.numbers-panel.updating .metric-value {
+  opacity: 0.25;
+  transform: translateY(3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .wizard-svg,
@@ -134,7 +144,10 @@
   .btn-whatsapp-icon,
   .wa-fab,
   .btn-linkedin-in,
-  .cabin-photo-wrap img {
+  .cabin-photo-wrap img,
+  .tier-btn,
+  .metric-value,
+  .btn-chat {
     transition: none !important;
   }
 }

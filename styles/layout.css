@@ -60,7 +60,7 @@ body {
   background: #0d0d0d;
   border: 1px solid rgba(249, 212, 71, 0.38);
   color: var(--gold);
-  text-decoration: none;
+  cursor: pointer;
   transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
 }
 
@@ -113,7 +113,8 @@ h1 .gold {
 .btn-whatsapp-icon:focus-visible,
 .wa-fab:focus-visible,
 .btn-linkedin-in:focus-visible,
-.footer-email:focus-visible {
+.tier-btn:focus-visible,
+.btn-chat:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
@@ -121,7 +122,7 @@ h1 .gold {
 .wizard-tap-note {
   margin-top: 4px;
   font-size: 0.76rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-muted);
   transition: color 180ms ease;
 }
@@ -130,7 +131,7 @@ h1 .gold {
   color: var(--gold);
 }
 
-/* Cosmic Update Highlight Block (Clean Editorial Card) */
+/* Cosmic Update Highlight Block */
 .cosmic-box {
   background: #0d0d0d;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -142,7 +143,7 @@ h1 .gold {
 
 .section-kicker {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
@@ -161,9 +162,9 @@ h1 .gold {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--hairline);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   line-height: 1.45;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--gold);
 }
 
@@ -190,7 +191,7 @@ h1 .gold {
   background: var(--gold);
   color: #000000;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -231,8 +232,8 @@ h1 .gold {
 }
 
 .samne-section h2 {
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.24rem;
+  font-weight: 600;
   color: var(--gold);
 }
 
@@ -240,16 +241,17 @@ h1 .gold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
+  border: none;
   background: #0A66C2;
   color: #FFFFFF;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 1.08rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
-  text-decoration: none;
+  cursor: pointer;
   flex-shrink: 0;
   transition: transform 180ms var(--ease-out), filter 180ms ease;
 }
@@ -262,26 +264,29 @@ h1 .gold {
 .samne-explain {
   font-size: 0.95rem;
   line-height: 1.56;
+  font-weight: 400;
   color: var(--ink-primary);
 }
 
 .samne-explain strong {
   color: var(--gold);
+  font-weight: 600;
 }
 
-.samne-explain + .samne-explain {
+.samne-explain+.samne-explain {
   margin-top: 10px;
   color: var(--ink-muted);
 }
 
-/* Inside-Cabin Auto Photo ("Say Hi to Samne!") */
+/* Real Auto Driver Photo ("Say Hi to Samne!") */
 .cabin-showcase {
-  padding: 24px 0 6px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .cabin-showcase h3 {
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-size: 1.04rem;
+  font-weight: 600;
   color: var(--gold);
   margin-bottom: 12px;
 }
@@ -304,24 +309,178 @@ h1 .gold {
   transform: scale(1.02);
 }
 
-.callout-overlay {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  pointer-events: none;
+/* Advertiser / Run-Your-Ad Section */
+.advertiser-section {
+  padding: 26px 0 6px;
 }
 
-.callout-label {
+.advertiser-section h2 {
+  font-size: 1.26rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.advertiser-lead {
+  font-size: 0.93rem;
+  line-height: 1.52;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.value-list {
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  margin-bottom: 24px;
+}
+
+.value-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: start;
+}
+
+.value-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gold);
+  padding-top: 2px;
+}
+
+.value-title {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 3px;
+}
+
+.value-desc {
+  font-size: 0.86rem;
+  line-height: 1.46;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* THE NUMBERS Tier Switcher */
+.numbers-block h3 {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.tier-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tier-btn {
+  min-height: 44px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+  background: #0a0a0a;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.tier-btn:hover {
+  color: var(--ink-primary);
+  border-color: rgba(249, 212, 71, 0.4);
+}
+
+.tier-btn[aria-pressed="true"] {
   background: var(--gold);
   color: #000000;
-  font-size: 0.8rem;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.numbers-panel {
+  background: #0d0d0d;
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 6px 16px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+.metric-value {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metric-label {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--ink-primary);
+  text-align: right;
+}
+
+/* Brand Inquiry Line */
+.inquiry-band {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inquiry-prompt {
+  font-size: 0.94rem;
+  line-height: 1.48;
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.btn-chat {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
+}
+
+.btn-chat:hover {
+  background: var(--gold);
+  color: #000000;
+  transform: translateY(-1px);
 }
 
 /* Footer With Emails & Copyright */
@@ -347,12 +506,7 @@ h1 .gold {
 
 .footer-email {
   color: var(--gold);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.footer-email:hover {
-  text-decoration: underline;
+  font-weight: 400;
 }
 
 .footer-copy {
@@ -369,12 +523,13 @@ h1 .gold {
   width: 52px;
   height: 52px;
   border-radius: 50%;
+  border: none;
   background: #25D366;
   color: #000000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
   transition: transform 180ms var(--ease-out);
 }
