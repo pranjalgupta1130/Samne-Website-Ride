@@ -1,0 +1,11 @@
+:root {
+  --bg-ground: #000000;
+  --bg-elevated: #0d0d0d;
+  --gold: #f9d447;
+  --gold-bright: #ffe169;
+  --gold-glow: rgba(249, 212, 71, 0.34);
+  --ink-primary: #f5f5f5;
+  --ink-muted: #a6a6a6;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

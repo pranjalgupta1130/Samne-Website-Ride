@@ -1,0 +1,140 @@
+/* Restrained Editorial Entry */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideUp 520ms var(--ease-out) forwards;
+}
+
+.reveal-1 { animation-delay: 30ms; }
+.reveal-2 { animation-delay: 90ms; }
+.reveal-3 { animation-delay: 150ms; }
+.reveal-4 { animation-delay: 210ms; }
+.reveal-5 { animation-delay: 270ms; }
+.reveal-6 { animation-delay: 330ms; }
+
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Wizard & Cosmic Orb Motion */
+.wizard-svg {
+  width: 138px;
+  height: 132px;
+  animation: wizardFloat 3.8s ease-in-out infinite;
+  transition: transform 240ms var(--ease-out);
+}
+
+.wizard-stage:hover .wizard-svg {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.wizard-stage.zap .wizard-svg {
+  animation: wizardZap 460ms var(--ease-out);
+}
+
+@keyframes wizardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes wizardZap {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.08) rotate(-4deg); }
+  65% { transform: scale(0.98) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.wizard-arm-group {
+  animation: staffGesture 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes staffGesture {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.cosmic-orb-group {
+  animation: orbOrbit 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes orbOrbit {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.08);
+  }
+}
+
+.orb-halo {
+  animation: haloPulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.94); }
+  50% { opacity: 0.95; transform: scale(1.12); }
+}
+
+.star-blink {
+  animation: starBlink 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.star-blink.delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes starBlink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* Say Hi to Samne Arrow Motion */
+.callout-arrow {
+  animation: arrowNudge 2.4s ease-in-out infinite;
+}
+
+@keyframes arrowNudge {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, 3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .wizard-svg,
+  .wizard-arm-group,
+  .cosmic-orb-group,
+  .orb-halo,
+  .star-blink,
+  .callout-arrow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wizard-svg,
+  .btn-primary,
+  .btn-whatsapp-icon,
+  .wa-fab,
+  .btn-linkedin-in,
+  .cabin-photo-wrap img {
+    transition: none !important;
+  }
+}
