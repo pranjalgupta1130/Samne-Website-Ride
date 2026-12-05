@@ -284,11 +284,10 @@ export function RideExperience({
             </div>
 
             <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
-              Samne places eye-level, backlit illuminated brand displays inside
-              Mumbai auto-rickshaws so brands capture 12–15 minutes of
-              uninterrupted passenger attention—turning everyday rides into
-              measurable QR-tracked engagement rather than fleeting exterior
-              wraps.
+              Samne places eye-level, backlit brand displays inside Mumbai
+              auto-rickshaws so brands capture 12–15 minutes of uninterrupted
+              passenger attention. Everyday rides become measurable QR-tracked
+              engagement instead of fleeting exterior wraps.
             </p>
 
             <div className="mt-3 overflow-hidden rounded-lg border border-[#222222] bg-[#000000]">

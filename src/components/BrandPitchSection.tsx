@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, FileText, MessageCircle } from "lucide-react";
+import { Check, FileText, MessageCircle } from "lucide-react";
 
 type FleetTier = "20" | "50" | "100";
 
@@ -127,8 +127,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       className="mt-7 w-full rounded-xl border border-[#FCD144] bg-[#0D0D0D] p-4"
     >
-      <p className="font-mono text-[11px] font-semibold tracking-wider text-[#FCD144] uppercase">
-        FOR BRANDS &amp; AGENCIES
+      <p className="font-mono text-xs font-medium text-[#FCD144]">
+        For brands and agencies
       </p>
 
       <h2 className="mt-2 font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#FFFFFF]">
@@ -221,7 +221,6 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
           <span>Book Pilot on WhatsApp</span>
-          <ArrowRight className="h-4 w-4" strokeWidth={2} />
         </a>
 
         <button

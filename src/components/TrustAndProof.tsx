@@ -29,7 +29,7 @@ const HOW_IT_WORKS = [
     step: "02",
     title: "Eye-Level Cabin Rollout",
     description:
-      "Installed directly facing passengers across active Mumbai auto routes within 72 hours—capturing 12–15 minutes of undivided ride time.",
+      "Installed directly facing passengers across active Mumbai auto routes within 72 hours, capturing 12–15 minutes of undivided ride time.",
   },
   {
     step: "03",
@@ -67,9 +67,9 @@ export function TrustAndProof() {
 
       {/* How It Works */}
       <div>
-        <p className="font-mono text-[11px] font-semibold tracking-wider text-[#FCD144] uppercase">
-          HOW IT WORKS
-        </p>
+        <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
+          How it works
+        </h3>
         <div className="mt-3 space-y-2.5">
           {HOW_IT_WORKS.map((item) => (
             <div

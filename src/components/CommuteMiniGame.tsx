@@ -117,7 +117,7 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
                 </span>
               ) : (
                 <span className="relative z-10 font-mono text-[11px] text-[#A3A3A3]">
-                  Tap →
+                  Select
                 </span>
               )}
             </motion.button>
