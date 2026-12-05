@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { forwardWebhookEvent } from "@/lib/persistence";
 
 interface ScanPayload {
   auto_id?: string | null;
@@ -26,13 +27,16 @@ export async function POST(request: NextRequest) {
 
     const userAgent = request.headers.get("user-agent") ?? "unknown";
 
-    console.info("[SAMNE_SCAN]", {
+    const payload = {
       auto_id: autoId,
       zone,
       client_timestamp: clientTimestamp,
       recorded_at: recordedAt,
       ua: userAgent.slice(0, 80),
-    });
+    };
+
+    console.info("[SAMNE_SCAN]", payload);
+    await forwardWebhookEvent("scan", payload);
 
     return NextResponse.json(
       {

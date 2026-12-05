@@ -61,12 +61,20 @@ interface PollBlockProps {
 
 function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
   const percentages = computePollPercentages(options, selected);
+  const isLocked = selected !== null;
 
   return (
     <div>
-      <h2 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
-        {question}
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
+          {question}
+        </h2>
+        {isLocked && (
+          <span className="shrink-0 font-mono text-[10px] font-medium text-[#FCD144]">
+            Locked
+          </span>
+        )}
+      </div>
 
       <div className="mt-3 space-y-2">
         {options.map((option) => {
@@ -77,21 +85,27 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
             <motion.button
               key={option.id}
               type="button"
-              whileTap={{ scale: 0.98 }}
+              disabled={isLocked}
+              whileTap={isLocked ? undefined : { scale: 0.98 }}
               transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              onClick={() => onSelect(option.label)}
-              className={`relative flex min-h-[48px] w-full items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left transition-colors ${
+              onClick={() => {
+                if (isLocked) return;
+                onSelect(option.label);
+              }}
+              className={`relative flex min-h-[48px] w-full items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left transition-[transform,border-color,background-color,opacity] duration-150 ease-out ${
                 isSelected
-                  ? "border-[#FCD144] bg-[#141414]"
-                  : "border-[#222222] bg-[#000000] active:border-[#FCD144]"
+                  ? "cursor-default border-[#FCD144] bg-[#141414]"
+                  : isLocked
+                    ? "cursor-default border-[#222222]/70 bg-[#000000]/80 opacity-65"
+                    : "cursor-pointer border-[#222222] bg-[#000000] hover:border-[#FCD144]/70 hover:bg-[#121212] active:border-[#FCD144]"
               }`}
             >
               {selected && (
                 <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${displayPercent}%` }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: displayPercent / 100 }}
                   transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                  className={`pointer-events-none absolute inset-y-0 left-0 ${
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-full origin-left ${
                     isSelected ? "bg-[#FCD144]/20" : "bg-[#FFFFFF]/5"
                   }`}
                 />
@@ -109,7 +123,7 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
 
               {selected ? (
                 <span
-                  className={`relative z-10 font-mono text-xs font-bold ${
+                  className={`relative z-10 font-mono text-xs font-bold tabular-nums ${
                     isSelected ? "text-[#FCD144]" : "text-[#A3A3A3]"
                   }`}
                 >
@@ -149,12 +163,9 @@ export function CommuteMiniGame({
       className="mt-4 w-full space-y-5 rounded-xl border border-[#222222] bg-[#0D0D0D] p-4"
     >
       <div className="flex items-center justify-between border-b border-[#222222] pb-2.5">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#FCD144] uppercase">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#FCD144]">
           <Radio className="h-3.5 w-3.5" strokeWidth={1.75} />
-          LIVE AUTO PULSE • MUMBAI
-        </span>
-        <span className="font-mono text-[10px] text-[#A3A3A3]">
-          2 QUICK TAPS
+          Mumbai commute poll
         </span>
       </div>
 

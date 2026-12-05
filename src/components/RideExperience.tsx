@@ -137,7 +137,7 @@ export function RideExperience({
             <button
               type="button"
               onClick={handleTogglePreviousNote}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#222222] bg-[#0D0D0D] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-colors active:border-[#FCD144]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#222222] bg-[#0D0D0D] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-[transform,border-color,background-color] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#141414] active:scale-[0.98]"
             >
               <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} />
               <span>Read the previous rider&apos;s message</span>
@@ -175,10 +175,12 @@ export function RideExperience({
                   selectedVote={selectedVote}
                   selectedEnergy={selectedEnergy}
                   onVote={(choice) => {
+                    if (selectedVote) return;
                     setSelectedVote(choice);
                     if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
                   }}
                   onEnergyVote={(energy) => {
+                    if (selectedEnergy) return;
                     setSelectedEnergy(energy);
                     if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
                   }}
@@ -207,7 +209,7 @@ export function RideExperience({
                         key={chip}
                         type="button"
                         onClick={() => setNoteInput(chip)}
-                        className="min-h-[36px] rounded-full border border-[#222222] bg-[#000000] px-3 py-1.5 text-xs text-[#FFFFFF] transition-colors active:border-[#FCD144] active:text-[#FCD144]"
+                        className="min-h-[36px] rounded-full border border-[#222222] bg-[#000000] px-3 py-1.5 text-xs text-[#FFFFFF] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
                       >
                         {chip}
                       </button>
@@ -227,7 +229,7 @@ export function RideExperience({
                     <button
                       type="submit"
                       disabled={savingNote || !noteInput.trim()}
-                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#000000] px-4 text-xs font-bold text-[#FCD144] transition-colors active:bg-[#FCD144] active:text-[#000000] disabled:opacity-50"
+                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#000000] px-4 text-xs font-bold text-[#FCD144] transition-[transform,background-color,color,border-color] duration-150 ease-out hover:bg-[#FCD144] hover:text-[#000000] active:scale-[0.98] disabled:opacity-50"
                     >
                       <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>
@@ -270,7 +272,7 @@ export function RideExperience({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Samne on LinkedIn"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] text-[#FFFFFF] transition-opacity active:opacity-85"
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] text-[#FFFFFF] transition-[transform,filter] duration-150 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-95"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -316,7 +318,7 @@ export function RideExperience({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-lg transition-transform active:scale-95"
+          className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-lg transition-[transform,box-shadow,filter] duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 hover:shadow-xl active:translate-y-0 active:scale-95"
         >
           <svg
             viewBox="0 0 24 24"

@@ -53,9 +53,9 @@ export function TrustAndProof() {
         {PILOT_METRICS.map((metric) => (
           <div
             key={metric.value}
-            className="rounded-xl border border-[#222222] bg-[#0D0D0D] p-3"
+            className="rounded-xl border border-[#222222] bg-[#0D0D0D] p-3 transition-[border-color] duration-150 ease-out hover:border-[#FCD144]/40"
           >
-            <p className="font-mono text-base font-bold text-[#FCD144]">
+            <p className="font-mono text-base font-bold text-[#FCD144] tabular-nums">
               {metric.value}
             </p>
             <p className="mt-1 text-[11px] leading-snug text-[#A3A3A3]">
@@ -74,7 +74,7 @@ export function TrustAndProof() {
           {HOW_IT_WORKS.map((item) => (
             <div
               key={item.step}
-              className="flex gap-3 rounded-xl border border-[#222222] bg-[#0D0D0D] p-3.5"
+              className="flex gap-3 rounded-xl border border-[#222222] bg-[#0D0D0D] p-3.5 transition-[border-color] duration-150 ease-out hover:border-[#FCD144]/40"
             >
               <span className="font-mono text-sm font-bold text-[#FCD144]">
                 {item.step}.
@@ -99,14 +99,14 @@ export function TrustAndProof() {
             href="https://samne.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center"
+            className="group inline-flex min-h-[44px] items-center rounded-lg border border-transparent px-1.5 py-1 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98]"
           >
             <Image
               src="/images/samne-logo.png"
               alt="Samne"
               width={98}
               height={28}
-              className="h-7 w-auto object-contain"
+              className="h-7 w-auto object-contain transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
             />
           </a>
           <span className="font-mono text-[11px] text-[#A3A3A3]">
@@ -119,19 +119,19 @@ export function TrustAndProof() {
             href="https://samne.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center hover:text-[#FCD144]"
+            className="inline-flex min-h-[44px] items-center transition-[color,opacity,transform] duration-150 ease-out hover:text-[#FCD144] active:scale-[0.98]"
           >
             samne.in
           </a>
           <a
             href="mailto:dillan@samne.in"
-            className="inline-flex min-h-[44px] items-center text-[#FCD144]"
+            className="inline-flex min-h-[44px] items-center text-[#FCD144] transition-[opacity,transform] duration-150 ease-out hover:opacity-80 active:scale-[0.98]"
           >
             dillan@samne.in
           </a>
           <a
             href="mailto:pranjal@samne.in"
-            className="inline-flex min-h-[44px] items-center text-[#FCD144]"
+            className="inline-flex min-h-[44px] items-center text-[#FCD144] transition-[opacity,transform] duration-150 ease-out hover:opacity-80 active:scale-[0.98]"
           >
             pranjal@samne.in
           </a>

@@ -282,7 +282,7 @@ export function ScratchRevealCard({
           <button
             type="button"
             onClick={triggerReveal}
-            className="min-h-[44px] px-3 py-2 text-xs text-[#A3A3A3] underline underline-offset-4 transition-colors active:text-[#FCD144]"
+            className="min-h-[44px] px-3 py-2 text-xs text-[#A3A3A3] underline underline-offset-4 transition-[color,transform] duration-150 ease-out hover:text-[#FCD144] active:scale-[0.98] active:text-[#FCD144]"
           >
             Bumpy road? Tap to reveal instantly →
           </button>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { forwardWebhookEvent } from "@/lib/persistence";
 
 interface LeadPayload {
   brandName?: string;
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
         ? body.zone.trim().slice(0, 32)
         : null;
 
-    console.info("[SAMNE_B2B_LEAD]", {
+    const payload = {
       brandName,
       name,
       contact,
@@ -47,7 +48,10 @@ export async function POST(request: NextRequest) {
       auto_id: autoId,
       zone,
       recorded_at: recordedAt,
-    });
+    };
+
+    console.info("[SAMNE_B2B_LEAD]", payload);
+    await forwardWebhookEvent("lead", payload);
 
     return NextResponse.json(
       {

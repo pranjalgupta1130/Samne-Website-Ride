@@ -90,7 +90,7 @@ export function RideReceiptCard({
             </span>
           </div>
 
-          <div className="mt-3 space-y-2.5 border-b border-dashed border-[#2A2A2A] pb-3 font-mono text-xs">
+          <div className="mt-3 space-y-2.5 border-b border-dashed border-[#2A2A2A] pb-3 font-mono text-xs tabular-nums">
             <div className="flex items-start justify-between gap-2">
               <span className="text-[#A3A3A3]">IST TIME:</span>
               <span className="text-right text-[#FFFFFF]">{istTimestamp}</span>
@@ -151,7 +151,7 @@ export function RideReceiptCard({
         type="button"
         onClick={handleShareReceipt}
         disabled={isExporting}
-        className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#000000] transition-colors active:bg-[#E2B82E] disabled:opacity-60"
+        className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#000000] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98] disabled:opacity-60"
       >
         {isExporting ? (
           <span>Generating Receipt PNG...</span>

@@ -99,10 +99,10 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
       } else {
         const stamp = data.recorded_at
           ? ` (${new Date(data.recorded_at).toLocaleTimeString("en-IN", {
-              timeZone: "Asia/Kolkata",
-              hour: "2-digit",
-              minute: "2-digit",
-            })} IST)`
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+          })} IST)`
           : "";
         setSubmitSuccess(
           `${data.message ?? "Media kit requested! We will reach out shortly."}${stamp}`
@@ -156,20 +156,18 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedTier(key)}
-              className={`flex min-h-[44px] flex-col items-center justify-center rounded-md px-2 py-1.5 text-center transition-colors ${
-                active
+              className={`flex min-h-[44px] flex-col items-center justify-center rounded-md px-2 py-1.5 text-center transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.98] ${active
                   ? "bg-[#FCD144] text-[#000000]"
-                  : "bg-transparent text-[#FFFFFF] active:bg-[#141414]"
-              }`}
+                  : "bg-transparent text-[#FFFFFF] hover:bg-[#141414] active:bg-[#141414]"
+                }`}
             >
               <span className="font-display text-xs font-bold">
                 {item.label}
               </span>
               {item.badge && (
                 <span
-                  className={`font-mono text-[9px] uppercase ${
-                    active ? "text-[#000000]/80" : "text-[#FCD144]"
-                  }`}
+                  className={`font-mono text-[9px] uppercase ${active ? "text-[#000000]/80" : "text-[#FCD144]"
+                    }`}
                 >
                   {item.badge}
                 </span>
@@ -188,7 +186,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           transition={{ type: "spring", stiffness: 380, damping: 30 }}
           className="mt-3 rounded-lg border border-[#222222] bg-[#000000] p-3.5"
         >
-          <div className="grid grid-cols-2 gap-3 border-b border-[#222222] pb-2.5">
+          <div className="grid grid-cols-2 gap-3 border-b border-[#222222] pb-2.5 tabular-nums">
             <div>
               <p className="font-mono text-lg font-bold text-[#FCD144]">
                 {tier.passengers}
@@ -217,7 +215,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#000000] transition-colors active:bg-[#E2B82E]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#000000] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
           <span>Book Pilot on WhatsApp</span>
@@ -226,7 +224,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
         <button
           type="button"
           onClick={() => setShowKitForm((prev) => !prev)}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#222222] bg-[#000000] px-4 py-3 font-display text-sm font-semibold text-[#FFFFFF] transition-colors active:border-[#FCD144] active:text-[#FCD144]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#222222] bg-[#000000] px-4 py-3 font-display text-sm font-semibold text-[#FFFFFF] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
         >
           <FileText className="h-4 w-4 text-[#FCD144]" strokeWidth={1.75} />
           <span>Request Media Kit &amp; Pricing</span>
@@ -277,7 +275,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#FCD144] px-4 text-xs font-bold text-[#000000] transition-colors active:bg-[#E2B82E] disabled:opacity-60"
+                className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#FCD144] px-4 text-xs font-bold text-[#000000] transition-[transform,background-color] duration-150 ease-out hover:bg-[#E2B82E] active:scale-[0.98] disabled:opacity-60"
               >
                 {submitting
                   ? "Sending..."

@@ -13,7 +13,7 @@ export function HeaderBar() {
           href="https://samne.in"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[44px] items-center bg-[#000000] focus:outline-none"
+          className="group flex min-h-[44px] items-center rounded-lg border border-transparent bg-[#000000] px-1.5 py-1 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98] focus:outline-none"
           aria-label="Visit Samne website"
         >
           <Image
@@ -22,7 +22,7 @@ export function HeaderBar() {
             width={112}
             height={32}
             priority
-            className="h-8 w-auto object-contain"
+            className="h-8 w-auto object-contain transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
           />
         </a>
 
@@ -30,7 +30,7 @@ export function HeaderBar() {
           href={CONTACT_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#FCD144] bg-[#000000] px-4 py-2 font-mono text-xs font-semibold tracking-tight text-[#FCD144] transition-colors active:bg-[#FCD144] active:text-[#000000]"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#FCD144] bg-[#000000] px-4 py-2 font-mono text-xs font-semibold tracking-tight text-[#FCD144] transition-[transform,background-color,color,border-color,box-shadow] duration-150 ease-out hover:bg-[#FCD144] hover:text-[#000000] hover:shadow-[0_0_0_1px_#FCD144] active:scale-[0.98] active:bg-[#E2B82E]"
         >
           Contact Us
         </a>

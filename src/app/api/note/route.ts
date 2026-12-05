@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { forwardWebhookEvent } from "@/lib/persistence";
 
 const FALLBACK_NOTES = [
   "Hope your driver takes the breezy lane and your chai is waiting.",
@@ -82,10 +83,13 @@ export async function POST(request: NextRequest) {
       recentNotes.shift();
     }
 
-    console.info("[SAMNE_RIDER_NOTE]", {
+    const payload = {
       note: sanitized,
       recorded_at: recordedAt,
-    });
+    };
+
+    console.info("[SAMNE_RIDER_NOTE]", payload);
+    await forwardWebhookEvent("note", payload);
 
     return NextResponse.json(
       {
