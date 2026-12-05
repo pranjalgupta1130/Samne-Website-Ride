@@ -1,0 +1,334 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { Check, MessageSquareQuote, Send } from "lucide-react";
+import { MUMBAI_MESSAGES } from "@/lib/messages";
+import { formatIstTimestamp, logScanEvent } from "@/lib/telemetry";
+import { HeaderBar } from "@/components/HeaderBar";
+import { ScratchRevealCard } from "@/components/ScratchRevealCard";
+import { CommuteMiniGame } from "@/components/CommuteMiniGame";
+import { RideReceiptCard } from "@/components/RideReceiptCard";
+import { BrandPitchSection } from "@/components/BrandPitchSection";
+import { TrustAndProof } from "@/components/TrustAndProof";
+
+interface RideExperienceProps {
+  autoId: string | null;
+  zone: string | null;
+  corridorLabel: string;
+  initialMessageIndex: number;
+}
+
+const FLOATING_WHATSAPP_URL =
+  "https://wa.me/917506698348?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20you";
+
+const QUICK_CHIPS = [
+  "Have a smooth ride!",
+  "Grab a cutting chai after",
+  "You're right on time",
+];
+
+const FALLBACK_PREVIOUS_NOTE =
+  "Hope your driver takes the breezy lane and your chai is waiting.";
+
+export function RideExperience({
+  autoId,
+  zone,
+  corridorLabel,
+  initialMessageIndex,
+}: RideExperienceProps) {
+  const [isRevealed, setIsRevealed] = useState(false);
+  const [showPrevNote, setShowPrevNote] = useState(false);
+  const [prevNote, setPrevNote] = useState<string | null>(null);
+  const [loadingPrevNote, setLoadingPrevNote] = useState(false);
+
+  const [selectedVote, setSelectedVote] = useState<string | null>(null);
+  const [selectedEnergy, setSelectedEnergy] = useState<string | null>(null);
+
+  const [noteInput, setNoteInput] = useState("");
+  const [savedRiderNote, setSavedRiderNote] = useState<string | null>(null);
+  const [savingNote, setSavingNote] = useState(false);
+  const [noteFeedback, setNoteFeedback] = useState<string | null>(null);
+
+  const [istTimestamp, setIstTimestamp] = useState<string>("");
+
+  useEffect(() => {
+    void logScanEvent({ auto_id: autoId, zone });
+    setIstTimestamp(formatIstTimestamp());
+  }, [autoId, zone]);
+
+  const currentMessage =
+    MUMBAI_MESSAGES[initialMessageIndex % MUMBAI_MESSAGES.length] ??
+    MUMBAI_MESSAGES[0];
+
+  const handleTogglePreviousNote = async () => {
+    if (showPrevNote) {
+      setShowPrevNote(false);
+      return;
+    }
+    setShowPrevNote(true);
+    if (prevNote) return;
+
+    setLoadingPrevNote(true);
+    try {
+      const res = await fetch("/api/note");
+      const data = (await res.json()) as { ok?: boolean; note?: string };
+      setPrevNote(data.note ?? FALLBACK_PREVIOUS_NOTE);
+    } catch {
+      setPrevNote(FALLBACK_PREVIOUS_NOTE);
+    } finally {
+      setLoadingPrevNote(false);
+    }
+  };
+
+  const handleSaveNote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = noteInput.trim();
+    if (!trimmed || savingNote) return;
+
+    setSavingNote(true);
+    setNoteFeedback(null);
+
+    try {
+      const res = await fetch("/api/note", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ note: trimmed }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        note?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.ok || !data.note) {
+        setNoteFeedback(data.error ?? "Please enter a short note (2–90 chars).");
+      } else {
+        setSavedRiderNote(data.note);
+        setNoteInput("");
+        setNoteFeedback("Saved to your receipt & passed on!");
+      }
+    } catch {
+      setSavedRiderNote(trimmed.slice(0, 90));
+      setNoteInput("");
+      setNoteFeedback("Added to your receipt!");
+    } finally {
+      setSavingNote(false);
+    }
+  };
+
+  const bothQuestionsAnswered = Boolean(selectedVote && selectedEnergy);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full bg-[#000000] text-[#FFFFFF]">
+        <HeaderBar />
+
+        <main className="mx-auto w-full max-w-[430px] px-4">
+          {/* Step 1: Interactive Scratch-to-Reveal */}
+          <ScratchRevealCard
+            message={currentMessage}
+            isRevealed={isRevealed}
+            onReveal={() => setIsRevealed(true)}
+          />
+
+          {/* Step 2: Read Previous Rider's Message */}
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={handleTogglePreviousNote}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#222222] bg-[#0D0D0D] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-colors active:border-[#FCD144]"
+            >
+              <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} />
+              <span>Read the previous rider&apos;s message</span>
+            </button>
+
+            <AnimatePresence>
+              {showPrevNote && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2 rounded-xl border border-[#FCD144]/40 bg-[#0D0D0D] p-3.5">
+                    <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
+                      FROM AN EARLIER PASSENGER
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#FFFFFF]">
+                      {loadingPrevNote
+                        ? "Loading note..."
+                        : `“${prevNote ?? FALLBACK_PREVIOUS_NOTE}”`}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Step 3–5: 2 Quick Questions -> Leave a Note -> Transit Receipt */}
+          <AnimatePresence>
+            {isRevealed && (
+              <div>
+                <CommuteMiniGame
+                  selectedVote={selectedVote}
+                  selectedEnergy={selectedEnergy}
+                  onVote={(choice) => {
+                    setSelectedVote(choice);
+                    if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
+                  }}
+                  onEnergyVote={(energy) => {
+                    setSelectedEnergy(energy);
+                    if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
+                  }}
+                />
+
+                {/* Leave a Message for the Next Rider */}
+                <motion.section
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="mt-4 rounded-xl border border-[#222222] bg-[#0D0D0D] p-4"
+                >
+                  <label
+                    htmlFor="next-rider-note"
+                    className="block font-display text-sm font-bold text-[#FFFFFF]"
+                  >
+                    Leave a message for the next rider
+                  </label>
+                  <p className="mt-0.5 text-xs text-[#A3A3A3]">
+                    Optional — tap a quick note or type your own (max 90 chars).
+                  </p>
+
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {QUICK_CHIPS.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => setNoteInput(chip)}
+                        className="min-h-[36px] rounded-full border border-[#222222] bg-[#000000] px-3 py-1.5 text-xs text-[#FFFFFF] transition-colors active:border-[#FCD144] active:text-[#FCD144]"
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+
+                  <form onSubmit={handleSaveNote} className="mt-3 space-y-2">
+                    <input
+                      id="next-rider-note"
+                      type="text"
+                      maxLength={90}
+                      value={noteInput}
+                      onChange={(e) => setNoteInput(e.target.value)}
+                      placeholder="Write a short note for the next passenger..."
+                      className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#000000] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={savingNote || !noteInput.trim()}
+                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#000000] px-4 text-xs font-bold text-[#FCD144] transition-colors active:bg-[#FCD144] active:text-[#000000] disabled:opacity-50"
+                    >
+                      <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span>
+                        {savingNote ? "Saving..." : "Save to Receipt / Pass It On"}
+                      </span>
+                    </button>
+                  </form>
+
+                  {noteFeedback && (
+                    <p className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-[#FCD144]">
+                      <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                      <span>{noteFeedback}</span>
+                    </p>
+                  )}
+                </motion.section>
+
+                {/* Transit Receipt (generated once both commute questions are answered) */}
+                {bothQuestionsAnswered && selectedVote && selectedEnergy && (
+                  <RideReceiptCard
+                    corridorLabel={corridorLabel}
+                    istTimestamp={istTimestamp || formatIstTimestamp()}
+                    message={currentMessage}
+                    selectedVote={selectedVote}
+                    selectedEnergy={selectedEnergy}
+                    riderNote={savedRiderNote}
+                  />
+                )}
+              </div>
+            )}
+          </AnimatePresence>
+
+          {/* Expanded About Samne Section (Before Brands / Media Kit) */}
+          <section className="mt-7 w-full rounded-xl border border-[#222222] bg-[#0D0D0D] p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
+                About Samne
+              </h2>
+              <a
+                href="https://www.linkedin.com/company/samne"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Samne on LinkedIn"
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] text-[#FFFFFF] transition-opacity active:opacity-85"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+
+            <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+              Samne places eye-level, backlit illuminated brand displays inside
+              Mumbai auto-rickshaws so brands capture 12–15 minutes of
+              uninterrupted passenger attention—turning everyday rides into
+              measurable QR-tracked engagement rather than fleeting exterior
+              wraps.
+            </p>
+
+            <div className="mt-3 overflow-hidden rounded-lg border border-[#222222] bg-[#000000]">
+              <div className="relative aspect-[4/3] w-full bg-[#000000]">
+                <Image
+                  src="/images/samne-auto-driver.jpg"
+                  alt="In-auto backlit display inside a Mumbai auto-rickshaw"
+                  fill
+                  sizes="(max-width: 430px) 92vw, 400px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Brands / Media Kit */}
+          <BrandPitchSection autoId={autoId} zone={zone} />
+
+          {/* Proof, How It Works & Clean Footer */}
+          <TrustAndProof />
+        </main>
+
+        {/* Floating Bottom-Right Official WhatsApp Icon Button */}
+        <a
+          href={FLOATING_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-lg transition-transform active:scale-95"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-6 w-6"
+            aria-hidden="true"
+          >
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.56.34.07.12.07.71-.17 1.39z" />
+          </svg>
+        </a>
+      </div>
+    </MotionConfig>
+  );
+}
