@@ -43,3 +43,47 @@ export async function forwardWebhookEvent(
     return false;
   }
 }
+
+/**
+ * Optionally reads the latest persisted rider note from SAMNE_NOTE_READ_URL
+ * when configured. Returns null when unconfigured or on error/timeout.
+ */
+export async function fetchLatestPersistedNote(): Promise<{
+  note: string;
+  recorded_at: string;
+} | null> {
+  const readUrl = (process.env.SAMNE_NOTE_READ_URL || "").trim();
+  if (!readUrl) {
+    return null;
+  }
+
+  try {
+    const headers: Record<string, string> = {};
+    const secret = process.env.SAMNE_WEBHOOK_SECRET?.trim();
+    if (secret) {
+      headers.Authorization = `Bearer ${secret}`;
+    }
+
+    const res = await fetch(readUrl, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as { note?: unknown; recorded_at?: unknown };
+    if (typeof data.note === "string" && data.note.trim()) {
+      return {
+        note: data.note.trim().slice(0, 90),
+        recorded_at:
+          typeof data.recorded_at === "string" && data.recorded_at.trim()
+            ? data.recorded_at
+            : new Date().toISOString(),
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}

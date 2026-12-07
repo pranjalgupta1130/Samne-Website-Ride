@@ -41,9 +41,9 @@ export function computePollPercentages(
   const targetIdx =
     selectedLabel !== null
       ? Math.max(
-          0,
-          options.findIndex((opt) => opt.label === selectedLabel)
-        )
+        0,
+        options.findIndex((opt) => opt.label === selectedLabel)
+      )
       : 0;
   rawPercents[targetIdx] = (rawPercents[targetIdx] ?? 0) + remainder;
 
@@ -97,13 +97,12 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
                 if (isLocked) return;
                 onSelect(option.label);
               }}
-              className={`relative flex min-h-[48px] w-full items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left transition-[transform,border-color,background-color,opacity] duration-150 ease-out ${
-                isSelected
+              className={`relative flex min-h-[48px] w-full items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left transition-[transform,border-color,background-color,opacity] duration-150 ease-out ${isSelected
                   ? "cursor-default border-[#FCD144] bg-[#18181C]"
                   : isLocked
                     ? "cursor-default border-[#26262B]/70 bg-[#0A0A0B]/70 opacity-60"
                     : "cursor-pointer border-[#26262B] bg-[#0A0A0B] hover:border-[#FCD144]/70 hover:bg-[#161619] active:border-[#FCD144]"
-              }`}
+                }`}
             >
               {selected && (
                 <motion.div
@@ -115,9 +114,8 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
                     damping: 30,
                     delay: idx * 0.04,
                   }}
-                  className={`pointer-events-none absolute inset-y-0 left-0 w-full origin-left ${
-                    isSelected ? "bg-[#FCD144]/20" : "bg-[#F4F4F5]/5"
-                  }`}
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-full origin-left ${isSelected ? "bg-[#FCD144]/20" : "bg-[#F4F4F5]/5"
+                    }`}
                 />
               )}
 
@@ -133,9 +131,8 @@ function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
 
               {selected ? (
                 <span
-                  className={`relative z-10 font-mono text-xs font-bold tabular-nums ${
-                    isSelected ? "text-[#FCD144]" : "text-[#A1A1AA]"
-                  }`}
+                  className={`relative z-10 font-mono text-xs font-bold tabular-nums ${isSelected ? "text-[#FCD144]" : "text-[#A1A1AA]"
+                    }`}
                 >
                   {displayPercent}%
                 </span>

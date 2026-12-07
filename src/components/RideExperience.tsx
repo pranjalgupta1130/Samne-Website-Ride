@@ -41,6 +41,9 @@ export function RideExperience({
   const [isRevealed, setIsRevealed] = useState(false);
   const [showPrevNote, setShowPrevNote] = useState(false);
   const [prevNote, setPrevNote] = useState<string | null>(null);
+  const [prevNoteSource, setPrevNoteSource] = useState<"live" | "fallback">(
+    "fallback"
+  );
   const [loadingPrevNote, setLoadingPrevNote] = useState(false);
 
   const [selectedVote, setSelectedVote] = useState<string | null>(null);
@@ -72,11 +75,25 @@ export function RideExperience({
 
     setLoadingPrevNote(true);
     try {
-      const res = await fetch("/api/note");
-      const data = (await res.json()) as { ok?: boolean; note?: string };
-      setPrevNote(data.note ?? FALLBACK_PREVIOUS_NOTE);
+      const res = await fetch("/api/note", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        source?: "live" | "fallback";
+        note?: string;
+      };
+      if (res.ok && data.ok && typeof data.note === "string" && data.note.trim()) {
+        setPrevNote(data.note);
+        setPrevNoteSource(data.source === "live" ? "live" : "fallback");
+      } else {
+        setPrevNote(FALLBACK_PREVIOUS_NOTE);
+        setPrevNoteSource("fallback");
+      }
     } catch {
       setPrevNote(FALLBACK_PREVIOUS_NOTE);
+      setPrevNoteSource("fallback");
     } finally {
       setLoadingPrevNote(false);
     }
@@ -152,9 +169,16 @@ export function RideExperience({
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className="mt-2 rounded-xl border border-[#FCD144]/40 bg-[#121215] p-3.5"
                 >
-                  <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
-                    From an earlier passenger
-                  </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
+                      From an earlier passenger
+                    </p>
+                    {!loadingPrevNote && (
+                      <span className="font-mono text-[10px] text-[#A1A1AA]">
+                        {prevNoteSource === "live" ? "Recent rider" : "Sample note"}
+                      </span>
+                    )}
+                  </div>
                   <p className="mt-1 text-sm leading-relaxed text-[#F4F4F5]">
                     {loadingPrevNote
                       ? "Loading note..."

@@ -16,7 +16,7 @@ export const MUMBAI_MESSAGES: CommuteMessage[] = [
     id: "m2",
     tag: "END OF DAY DISPATCH",
     headline: "You earned the unwind.",
-    body: "You survived another Mumbai workday. Whether it's sea breeze or hot vada pav waiting next—you earned the unwind.",
+    body: "You survived another Mumbai workday. Whether it's sea breeze or hot vada pav waiting next, you earned the unwind.",
   },
   {
     id: "m3",
@@ -34,11 +34,40 @@ export const MUMBAI_MESSAGES: CommuteMessage[] = [
     id: "m5",
     tag: "TRUST THE PROCESS",
     headline: "Mumbai traffic has its own plan.",
-    body: "If your auto uncle takes a tiny detour, trust the process—Mumbai traffic has a mind of its own.",
+    body: "If your auto uncle takes a tiny detour, trust the process. Mumbai traffic has a mind of its own.",
   },
 ];
 
+export function getIstHour(date: Date = new Date()): number {
+  const istString = date.toLocaleString("en-US", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    hour12: false,
+  });
+  const parsed = Number.parseInt(istString, 10);
+  return Number.isNaN(parsed) ? 12 : parsed % 24;
+}
+
+/**
+ * Deterministic IST-hour-aware message selector so evening/night copy
+ * ("You survived another Mumbai workday", "Night auto rides hit different")
+ * only surfaces during appropriate hours.
+ */
 export function getInitialMessageIndex(seedAuto?: string): number {
+  const hour = getIstHour();
+  let pool: number[];
+
+  if (hour >= 19 || hour < 6) {
+    // Evening/Night: m3 (night), m2 (end of day), m5 (detour)
+    pool = [2, 1, 4];
+  } else if (hour >= 16) {
+    // Late afternoon / rush hour: m2 (end of day), m4 (traffic), m5 (detour)
+    pool = [1, 3, 4];
+  } else {
+    // Morning / midday: m1 (shortcut), m4 (traffic), m5 (detour)
+    pool = [0, 3, 4];
+  }
+
   let hash = 0;
   if (seedAuto) {
     for (let i = 0; i < seedAuto.length; i++) {
@@ -47,5 +76,6 @@ export function getInitialMessageIndex(seedAuto?: string): number {
   } else {
     hash = Math.floor(Date.now() / 60000);
   }
-  return Math.abs(hash) % MUMBAI_MESSAGES.length;
+
+  return pool[Math.abs(hash) % pool.length] ?? 0;
 }

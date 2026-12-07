@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { forwardWebhookEvent } from "@/lib/persistence";
+import {
+  fetchLatestPersistedNote,
+  forwardWebhookEvent,
+} from "@/lib/persistence";
+
+export const dynamic = "force-dynamic";
 
 const FALLBACK_NOTES = [
   "Hope your driver takes the breezy lane and your chai is waiting.",
@@ -41,19 +46,42 @@ function sanitizeNote(raw: string): string {
 
 export async function GET() {
   const recordedAt = new Date().toISOString();
-  const latest =
-    recentNotes.length > 0
-      ? recentNotes[recentNotes.length - 1]
-      : {
-          text: FALLBACK_NOTES[Math.floor(Date.now() / 60000) % FALLBACK_NOTES.length],
-          recorded_at: recordedAt,
-        };
+
+  if (recentNotes.length > 0) {
+    const latest = recentNotes[recentNotes.length - 1];
+    return NextResponse.json(
+      {
+        ok: true,
+        source: "live",
+        note: latest.text,
+        recorded_at: latest.recorded_at,
+      },
+      { status: 200 }
+    );
+  }
+
+  const persisted = await fetchLatestPersistedNote();
+  if (persisted) {
+    return NextResponse.json(
+      {
+        ok: true,
+        source: "live",
+        note: persisted.note,
+        recorded_at: persisted.recorded_at,
+      },
+      { status: 200 }
+    );
+  }
+
+  const fallbackText =
+    FALLBACK_NOTES[Math.floor(Date.now() / 60000) % FALLBACK_NOTES.length];
 
   return NextResponse.json(
     {
       ok: true,
-      note: latest.text,
-      recorded_at: latest.recorded_at,
+      source: "fallback",
+      note: fallbackText,
+      recorded_at: recordedAt,
     },
     { status: 200 }
   );
