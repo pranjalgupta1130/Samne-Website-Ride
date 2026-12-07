@@ -121,7 +121,7 @@ export function RideExperience({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-[#000000] text-[#FFFFFF]">
+      <div className="min-h-screen w-full bg-[#0D0D0F] text-[#F5F4F0]">
         <HeaderBar />
 
         <main className="mx-auto w-full max-w-[430px] px-4">
@@ -137,7 +137,7 @@ export function RideExperience({
             <button
               type="button"
               onClick={handleTogglePreviousNote}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#222222] bg-[#0D0D0D] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-[transform,border-color,background-color] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#141414] active:scale-[0.98]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#26262B] bg-[#121215] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-[transform,border-color,background-color] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#18181C] active:scale-[0.98]"
             >
               <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} />
               <span>Read the previous rider&apos;s message</span>
@@ -146,22 +146,20 @@ export function RideExperience({
             <AnimatePresence>
               {showPrevNote && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  className="overflow-hidden"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="mt-2 rounded-xl border border-[#FCD144]/40 bg-[#121215] p-3.5"
                 >
-                  <div className="mt-2 rounded-xl border border-[#FCD144]/40 bg-[#0D0D0D] p-3.5">
-                    <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
-                      FROM AN EARLIER PASSENGER
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#FFFFFF]">
-                      {loadingPrevNote
-                        ? "Loading note..."
-                        : `“${prevNote ?? FALLBACK_PREVIOUS_NOTE}”`}
-                    </p>
-                  </div>
+                  <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
+                    From an earlier passenger
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#F4F4F5]">
+                    {loadingPrevNote
+                      ? "Loading note..."
+                      : `“${prevNote ?? FALLBACK_PREVIOUS_NOTE}”`}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -190,17 +188,18 @@ export function RideExperience({
                 <motion.section
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="mt-4 rounded-xl border border-[#222222] bg-[#0D0D0D] p-4"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="mt-4 rounded-xl border border-[#26262B] bg-[#121215] p-4"
                 >
                   <label
                     htmlFor="next-rider-note"
-                    className="block font-display text-sm font-bold text-[#FFFFFF]"
+                    className="block font-display text-sm font-bold text-[#F4F4F5]"
                   >
                     Leave a message for the next rider
                   </label>
-                  <p className="mt-0.5 text-xs text-[#A3A3A3]">
-                    Optional — tap a quick note or type your own (max 90 chars).
+                  <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                    Optional, max 90 characters. Tap a quick note or write your
+                    own.
                   </p>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -209,7 +208,7 @@ export function RideExperience({
                         key={chip}
                         type="button"
                         onClick={() => setNoteInput(chip)}
-                        className="min-h-[36px] rounded-full border border-[#222222] bg-[#000000] px-3 py-1.5 text-xs text-[#FFFFFF] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
+                        className="min-h-[36px] rounded-full border border-[#26262B] bg-[#0A0A0B] px-3 py-1.5 text-xs text-[#F4F4F5] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
                       >
                         {chip}
                       </button>
@@ -224,12 +223,12 @@ export function RideExperience({
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
                       placeholder="Write a short note for the next passenger..."
-                      className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#000000] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-lg border border-[#26262B] bg-[#0A0A0B] px-3 text-sm text-[#F4F4F5] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={savingNote || !noteInput.trim()}
-                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#000000] px-4 text-xs font-bold text-[#FCD144] transition-[transform,background-color,color,border-color] duration-150 ease-out hover:bg-[#FCD144] hover:text-[#000000] active:scale-[0.98] disabled:opacity-50"
+                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#0A0A0B] px-4 text-xs font-bold text-[#FCD144] transition-[transform,background-color,color,border-color] duration-150 ease-out hover:bg-[#FCD144] hover:text-[#0A0A0B] active:scale-[0.98] disabled:opacity-50"
                     >
                       <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>
@@ -238,12 +237,20 @@ export function RideExperience({
                     </button>
                   </form>
 
-                  {noteFeedback && (
-                    <p className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-[#FCD144]">
-                      <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-                      <span>{noteFeedback}</span>
-                    </p>
-                  )}
+                  <AnimatePresence>
+                    {noteFeedback && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-[#FCD144]"
+                      >
+                        <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+                        <span>{noteFeedback}</span>
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
                 </motion.section>
 
                 {/* Transit Receipt (generated once both commute questions are answered) */}
@@ -261,10 +268,10 @@ export function RideExperience({
             )}
           </AnimatePresence>
 
-          {/* Expanded About Samne Section (Before Brands / Media Kit) */}
-          <section className="mt-7 w-full rounded-xl border border-[#222222] bg-[#0D0D0D] p-4">
+          {/* Open Editorial About Samne Section (Before Brands / Media Kit) */}
+          <section className="mt-8 w-full border-t border-[#2A2A30] pt-6">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
+              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-[#F5F4F0]">
                 About Samne
               </h2>
               <a
@@ -285,15 +292,15 @@ export function RideExperience({
               </a>
             </div>
 
-            <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
               Samne places eye-level, backlit brand displays inside Mumbai
               auto-rickshaws so brands capture 12–15 minutes of uninterrupted
               passenger attention. Everyday rides become measurable QR-tracked
               engagement instead of fleeting exterior wraps.
             </p>
 
-            <div className="mt-3 overflow-hidden rounded-lg border border-[#222222] bg-[#000000]">
-              <div className="relative aspect-[4/3] w-full bg-[#000000]">
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]">
+              <div className="relative aspect-[4/3] w-full bg-[#0D0D0F]">
                 <Image
                   src="/images/samne-auto-driver.jpg"
                   alt="In-auto backlit display inside a Mumbai auto-rickshaw"

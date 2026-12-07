@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #000000;
-  --color-surface: #0D0D0D;
-  --color-surface-border: #222222;
+  --color-ground: #0D0D0F;
+  --color-surface: #151518;
+  --color-surface-elevated: #1D1D22;
+  --color-surface-border: #2A2A30;
+  --color-paper: #FBF8F1;
+  --color-paper-ink: #141416;
   --color-yellow: #FCD144;
   --color-yellow-hover: #E2B82E;
-  --color-ink: #FFFFFF;
-  --color-ink-muted: #A3A3A3;
+  --color-ink: #F5F4F0;
+  --color-ink-muted: #A1A1AA;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -16,16 +19,16 @@
 
 @layer base {
   html {
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: #0D0D0F;
+    color: #F5F4F0;
     overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: #0D0D0F;
+    color: #F5F4F0;
     overflow-x: clip;
     font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   }
@@ -52,16 +55,16 @@
   }
 }
 
-/* Tactile perforated thermal ticket edge */
+/* Tactile perforated thermal paper ticket edge */
 .ticket-edge-top {
-  background-image: radial-gradient(circle at 8px 0px, #000000 5px, transparent 5.5px);
+  background-image: radial-gradient(circle at 8px 0px, #0D0D0F 5px, transparent 5.5px);
   background-size: 16px 8px;
   background-repeat: repeat-x;
   height: 8px;
 }
 
 .ticket-edge-bottom {
-  background-image: radial-gradient(circle at 8px 8px, #000000 5px, transparent 5.5px);
+  background-image: radial-gradient(circle at 8px 8px, #0D0D0F 5px, transparent 5.5px);
   background-size: 16px 8px;
   background-repeat: repeat-x;
   height: 8px;

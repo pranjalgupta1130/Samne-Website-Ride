@@ -28,6 +28,7 @@ export function ScratchRevealCard({
   const hasTriggeredRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const [foilFaded, setFoilFaded] = useState(isRevealed);
+  const [scratchRatio, setScratchRatio] = useState(0);
 
   const triggerReveal = useCallback(() => {
     if (hasTriggeredRef.current) return;
@@ -126,7 +127,10 @@ export function ScratchRevealCard({
       }
     }
 
-    if (sampledPixels > 0 && transparentPixels / sampledPixels >= SCRATCH_THRESHOLD) {
+    const ratio = sampledPixels > 0 ? transparentPixels / sampledPixels : 0;
+    setScratchRatio(Math.min(1, ratio / SCRATCH_THRESHOLD));
+
+    if (ratio >= SCRATCH_THRESHOLD) {
       triggerReveal();
     }
   }, [triggerReveal]);
@@ -219,47 +223,52 @@ export function ScratchRevealCard({
   };
 
   return (
-    <section className="w-full pt-3 pb-1">
+    <section className="w-full pt-4 pb-1">
       <div className="mb-2.5 flex items-center justify-between px-0.5">
-        <span className="font-mono text-[11px] font-medium tracking-wider text-[#FCD144] uppercase">
-          Passenger Reveal
+        <span className="font-mono text-[11px] font-medium text-[#FCD144]">
+          Today&apos;s ride note
         </span>
-        <span className="font-mono text-[11px] text-[#A3A3A3]">
+        <span className="font-mono text-[11px] text-[#A1A1AA]">
           Western Suburbs
         </span>
       </div>
 
       <div
         ref={containerRef}
-        className="relative mx-auto w-full max-w-[420px] min-h-[236px] overflow-hidden rounded-xl border border-[#FCD144] bg-[#0D0D0D]"
+        className="relative mx-auto w-full max-w-[420px] min-h-[236px] overflow-hidden rounded-xl border border-[#FCD144]/75 bg-[#121215]"
       >
-        <div className="relative flex min-h-[236px] flex-col justify-between p-5">
+        <motion.div
+          initial={false}
+          animate={foilFaded ? { opacity: 1, y: 0 } : { opacity: 0.92, y: 2 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="relative flex min-h-[236px] flex-col justify-between p-5"
+        >
           <div>
-            <p className="font-mono text-[11px] font-medium tracking-wider text-[#FCD144] uppercase">
-              UNLOCKED • {message.tag}
+            <p className="font-mono text-[11px] font-medium text-[#FCD144]">
+              {message.tag}
             </p>
 
-            <h1 className="mt-3 font-display text-lg leading-snug font-bold tracking-[-0.02em] text-[#FFFFFF]">
+            <h1 className="mt-2.5 font-display text-lg leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
               {message.headline}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+            <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
               {message.body}
             </p>
           </div>
 
-          <div className="mt-5 border-t border-[#222222] pt-3">
-            <p className="text-[11px] text-[#A3A3A3]">
+          <div className="mt-5 border-t border-[#26262B] pt-3">
+            <p className="text-[11px] text-[#A1A1AA]">
               Yes, you actually read ads inside an auto.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         <AnimatePresence>
           {!foilFaded && (
             <motion.div
               initial={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
+              exit={{ opacity: 0, scale: 1.01 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="absolute inset-0 z-10"
             >
               <canvas
@@ -272,6 +281,26 @@ export function ScratchRevealCard({
                 className="block h-full w-full cursor-crosshair select-none"
                 aria-label="Scratch off yellow foil to reveal your ride message"
               />
+              {/* Subtle Hairline foil sheen cue before scratching */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ x: "-120%" }}
+                animate={{ x: "220%" }}
+                transition={{
+                  repeat: Infinity,
+                  repeatDelay: 2.8,
+                  duration: 1.4,
+                  ease: "easeInOut",
+                }}
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
+              />
+              {/* Subtle Hairline scratch progress bar along bottom edge */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-[#0D0D0F]/20">
+                <div
+                  className="h-full w-full origin-left bg-[#0D0D0F]/75 transition-transform duration-100 ease-out"
+                  style={{ transform: `scaleX(${scratchRatio})` }}
+                />
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -282,7 +311,7 @@ export function ScratchRevealCard({
           <button
             type="button"
             onClick={triggerReveal}
-            className="min-h-[44px] px-3 py-2 text-xs text-[#A3A3A3] underline underline-offset-4 transition-[color,transform] duration-150 ease-out hover:text-[#FCD144] active:scale-[0.98] active:text-[#FCD144]"
+            className="min-h-[44px] px-3 py-2 text-xs text-[#A1A1AA] underline underline-offset-4 transition-[color,transform] duration-150 ease-out hover:text-[#FCD144] active:scale-[0.98] active:text-[#FCD144]"
           >
             Bumpy road? Tap to reveal instantly →
           </button>

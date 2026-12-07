@@ -48,42 +48,36 @@ export function TrustAndProof() {
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       className="mt-7 w-full space-y-7 pb-20"
     >
-      {/* Pilot Track Record Strip */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Pilot Track Record Strip (Editorial Divided Columns) */}
+      <div className="grid grid-cols-3 divide-x divide-[#2A2A30] border-y border-[#2A2A30] py-4">
         {PILOT_METRICS.map((metric) => (
-          <div
-            key={metric.value}
-            className="rounded-xl border border-[#222222] bg-[#0D0D0D] p-3 transition-[border-color] duration-150 ease-out hover:border-[#FCD144]/40"
-          >
+          <div key={metric.value} className="px-2.5 first:pl-0 last:pr-0">
             <p className="font-mono text-base font-bold text-[#FCD144] tabular-nums">
               {metric.value}
             </p>
-            <p className="mt-1 text-[11px] leading-snug text-[#A3A3A3]">
+            <p className="mt-1 text-[11px] leading-snug text-[#A1A1AA]">
               {metric.label}
             </p>
           </div>
         ))}
       </div>
 
-      {/* How It Works */}
+      {/* How It Works (Editorial Numbered Rules) */}
       <div>
-        <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#FFFFFF]">
+        <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#F5F4F0]">
           How it works
         </h3>
-        <div className="mt-3 space-y-2.5">
+        <div className="mt-2 divide-y divide-[#2A2A30] border-t border-[#2A2A30]">
           {HOW_IT_WORKS.map((item) => (
-            <div
-              key={item.step}
-              className="flex gap-3 rounded-xl border border-[#222222] bg-[#0D0D0D] p-3.5 transition-[border-color] duration-150 ease-out hover:border-[#FCD144]/40"
-            >
+            <div key={item.step} className="flex gap-3 py-3.5">
               <span className="font-mono text-sm font-bold text-[#FCD144]">
                 {item.step}.
               </span>
               <div>
-                <h4 className="font-display text-sm font-bold text-[#FFFFFF]">
+                <h4 className="font-display text-sm font-bold text-[#F5F4F0]">
                   {item.title}
                 </h4>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#A3A3A3]">
+                <p className="mt-0.5 text-xs leading-relaxed text-[#A1A1AA]">
                   {item.description}
                 </p>
               </div>
@@ -92,8 +86,8 @@ export function TrustAndProof() {
         </div>
       </div>
 
-      {/* Clean Black & Yellow Footer */}
-      <footer className="border-t border-[#222222] pt-5">
+      {/* Clean Editorial Footer */}
+      <footer className="border-t border-[#2A2A30] pt-5">
         <div className="flex items-center justify-between">
           <a
             href="https://samne.in"

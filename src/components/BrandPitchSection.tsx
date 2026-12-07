@@ -125,26 +125,26 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-      className="mt-7 w-full rounded-xl border border-[#FCD144] bg-[#0D0D0D] p-4"
+      className="mt-8 w-full border-t-2 border-[#FCD144] bg-[#151518] px-4 py-5"
     >
       <p className="font-mono text-xs font-medium text-[#FCD144]">
         For brands and agencies
       </p>
 
-      <h2 className="mt-2 font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#FFFFFF]">
+      <h2 className="mt-1.5 font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
         Put your brand inside 50+ Mumbai autos
       </h2>
 
-      <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
-        You just saw how commuters engage with what’s right in front of them.
-        Run an illuminated, QR-tracked campaign with 12–15 minutes of captive
-        eye-level attention per ride.
+      <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+        Commuters engage with what sits right in front of them. Run an
+        illuminated, QR-tracked campaign with 12–15 minutes of eye-level
+        attention per ride.
       </p>
 
       <div
         role="tablist"
         aria-label="Select Mumbai auto fleet size"
-        className="mt-4 grid grid-cols-3 gap-1.5 rounded-lg border border-[#222222] bg-[#000000] p-1"
+        className="mt-4 grid grid-cols-3 gap-1.5 rounded-lg border border-[#26262B] bg-[#0A0A0B] p-1"
       >
         {(["20", "50", "100"] as FleetTier[]).map((key) => {
           const item = FLEET_TIERS[key];
@@ -157,8 +157,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
               aria-selected={active}
               onClick={() => setSelectedTier(key)}
               className={`flex min-h-[44px] flex-col items-center justify-center rounded-md px-2 py-1.5 text-center transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.98] ${active
-                  ? "bg-[#FCD144] text-[#000000]"
-                  : "bg-transparent text-[#FFFFFF] hover:bg-[#141414] active:bg-[#141414]"
+                  ? "bg-[#FCD144] text-[#0A0A0B]"
+                  : "bg-transparent text-[#F4F4F5] hover:bg-[#18181C] active:bg-[#18181C]"
                 }`}
             >
               <span className="font-display text-xs font-bold">
@@ -184,22 +184,22 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ type: "spring", stiffness: 380, damping: 30 }}
-          className="mt-3 rounded-lg border border-[#222222] bg-[#000000] p-3.5"
+          className="mt-3 rounded-lg border border-[#26262B] bg-[#0A0A0B] p-3.5"
         >
-          <div className="grid grid-cols-2 gap-3 border-b border-[#222222] pb-2.5 tabular-nums">
+          <div className="grid grid-cols-2 gap-3 border-b border-[#26262B] pb-2.5 tabular-nums">
             <div>
               <p className="font-mono text-lg font-bold text-[#FCD144]">
                 {tier.passengers}
               </p>
-              <p className="mt-0.5 text-[11px] text-[#A3A3A3]">
+              <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
                 Monthly captive passengers
               </p>
             </div>
             <div>
-              <p className="font-mono text-lg font-bold text-[#FFFFFF]">
+              <p className="font-mono text-lg font-bold text-[#F4F4F5]">
                 {tier.exposure}
               </p>
-              <p className="mt-0.5 text-[11px] text-[#A3A3A3]">
+              <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
                 Eye-level exposure
               </p>
             </div>
@@ -215,7 +215,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#000000] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#0A0A0B] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
           <span>Book Pilot on WhatsApp</span>
@@ -224,7 +224,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
         <button
           type="button"
           onClick={() => setShowKitForm((prev) => !prev)}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#222222] bg-[#000000] px-4 py-3 font-display text-sm font-semibold text-[#FFFFFF] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#26262B] bg-[#0A0A0B] px-4 py-3 font-display text-sm font-semibold text-[#F4F4F5] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
         >
           <FileText className="h-4 w-4 text-[#FCD144]" strokeWidth={1.75} />
           <span>Request Media Kit &amp; Pricing</span>
