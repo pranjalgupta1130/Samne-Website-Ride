@@ -59,6 +59,25 @@ const DEVANAGARI_PROFANITY = [
   "येडझवा",
 ];
 
+const APATHETIC_META_PHRASES = [
+  "i don't care",
+  "i dont care",
+  "dont care",
+  "do not care",
+  "who cares",
+  "nobody cares",
+  "no one cares",
+  "why are you reading",
+  "why are you even reading",
+  "why you reading",
+  "why read this",
+  "whatever",
+  "waste of time",
+  "nothing to say",
+  "pointless",
+  "useless",
+];
+
 const SPAM_PATTERNS = [
   /https?:\/\/\S+/i,
   /www\.\S+/i,
@@ -111,7 +130,20 @@ export function isAppropriateNote(raw: string): boolean {
   }
 
   const normalized = normalizeForProfanityCheck(clean);
-  const compact = normalized.replace(/\s+/g, "");
+  const compact = normalized.replace(/['’`\s]+/g, "");
+  const collapsed = compact.replace(/(.)\1+/g, "$1");
+
+  for (const phrase of APATHETIC_META_PHRASES) {
+    const phraseCompact = phrase.replace(/['’`\s]+/g, "");
+    const phraseCollapsed = phraseCompact.replace(/(.)\1+/g, "$1");
+    if (
+      normalized.includes(phrase) ||
+      compact.includes(phraseCompact) ||
+      collapsed.includes(phraseCollapsed)
+    ) {
+      return false;
+    }
+  }
 
   for (const term of LATIN_PROFANITY) {
     const termCompact = term.replace(/\s+/g, "");

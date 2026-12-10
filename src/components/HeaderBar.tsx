@@ -39,7 +39,7 @@ export function HeaderBar({
             width={98}
             height={28}
             priority
-            className="h-7 w-auto object-contain transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
+            className="h-7 w-auto object-contain mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
           />
         </a>
 

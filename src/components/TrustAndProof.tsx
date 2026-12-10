@@ -69,7 +69,7 @@ export function TrustAndProof({ copy }: TrustAndProofProps) {
               alt="Samne"
               width={98}
               height={28}
-              className="h-7 w-auto object-contain transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
+              className="h-7 w-auto object-contain mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
             />
           </a>
           <span className="font-mono text-[11px] text-[#A3A3A3]">
