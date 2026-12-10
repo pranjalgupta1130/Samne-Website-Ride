@@ -4,11 +4,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Check, MessageSquareQuote, Send } from "lucide-react";
-import { MUMBAI_MESSAGES } from "@/lib/messages";
+import { TRANSLATIONS, type Lang } from "@/lib/i18n";
+import { isAppropriateNote, sanitizeRiderNote } from "@/lib/moderation";
 import { formatIstTimestamp, logScanEvent } from "@/lib/telemetry";
 import { HeaderBar } from "@/components/HeaderBar";
 import { ScratchRevealCard } from "@/components/ScratchRevealCard";
-import { CommuteMiniGame } from "@/components/CommuteMiniGame";
+import {
+  CommuteMiniGame,
+  getScoreIdentity,
+} from "@/components/CommuteMiniGame";
 import { RideReceiptCard } from "@/components/RideReceiptCard";
 import { BrandPitchSection } from "@/components/BrandPitchSection";
 import { TrustAndProof } from "@/components/TrustAndProof";
@@ -38,6 +42,9 @@ export function RideExperience({
   corridorLabel,
   initialMessageIndex,
 }: RideExperienceProps) {
+  const [lang, setLang] = useState<Lang>("en");
+  const t = TRANSLATIONS[lang];
+
   const [isRevealed, setIsRevealed] = useState(false);
   const [showPrevNote, setShowPrevNote] = useState(false);
   const [prevNote, setPrevNote] = useState<string | null>(null);
@@ -46,8 +53,7 @@ export function RideExperience({
   );
   const [loadingPrevNote, setLoadingPrevNote] = useState(false);
 
-  const [selectedVote, setSelectedVote] = useState<string | null>(null);
-  const [selectedEnergy, setSelectedEnergy] = useState<string | null>(null);
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
 
   const [noteInput, setNoteInput] = useState("");
   const [savedRiderNote, setSavedRiderNote] = useState<string | null>(null);
@@ -62,8 +68,8 @@ export function RideExperience({
   }, [autoId, zone]);
 
   const currentMessage =
-    MUMBAI_MESSAGES[initialMessageIndex % MUMBAI_MESSAGES.length] ??
-    MUMBAI_MESSAGES[0];
+    t.scratch.messages[initialMessageIndex % t.scratch.messages.length] ??
+    t.scratch.messages[0];
 
   const handleTogglePreviousNote = async () => {
     if (showPrevNote) {
@@ -88,11 +94,11 @@ export function RideExperience({
         setPrevNote(data.note);
         setPrevNoteSource(data.source === "live" ? "live" : "fallback");
       } else {
-        setPrevNote(FALLBACK_PREVIOUS_NOTE);
+        setPrevNote(t.relay.fallbackNote);
         setPrevNoteSource("fallback");
       }
     } catch {
-      setPrevNote(FALLBACK_PREVIOUS_NOTE);
+      setPrevNote(t.relay.fallbackNote);
       setPrevNoteSource("fallback");
     } finally {
       setLoadingPrevNote(false);
@@ -101,8 +107,18 @@ export function RideExperience({
 
   const handleSaveNote = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = noteInput.trim();
+    const trimmed = sanitizeRiderNote(noteInput);
     if (!trimmed || savingNote) return;
+
+    if (trimmed.length < 2) {
+      setNoteFeedback(t.relay.invalidFeedback);
+      return;
+    }
+
+    if (!isAppropriateNote(trimmed)) {
+      setNoteFeedback(t.relay.moderatedFeedback);
+      return;
+    }
 
     setSavingNote(true);
     setNoteFeedback(null);
@@ -115,36 +131,54 @@ export function RideExperience({
       });
       const data = (await res.json()) as {
         ok?: boolean;
+        accepted?: boolean;
         note?: string;
         error?: string;
       };
-      if (!res.ok || !data.ok || !data.note) {
-        setNoteFeedback(data.error ?? "Please enter a short note (2–90 chars).");
+      if (res.status === 422 || data.accepted === false) {
+        setNoteFeedback(t.relay.moderatedFeedback);
+      } else if (!res.ok || !data.ok || !data.note) {
+        setNoteFeedback(data.error ?? t.relay.invalidFeedback);
       } else {
         setSavedRiderNote(data.note);
         setNoteInput("");
-        setNoteFeedback("Saved to your receipt & passed on!");
+        setNoteFeedback(t.relay.savedFeedback);
       }
     } catch {
       setSavedRiderNote(trimmed.slice(0, 90));
       setNoteInput("");
-      setNoteFeedback("Added to your receipt!");
+      setNoteFeedback(t.relay.addedLocalFeedback);
     } finally {
       setSavingNote(false);
     }
   };
 
-  const bothQuestionsAnswered = Boolean(selectedVote && selectedEnergy);
+  const allQuestionsAnswered = t.quiz.questions.every(
+    (q) => quizAnswers[q.id] !== undefined
+  );
+  const quizScore = t.quiz.questions.reduce(
+    (acc, q) => (quizAnswers[q.id] === q.correctIndex ? acc + 1 : acc),
+    0
+  );
+  const scoreIdentity = getScoreIdentity(quizScore, t.quiz.identities);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#0D0D0F] text-[#F5F4F0]">
-        <HeaderBar />
+        <HeaderBar
+          lang={lang}
+          onChangeLang={setLang}
+          contactLabel={t.header.contactUs}
+        />
 
         <main className="mx-auto w-full max-w-[430px] px-4">
           {/* Step 1: Interactive Scratch-to-Reveal */}
           <ScratchRevealCard
             message={currentMessage}
+            foilLine1={t.scratch.foilLine1}
+            foilLine2={t.scratch.foilLine2}
+            foilHint={t.scratch.foilHint}
+            instantFallback={t.scratch.instantFallback}
             isRevealed={isRevealed}
             onReveal={() => setIsRevealed(true)}
           />
@@ -157,7 +191,7 @@ export function RideExperience({
               className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#26262B] bg-[#121215] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-[transform,border-color,background-color] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#18181C] active:scale-[0.98]"
             >
               <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} />
-              <span>Read the previous rider&apos;s message</span>
+              <span>{t.relay.readPreviousBtn}</span>
             </button>
 
             <AnimatePresence>
@@ -171,39 +205,38 @@ export function RideExperience({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
-                      From an earlier passenger
+                      {t.relay.fromEarlierLabel}
                     </p>
                     {!loadingPrevNote && (
                       <span className="font-mono text-[10px] text-[#A1A1AA]">
-                        {prevNoteSource === "live" ? "Recent rider" : "Sample note"}
+                        {prevNoteSource === "live"
+                          ? t.relay.recentRider
+                          : t.relay.sampleNote}
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-[#F4F4F5]">
                     {loadingPrevNote
-                      ? "Loading note..."
-                      : `“${prevNote ?? FALLBACK_PREVIOUS_NOTE}”`}
+                      ? t.relay.loadingNote
+                      : `“${prevNote ?? t.relay.fallbackNote}”`}
                   </p>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Step 3–5: 2 Quick Questions -> Leave a Note -> Transit Receipt */}
+          {/* Step 3–5: 5-Question Quiz -> Leave a Note -> Shareable Score Card */}
           <AnimatePresence>
             {isRevealed && (
               <div>
                 <CommuteMiniGame
-                  selectedVote={selectedVote}
-                  selectedEnergy={selectedEnergy}
-                  onVote={(choice) => {
-                    if (selectedVote) return;
-                    setSelectedVote(choice);
-                    if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
-                  }}
-                  onEnergyVote={(energy) => {
-                    if (selectedEnergy) return;
-                    setSelectedEnergy(energy);
+                  copy={t.quiz}
+                  answers={quizAnswers}
+                  onAnswer={(questionId, optionIndex) => {
+                    setQuizAnswers((prev) => {
+                      if (prev[questionId] !== undefined) return prev;
+                      return { ...prev, [questionId]: optionIndex };
+                    });
                     if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
                   }}
                 />
@@ -219,15 +252,14 @@ export function RideExperience({
                     htmlFor="next-rider-note"
                     className="block font-display text-sm font-bold text-[#F4F4F5]"
                   >
-                    Leave a message for the next rider
+                    {t.relay.leaveTitle}
                   </label>
                   <p className="mt-0.5 text-xs text-[#A1A1AA]">
-                    Optional, max 90 characters. Tap a quick note or write your
-                    own.
+                    {t.relay.leaveHint}
                   </p>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {QUICK_CHIPS.map((chip) => (
+                    {t.relay.quickChips.map((chip) => (
                       <button
                         key={chip}
                         type="button"
@@ -246,7 +278,7 @@ export function RideExperience({
                       maxLength={90}
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
-                      placeholder="Write a short note for the next passenger..."
+                      placeholder={t.relay.inputPlaceholder}
                       className="min-h-[44px] w-full rounded-lg border border-[#26262B] bg-[#0A0A0B] px-3 text-sm text-[#F4F4F5] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
                     />
                     <button
@@ -256,7 +288,7 @@ export function RideExperience({
                     >
                       <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
                       <span>
-                        {savingNote ? "Saving..." : "Save to Receipt / Pass It On"}
+                        {savingNote ? t.relay.savingBtn : t.relay.saveBtn}
                       </span>
                     </button>
                   </form>
@@ -277,14 +309,15 @@ export function RideExperience({
                   </AnimatePresence>
                 </motion.section>
 
-                {/* Transit Receipt (generated once both commute questions are answered) */}
-                {bothQuestionsAnswered && selectedVote && selectedEnergy && (
+                {/* Shareable Mumbaikar Score Card (generated once all 5 questions are answered) */}
+                {allQuestionsAnswered && (
                   <RideReceiptCard
-                    corridorLabel={corridorLabel}
+                    copy={t.scoreCard}
                     istTimestamp={istTimestamp || formatIstTimestamp()}
                     message={currentMessage}
-                    selectedVote={selectedVote}
-                    selectedEnergy={selectedEnergy}
+                    score={quizScore}
+                    totalQuestions={t.quiz.questions.length}
+                    identity={scoreIdentity}
                     riderNote={savedRiderNote}
                   />
                 )}
@@ -296,7 +329,7 @@ export function RideExperience({
           <section className="mt-8 w-full border-t border-[#2A2A30] pt-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-[#F5F4F0]">
-                About Samne
+                {t.about.heading}
               </h2>
               <a
                 href="https://www.linkedin.com/company/samne"
@@ -317,10 +350,7 @@ export function RideExperience({
             </div>
 
             <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
-              Samne places eye-level, backlit brand displays inside Mumbai
-              auto-rickshaws so brands capture 12–15 minutes of uninterrupted
-              passenger attention. Everyday rides become measurable QR-tracked
-              engagement instead of fleeting exterior wraps.
+              {t.about.body}
             </p>
 
             <div className="mt-4 overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]">
@@ -337,10 +367,10 @@ export function RideExperience({
           </section>
 
           {/* Brands / Media Kit */}
-          <BrandPitchSection autoId={autoId} zone={zone} />
+          <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />
 
           {/* Proof, How It Works & Clean Footer */}
-          <TrustAndProof />
+          <TrustAndProof copy={t.proof} />
         </main>
 
         {/* Floating Bottom-Right Official WhatsApp Icon Button */}

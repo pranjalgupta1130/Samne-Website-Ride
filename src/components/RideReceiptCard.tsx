@@ -3,37 +3,39 @@
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { toPng } from "html-to-image";
-import { Share2, Download } from "lucide-react";
-import type { CommuteMessage } from "@/lib/messages";
+import { Download, Share2 } from "lucide-react";
+import type { LocalizedMessage, ScoreIdentity, TranslationDict } from "@/lib/i18n";
 
 interface RideReceiptCardProps {
-  corridorLabel: string;
+  copy: TranslationDict["scoreCard"];
   istTimestamp: string;
-  message: CommuteMessage;
-  selectedVote: string;
-  selectedEnergy: string;
+  message: LocalizedMessage;
+  score: number;
+  totalQuestions: number;
+  identity: ScoreIdentity;
   riderNote: string | null;
 }
 
 export function RideReceiptCard({
-  corridorLabel,
+  copy,
   istTimestamp,
   message,
-  selectedVote,
-  selectedEnergy,
+  score,
+  totalQuestions,
+  identity,
   riderNote,
 }: RideReceiptCardProps) {
-  const receiptRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
 
-  const handleShareReceipt = async () => {
-    if (!receiptRef.current || isExporting) return;
+  const exportImage = async (mode: "download" | "share") => {
+    if (!cardRef.current || isExporting) return;
     setIsExporting(true);
     setExportStatus(null);
 
     try {
-      const dataUrl = await toPng(receiptRef.current, {
+      const dataUrl = await toPng(cardRef.current, {
         cacheBust: true,
         pixelRatio: 2,
         backgroundColor: "#000000",
@@ -41,31 +43,44 @@ export function RideReceiptCard({
 
       const response = await fetch(dataUrl);
       const blob = await response.blob();
-      const file = new File([blob], "samne-ride-receipt.png", {
+      const file = new File([blob], "samne-mumbaikar-score.png", {
         type: "image/png",
       });
 
       if (
+        mode === "share" &&
         typeof navigator !== "undefined" &&
-        typeof navigator.share === "function" &&
-        typeof navigator.canShare === "function" &&
-        navigator.canShare({ files: [file] })
+        typeof navigator.share === "function"
       ) {
+        const canShareFile =
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] });
+
+        if (canShareFile) {
+          await navigator.share({
+            title: `${score}/${totalQuestions} — ${identity.title}`,
+            text: `${identity.title}: ${identity.tagline} (${score}/${totalQuestions}) samne.in/ride`,
+            files: [file],
+          });
+          setExportStatus(copy.sharedStatus);
+          return;
+        }
+
         await navigator.share({
-          title: "My Ride Receipt",
-          text: `Mumbai Auto Ride • ${corridorLabel}`,
-          files: [file],
+          title: `${score}/${totalQuestions} — ${identity.title}`,
+          text: `${identity.title}: ${identity.tagline} (${score}/${totalQuestions}) — https://samne.in/ride`,
         });
-        setExportStatus("Shared!");
-      } else {
-        const link = document.createElement("a");
-        link.download = "samne-ride-receipt.png";
-        link.href = dataUrl;
-        link.click();
-        setExportStatus("Receipt PNG downloaded!");
+        setExportStatus(copy.sharedStatus);
+        return;
       }
+
+      const link = document.createElement("a");
+      link.download = "samne-mumbaikar-score.png";
+      link.href = dataUrl;
+      link.click();
+      setExportStatus(copy.downloadedStatus);
     } catch {
-      setExportStatus("Tap & hold receipt or try again.");
+      setExportStatus(copy.errorStatus);
     } finally {
       setIsExporting(false);
     }
@@ -78,49 +93,55 @@ export function RideReceiptCard({
       transition={{ type: "spring", stiffness: 360, damping: 30 }}
       className="mt-6 w-full"
     >
-      {/* Authentic Warm Cream Thermal Fare Slip */}
-      <div ref={receiptRef} className="w-full overflow-hidden bg-[#0D0D0F] p-1">
+      {/* Shareable Viral Score Card & Thermal Slip */}
+      <div ref={cardRef} className="w-full overflow-hidden bg-[#0D0D0F] p-1">
         <div className="ticket-edge-top w-full bg-[#FBF8F1]" />
         <div className="bg-[#FBF8F1] px-4 py-4 text-[#141416]">
           <div className="flex items-center justify-between border-b border-dashed border-[#D6D0C4] pb-3">
             <span className="font-mono text-xs font-bold tracking-wider text-[#141416] uppercase">
-              TRANSIT RECEIPT
+              {copy.header}
             </span>
             <span className="bg-[#FCD144] px-2 py-0.5 font-mono text-[10px] font-bold text-[#141416] uppercase">
-              METER ACTIVE • ZERO SURGE
+              {copy.stamp}
             </span>
+          </div>
+
+          {/* Score & Identity */}
+          <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold text-[#6B675E] uppercase">
+                {copy.scoreLabel}
+              </span>
+              <span className="font-mono text-2xl font-extrabold text-[#141416] tabular-nums">
+                {score}/{totalQuestions}
+              </span>
+            </div>
+            <h3 className="mt-1.5 font-display text-lg leading-snug font-bold text-[#141416]">
+              {identity.title}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#4B4840]">
+              {identity.tagline}
+            </p>
           </div>
 
           <div className="mt-3 space-y-2 border-b border-dashed border-[#D6D0C4] pb-3 font-mono text-xs tabular-nums">
             <div className="flex items-start justify-between gap-2">
-              <span className="text-[#6B675E]">IST TIME:</span>
+              <span className="text-[#6B675E]">{copy.istTimeLabel}</span>
               <span className="text-right font-medium text-[#141416]">
                 {istTimestamp}
               </span>
             </div>
             <div className="flex items-start justify-between gap-2">
-              <span className="text-[#6B675E]">AREA:</span>
+              <span className="text-[#6B675E]">{copy.areaLabel}</span>
               <span className="text-right font-semibold text-[#141416]">
-                {corridorLabel}
-              </span>
-            </div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[#6B675E]">COMMUTE POLL PICK:</span>
-              <span className="text-right font-bold text-[#141416]">
-                {selectedVote}
-              </span>
-            </div>
-            <div className="flex items-start justify-between gap-2">
-              <span className="text-[#6B675E]">BACKSEAT ENERGY:</span>
-              <span className="text-right font-semibold text-[#141416]">
-                {selectedEnergy}
+                {copy.areaValue}
               </span>
             </div>
           </div>
 
           <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
             <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
-              REVEALED MESSAGE
+              {copy.revealedMsgLabel}
             </p>
             <p className="mt-1 text-sm leading-relaxed font-medium text-[#141416]">
               {message.body}
@@ -129,7 +150,7 @@ export function RideReceiptCard({
 
           <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
             <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
-              NOTE FOR NEXT RIDER
+              {copy.noteLabel}
             </p>
             {riderNote ? (
               <p className="mt-1 text-xs leading-relaxed font-semibold text-[#141416]">
@@ -137,35 +158,41 @@ export function RideReceiptCard({
               </p>
             ) : (
               <p className="mt-1 inline-block border border-[#141416]/40 bg-[#FCD144]/40 px-2 py-0.5 font-mono text-[10px] font-bold text-[#141416] uppercase">
-                PASSED ON GOOD VIBES
+                {copy.defaultGoodVibes}
               </p>
             )}
           </div>
 
           <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#6B675E]">
-            <span>IN-AUTO TRANSIT MEDIA</span>
-            <span className="font-bold text-[#141416]">samne.in/ride</span>
+            <span>{copy.footerTag}</span>
+            <span className="font-bold text-[#141416]">Samne • Mumbai</span>
           </div>
         </div>
         <div className="ticket-edge-bottom w-full bg-[#FBF8F1]" />
       </div>
 
-      <button
-        type="button"
-        onClick={handleShareReceipt}
-        disabled={isExporting}
-        className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#141416] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98] disabled:opacity-60"
-      >
-        {isExporting ? (
-          <span>Generating Receipt PNG...</span>
-        ) : (
-          <>
-            <Share2 className="h-4 w-4" strokeWidth={2} />
-            <span>Share Receipt (Instagram / WhatsApp)</span>
-            <Download className="h-4 w-4" strokeWidth={2} />
-          </>
-        )}
-      </button>
+      {/* 1-Tap Download Card (PNG) & Share Buttons */}
+      <div className="mt-3 grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => void exportImage("download")}
+          disabled={isExporting}
+          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#FCD144] px-2.5 py-2.5 text-center font-display text-xs leading-tight font-bold text-[#141416] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98] disabled:opacity-60"
+        >
+          <Download className="h-4 w-4 shrink-0" strokeWidth={2} />
+          <span>{isExporting ? copy.generatingBtn : copy.downloadBtn}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void exportImage("share")}
+          disabled={isExporting}
+          className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[#FCD144] bg-[#151518] px-2.5 py-2.5 text-center font-display text-xs leading-tight font-bold text-[#FCD144] transition-[transform,background-color,color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FCD144] hover:text-[#141416] active:translate-y-0 active:scale-[0.98] disabled:opacity-60"
+        >
+          <Share2 className="h-4 w-4 shrink-0" strokeWidth={2} />
+          <span>{copy.shareBtn}</span>
+        </button>
+      </div>
 
       {exportStatus && (
         <p className="mt-1.5 text-center font-mono text-[11px] text-[#FCD144]">

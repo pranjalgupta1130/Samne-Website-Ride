@@ -3,22 +3,28 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
+import type { LocalizedMessage } from "@/lib/i18n";
 
 interface ScratchRevealCardProps {
-  message: {
-    id: string;
-    tag: string;
-    headline: string;
-    body: string;
-  };
+  message: LocalizedMessage;
+  foilLine1: string;
+  foilLine2: string;
+  foilHint: string;
+  instantFallback: string;
   isRevealed: boolean;
   onReveal: () => void;
 }
 
-const SCRATCH_THRESHOLD = 0.5;
+const SCRATCH_THRESHOLD = 0.13;
+const SCRATCH_STROKE_WIDTH = 76;
+const SCRATCH_TAP_RADIUS = SCRATCH_STROKE_WIDTH / 2;
 
 export function ScratchRevealCard({
   message,
+  foilLine1,
+  foilLine2,
+  foilHint,
+  instantFallback,
   isRevealed,
   onReveal,
 }: ScratchRevealCardProps) {
@@ -33,6 +39,7 @@ export function ScratchRevealCard({
   const triggerReveal = useCallback(() => {
     if (hasTriggeredRef.current) return;
     hasTriggeredRef.current = true;
+    setScratchRatio(1);
     setFoilFaded(true);
 
     try {
@@ -57,7 +64,7 @@ export function ScratchRevealCard({
 
     const rect = container.getBoundingClientRect();
     const width = Math.max(280, Math.floor(rect.width));
-    const height = Math.max(220, Math.floor(rect.height));
+    const height = Math.max(210, Math.floor(rect.height));
 
     canvas.width = width;
     canvas.height = height;
@@ -86,17 +93,16 @@ export function ScratchRevealCard({
 
     ctx.fillStyle = "#000000";
     ctx.textAlign = "center";
-    ctx.font = "600 11px monospace";
-    ctx.fillText("MUMBAI AUTO • PASSENGER DROP", width / 2, height / 2 - 30);
+    const maxTextWidth = Math.max(200, width - 40);
 
     ctx.font = "700 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText("SCRATCH TO REVEAL", width / 2, height / 2 + 2);
-    ctx.fillText("YOUR RIDE MESSAGE", width / 2, height / 2 + 26);
+    ctx.fillText(foilLine1, width / 2, height / 2 - 6, maxTextWidth);
+    ctx.fillText(foilLine2, width / 2, height / 2 + 20, maxTextWidth);
 
     ctx.font = "500 12px system-ui, -apple-system, sans-serif";
     ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
-    ctx.fillText("Swipe your finger across the foil", width / 2, height / 2 + 56);
-  }, []);
+    ctx.fillText(foilHint, width / 2, height / 2 + 52, maxTextWidth);
+  }, [foilLine1, foilLine2, foilHint]);
 
   useEffect(() => {
     if (isRevealed) {
@@ -120,7 +126,7 @@ export function ScratchRevealCard({
     let transparentPixels = 0;
     let sampledPixels = 0;
 
-    for (let i = 3; i < imageData.length; i += 64) {
+    for (let i = 3; i < imageData.length; i += 32) {
       sampledPixels++;
       if (imageData[i] < 128) {
         transparentPixels++;
@@ -148,7 +154,7 @@ export function ScratchRevealCard({
     ctx.globalCompositeOperation = "destination-out";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 46;
+    ctx.lineWidth = SCRATCH_STROKE_WIDTH;
 
     const prev = lastPointRef.current;
     ctx.beginPath();
@@ -157,7 +163,7 @@ export function ScratchRevealCard({
       ctx.lineTo(x, y);
       ctx.stroke();
     } else {
-      ctx.arc(x, y, 23, 0, Math.PI * 2);
+      ctx.arc(x, y, SCRATCH_TAP_RADIUS, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -173,7 +179,10 @@ export function ScratchRevealCard({
       isDrawingRef.current = true;
       lastPointRef.current = null;
       const touch = e.touches[0];
-      if (touch) scratchAt(touch.clientX, touch.clientY);
+      if (touch) {
+        scratchAt(touch.clientX, touch.clientY);
+        checkScratchProgress();
+      }
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -196,11 +205,13 @@ export function ScratchRevealCard({
     canvas.addEventListener("touchstart", handleTouchStart, { passive: false });
     canvas.addEventListener("touchmove", handleTouchMove, { passive: false });
     canvas.addEventListener("touchend", handleTouchEnd, { passive: false });
+    canvas.addEventListener("touchcancel", handleTouchEnd, { passive: false });
 
     return () => {
       canvas.removeEventListener("touchstart", handleTouchStart);
       canvas.removeEventListener("touchmove", handleTouchMove);
       canvas.removeEventListener("touchend", handleTouchEnd);
+      canvas.removeEventListener("touchcancel", handleTouchEnd);
     };
   }, [foilFaded, scratchAt, checkScratchProgress]);
 
@@ -208,6 +219,7 @@ export function ScratchRevealCard({
     isDrawingRef.current = true;
     lastPointRef.current = null;
     scratchAt(e.clientX, e.clientY);
+    checkScratchProgress();
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -224,43 +236,26 @@ export function ScratchRevealCard({
 
   return (
     <section className="w-full pt-4 pb-1">
-      <div className="mb-2.5 flex items-center justify-between px-0.5">
-        <span className="font-mono text-[11px] font-medium text-[#FCD144]">
-          Today&apos;s ride note
-        </span>
-        <span className="font-mono text-[11px] text-[#A1A1AA]">
-          Western Suburbs
-        </span>
-      </div>
-
       <div
         ref={containerRef}
-        className="relative mx-auto w-full max-w-[420px] min-h-[236px] overflow-hidden rounded-xl border border-[#FCD144]/75 bg-[#121215]"
+        className="relative mx-auto w-full max-w-[420px] min-h-[216px] overflow-hidden rounded-xl border border-[#FCD144]/75 bg-[#121215]"
       >
         <motion.div
           initial={false}
           animate={foilFaded ? { opacity: 1, y: 0 } : { opacity: 0.92, y: 2 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="relative flex min-h-[236px] flex-col justify-between p-5"
+          className="relative flex min-h-[216px] flex-col justify-center p-5"
         >
-          <div>
-            <p className="font-mono text-[11px] font-medium text-[#FCD144]">
-              {message.tag}
-            </p>
+          <p className="font-mono text-[11px] font-medium text-[#FCD144]">
+            {message.tag}
+          </p>
 
-            <h1 className="mt-2.5 font-display text-lg leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
-              {message.headline}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-              {message.body}
-            </p>
-          </div>
-
-          <div className="mt-5 border-t border-[#26262B] pt-3">
-            <p className="text-[11px] text-[#A1A1AA]">
-              Yes, you actually read ads inside an auto.
-            </p>
-          </div>
+          <h1 className="mt-2.5 font-display text-lg leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
+            {message.headline}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+            {message.body}
+          </p>
         </motion.div>
 
         <AnimatePresence>
@@ -313,7 +308,7 @@ export function ScratchRevealCard({
             onClick={triggerReveal}
             className="min-h-[44px] px-3 py-2 text-xs text-[#A1A1AA] underline underline-offset-4 transition-[color,transform] duration-150 ease-out hover:text-[#FCD144] active:scale-[0.98] active:text-[#FCD144]"
           >
-            Bumpy road? Tap to reveal instantly →
+            {instantFallback}
           </button>
         </div>
       )}

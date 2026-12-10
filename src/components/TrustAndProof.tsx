@@ -2,44 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import type { TranslationDict } from "@/lib/i18n";
 
-const PILOT_METRICS = [
-  {
-    value: "500+",
-    label: "Organic QR scans logged in 50-auto pilot",
-  },
-  {
-    value: "12–15 Min",
-    label: "Uninterrupted captive dwell time per ride",
-  },
-  {
-    value: "100%",
-    label: "Geotagged photo verification & live QR analytics",
-  },
-];
+interface TrustAndProofProps {
+  copy: TranslationDict["proof"];
+}
 
-const HOW_IT_WORKS = [
-  {
-    step: "01",
-    title: "Backlit Creative Prep",
-    description:
-      "Share your campaign goal and QR destination. We format your artwork for high-contrast, glare-free illumination inside the cabin.",
-  },
-  {
-    step: "02",
-    title: "Eye-Level Cabin Rollout",
-    description:
-      "Installed directly facing passengers across active Mumbai auto routes within 72 hours, capturing 12–15 minutes of undivided ride time.",
-  },
-  {
-    step: "03",
-    title: "Verified Proof & Live Scans",
-    description:
-      "Track real-time QR engagement alongside geotagged installation photos for complete on-ground accountability.",
-  },
-];
-
-export function TrustAndProof() {
+export function TrustAndProof({ copy }: TrustAndProofProps) {
   return (
     <motion.section
       initial={{ opacity: 0, y: 16 }}
@@ -50,7 +19,7 @@ export function TrustAndProof() {
     >
       {/* Pilot Track Record Strip (Editorial Divided Columns) */}
       <div className="grid grid-cols-3 divide-x divide-[#2A2A30] border-y border-[#2A2A30] py-4">
-        {PILOT_METRICS.map((metric) => (
+        {copy.metrics.map((metric) => (
           <div key={metric.value} className="px-2.5 first:pl-0 last:pr-0">
             <p className="font-mono text-base font-bold text-[#FCD144] tabular-nums">
               {metric.value}
@@ -65,10 +34,10 @@ export function TrustAndProof() {
       {/* How It Works (Editorial Numbered Rules) */}
       <div>
         <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[#F5F4F0]">
-          How it works
+          {copy.howHeading}
         </h3>
         <div className="mt-2 divide-y divide-[#2A2A30] border-t border-[#2A2A30]">
-          {HOW_IT_WORKS.map((item) => (
+          {copy.steps.map((item) => (
             <div key={item.step} className="flex gap-3 py-3.5">
               <span className="font-mono text-sm font-bold text-[#FCD144]">
                 {item.step}.
@@ -104,7 +73,7 @@ export function TrustAndProof() {
             />
           </a>
           <span className="font-mono text-[11px] text-[#A3A3A3]">
-            Samne • Mumbai
+            {copy.footerTagline}
           </span>
         </div>
 

@@ -1,0 +1,125 @@
+const LATIN_PROFANITY = [
+  "fuck",
+  "fuk",
+  "fck",
+  "fack",
+  "fvck",
+  "phuck",
+  "fuuck",
+  "shit",
+  "bitch",
+  "asshole",
+  "bastard",
+  "dick",
+  "cock",
+  "pussy",
+  "cunt",
+  "whore",
+  "slut",
+  "nigger",
+  "nigga",
+  "faggot",
+  "retard",
+  "rape",
+  "kill yourself",
+  "kys",
+  "chutiya",
+  "chutiye",
+  "madarchod",
+  "behenchod",
+  "bhenchod",
+  "bhosdike",
+  "bhosdi",
+  "gandu",
+  "randi",
+  "lavda",
+  "lauda",
+  "loda",
+  "harami",
+  "kamina",
+  "kamine",
+  "zhavnya",
+  "zavnya",
+  "yedzava",
+];
+
+const DEVANAGARI_PROFANITY = [
+  "चूतिया",
+  "चूतिये",
+  "मादरचोद",
+  "बहनचोद",
+  "भोसडी",
+  "भोसडीके",
+  "गांडू",
+  "रंडी",
+  "हरामी",
+  "लवडा",
+  "लौडा",
+  "झवण्या",
+  "येडझवा",
+];
+
+const SPAM_PATTERNS = [
+  /https?:\/\/\S+/i,
+  /www\.\S+/i,
+  /\b[a-z0-9-]+\.(com|in|net|org|io|co|xyz|me)\b/i,
+  /\b(?:\+?\d[\d\s\-().]{7,}\d)\b/,
+  /\b(buy now|free money|click here|dm for|telegram me|whatsapp me)\b/i,
+];
+
+export function sanitizeRiderNote(raw: string): string {
+  return raw
+    .replace(/<[^>]*>/g, "")
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 90);
+}
+
+function normalizeForProfanityCheck(text: string): string {
+  // Map common leetspeak & collapse repeated characters (e.g., f u c k, f@ck, fuuuck)
+  const leet = text
+    .toLowerCase()
+    .replace(/@/g, "a")
+    .replace(/0/g, "o")
+    .replace(/[1!|]/g, "i")
+    .replace(/3/g, "e")
+    .replace(/4/g, "a")
+    .replace(/[$5]/g, "s")
+    .replace(/7/g, "t")
+    .replace(/[*_.\-]+/g, "");
+
+  return leet.replace(/(.)\1{2,}/g, "$1");
+}
+
+export function isAppropriateNote(raw: string): boolean {
+  const clean = sanitizeRiderNote(raw);
+  if (clean.length < 2 || clean.length > 90) {
+    return false;
+  }
+
+  for (const pattern of SPAM_PATTERNS) {
+    if (pattern.test(clean)) {
+      return false;
+    }
+  }
+
+  for (const word of DEVANAGARI_PROFANITY) {
+    if (clean.includes(word)) {
+      return false;
+    }
+  }
+
+  const normalized = normalizeForProfanityCheck(clean);
+  const compact = normalized.replace(/\s+/g, "");
+
+  for (const term of LATIN_PROFANITY) {
+    const termCompact = term.replace(/\s+/g, "");
+    const wordRegex = new RegExp(`\\b${term}\\b`, "i");
+    if (wordRegex.test(normalized) || compact.includes(termCompact)) {
+      return false;
+    }
+  }
+
+  return true;
+}

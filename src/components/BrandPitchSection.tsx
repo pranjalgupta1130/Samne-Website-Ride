@@ -3,45 +3,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, FileText, MessageCircle } from "lucide-react";
+import type { TranslationDict } from "@/lib/i18n";
 
 type FleetTier = "20" | "50" | "100";
-
-interface TierInfo {
-  label: string;
-  badge?: string;
-  passengers: string;
-  exposure: string;
-  summary: string;
-}
-
-const FLEET_TIERS: Record<FleetTier, TierInfo> = {
-  "20": {
-    label: "20 Autos",
-    passengers: "21,600",
-    exposure: "~4,300+ hrs",
-    summary: "Hyperlocal corridor test",
-  },
-  "50": {
-    label: "50 Autos",
-    badge: "Popular",
-    passengers: "54,000",
-    exposure: "~10,800+ hrs",
-    summary: "Western Suburbs dominance",
-  },
-  "100": {
-    label: "100 Autos",
-    passengers: "1,08,000",
-    exposure: "~21,600+ hrs",
-    summary: "High-frequency city cluster blitz",
-  },
-};
 
 interface BrandPitchSectionProps {
   autoId: string | null;
   zone: string | null;
+  copy: TranslationDict["brands"];
 }
 
-export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
+export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps) {
   const [selectedTier, setSelectedTier] = useState<FleetTier>("50");
   const [showKitForm, setShowKitForm] = useState(false);
 
@@ -52,7 +24,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const tier = FLEET_TIERS[selectedTier];
+  const tier = copy.tiers[selectedTier];
   const whatsappText = encodeURIComponent(
     `Hi, I scanned the auto QR and want details for a ${selectedTier}-auto Mumbai campaign.`
   );
@@ -67,7 +39,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
     const cleanContact = contact.trim();
 
     if (!cleanBrand || !cleanName || !cleanContact) {
-      setSubmitError("Brand Name, Person Name, and Phone / Email are required.");
+      setSubmitError(copy.requiredError);
       return;
     }
 
@@ -112,7 +84,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
         setContact("");
       }
     } catch {
-      setSubmitError("Network error — please try WhatsApp or retry.");
+      setSubmitError(copy.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -128,17 +100,15 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
       className="mt-8 w-full border-t-2 border-[#FCD144] bg-[#151518] px-4 py-5"
     >
       <p className="font-mono text-xs font-medium text-[#FCD144]">
-        For brands and agencies
+        {copy.eyebrow}
       </p>
 
       <h2 className="mt-1.5 font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
-        Put your brand inside 50+ Mumbai autos
+        {copy.heading}
       </h2>
 
       <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-        Commuters engage with what sits right in front of them. Run an
-        illuminated, QR-tracked campaign with 12–15 minutes of eye-level
-        attention per ride.
+        {copy.subcopy}
       </p>
 
       <div
@@ -147,7 +117,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
         className="mt-4 grid grid-cols-3 gap-1.5 rounded-lg border border-[#26262B] bg-[#0A0A0B] p-1"
       >
         {(["20", "50", "100"] as FleetTier[]).map((key) => {
-          const item = FLEET_TIERS[key];
+          const item = copy.tiers[key];
           const active = selectedTier === key;
           return (
             <button
@@ -164,12 +134,12 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
               <span className="font-display text-xs font-bold">
                 {item.label}
               </span>
-              {item.badge && (
+              {key === "50" && (
                 <span
                   className={`font-mono text-[9px] uppercase ${active ? "text-[#000000]/80" : "text-[#FCD144]"
                     }`}
                 >
-                  {item.badge}
+                  {copy.popularBadge}
                 </span>
               )}
             </button>
@@ -192,7 +162,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 {tier.passengers}
               </p>
               <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
-                Monthly captive passengers
+                {copy.passengersLabel}
               </p>
             </div>
             <div>
@@ -200,7 +170,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 {tier.exposure}
               </p>
               <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
-                Eye-level exposure
+                {copy.exposureLabel}
               </p>
             </div>
           </div>
@@ -218,7 +188,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#0A0A0B] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={2} />
-          <span>Book Pilot on WhatsApp</span>
+          <span>{copy.whatsappCta}</span>
         </a>
 
         <button
@@ -227,7 +197,7 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
           className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#26262B] bg-[#0A0A0B] px-4 py-3 font-display text-sm font-semibold text-[#F4F4F5] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
         >
           <FileText className="h-4 w-4 text-[#FCD144]" strokeWidth={1.75} />
-          <span>Request Media Kit &amp; Pricing</span>
+          <span>{copy.mediaKitBtn}</span>
         </button>
       </div>
 
@@ -249,8 +219,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 required
                 value={brandName}
                 onChange={(e) => setBrandName(e.target.value)}
-                placeholder="Brand Name"
-                aria-label="Brand Name"
+                placeholder={copy.brandPlaceholder}
+                aria-label={copy.brandPlaceholder}
                 className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
               />
               <input
@@ -258,8 +228,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Person Name"
-                aria-label="Person Name"
+                placeholder={copy.personPlaceholder}
+                aria-label={copy.personPlaceholder}
                 className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
               />
               <input
@@ -267,8 +237,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 required
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                placeholder="Phone / Email"
-                aria-label="Phone or Email"
+                placeholder={copy.contactPlaceholder}
+                aria-label={copy.contactPlaceholder}
                 className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
               />
 
@@ -278,8 +248,8 @@ export function BrandPitchSection({ autoId, zone }: BrandPitchSectionProps) {
                 className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#FCD144] px-4 text-xs font-bold text-[#000000] transition-[transform,background-color] duration-150 ease-out hover:bg-[#E2B82E] active:scale-[0.98] disabled:opacity-60"
               >
                 {submitting
-                  ? "Sending..."
-                  : `Send ${selectedTier}-Auto Media Kit`}
+                  ? copy.sending
+                  : `${copy.sendPrefix} ${selectedTier}${copy.sendSuffix}`}
               </button>
 
               {submitSuccess && (

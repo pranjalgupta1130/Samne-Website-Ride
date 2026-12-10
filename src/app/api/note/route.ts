@@ -3,6 +3,8 @@ import {
   fetchLatestPersistedNote,
   forwardWebhookEvent,
 } from "@/lib/persistence";
+import { isAppropriateNote, sanitizeRiderNote } from "@/lib/moderation";
+import { checkRateLimit, parseBoundedJson } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -12,37 +14,8 @@ const FALLBACK_NOTES = [
   "Window seat breeze + zero surge = small wins. Have a good one!",
 ];
 
-const BLOCKED_WORDS = [
-  "fuck",
-  "shit",
-  "bitch",
-  "asshole",
-  "bastard",
-  "chutiya",
-  "madarchod",
-  "behenchod",
-];
-
 // In-memory store for the active server instance; falls back to curated notes
 const recentNotes: Array<{ text: string; recorded_at: string }> = [];
-
-function sanitizeNote(raw: string): string {
-  // Strip URLs/links and HTML angle brackets
-  let clean = raw
-    .replace(/https?:\/\/\S+/gi, "")
-    .replace(/www\.\S+/gi, "")
-    .replace(/[<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 90);
-
-  for (const word of BLOCKED_WORDS) {
-    const regex = new RegExp(`\\b${word}\\b`, "gi");
-    clean = clean.replace(regex, "***");
-  }
-
-  return clean.trim();
-}
 
 export async function GET() {
   const recordedAt = new Date().toISOString();
@@ -90,51 +63,81 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const recordedAt = new Date().toISOString();
 
-  try {
-    const body = (await request.json()) as { note?: string };
-    const rawNote = typeof body.note === "string" ? body.note : "";
-    const sanitized = sanitizeNote(rawNote);
-
-    if (!sanitized || sanitized.length < 2) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "Please write a short note (2–90 characters) without links.",
-          recorded_at: recordedAt,
-        },
-        { status: 400 }
-      );
-    }
-
-    recentNotes.push({ text: sanitized, recorded_at: recordedAt });
-    if (recentNotes.length > 50) {
-      recentNotes.shift();
-    }
-
-    const payload = {
-      note: sanitized,
-      recorded_at: recordedAt,
-    };
-
-    console.info("[SAMNE_RIDER_NOTE]", payload);
-    await forwardWebhookEvent("note", payload);
-
-    return NextResponse.json(
-      {
-        ok: true,
-        note: sanitized,
-        recorded_at: recordedAt,
-      },
-      { status: 201 }
-    );
-  } catch {
+  if (!checkRateLimit(request, "note", 15, 60_000)) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Invalid note payload.",
+        accepted: false,
+        error: "Too many requests. Please wait a moment.",
+        recorded_at: recordedAt,
+      },
+      { status: 429 }
+    );
+  }
+
+  const parsed = await parseBoundedJson<{ note?: unknown }>(request, 2048);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        accepted: false,
+        error: parsed.error,
         recorded_at: recordedAt,
       },
       { status: 400 }
     );
   }
+
+  const rawNote = typeof parsed.data.note === "string" ? parsed.data.note : "";
+  const sanitized = sanitizeRiderNote(rawNote);
+
+  if (!sanitized || sanitized.length < 2) {
+    return NextResponse.json(
+      {
+        ok: false,
+        accepted: false,
+        fallbackKept: true,
+        error: "Please write a short note (2–90 characters).",
+        recorded_at: recordedAt,
+      },
+      { status: 400 }
+    );
+  }
+
+  if (!isAppropriateNote(sanitized)) {
+    // Do NOT overwrite recentNotes; keep previous appropriate note active
+    return NextResponse.json(
+      {
+        ok: false,
+        accepted: false,
+        fallbackKept: true,
+        error: "Let's keep notes friendly for the next passenger.",
+        recorded_at: recordedAt,
+      },
+      { status: 422 }
+    );
+  }
+
+  recentNotes.push({ text: sanitized, recorded_at: recordedAt });
+  if (recentNotes.length > 50) {
+    recentNotes.shift();
+  }
+
+  const payload = {
+    note: sanitized,
+    recorded_at: recordedAt,
+  };
+
+  console.info("[SAMNE_RIDER_NOTE]", payload);
+  await forwardWebhookEvent("note", payload);
+
+  return NextResponse.json(
+    {
+      ok: true,
+      accepted: true,
+      note: sanitized,
+      recorded_at: recordedAt,
+    },
+    { status: 201 }
+  );
 }

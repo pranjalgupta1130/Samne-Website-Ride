@@ -1,167 +1,38 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Radio, CheckCircle2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { CheckCircle2, XCircle } from "lucide-react";
+import type { ScoreIdentity, TranslationDict } from "@/lib/i18n";
 
-export interface PollOption {
-  id: string;
-  label: string;
-  baseVotes: number;
-}
-
-const ROUTE_OPTIONS: PollOption[] = [
-  { id: "sv-road", label: "SV Road", baseVotes: 38 },
-  { id: "linking-road", label: "Linking Road", baseVotes: 34 },
-  { id: "weh-junction", label: "WEH Junction", baseVotes: 28 },
-];
-
-const ENERGY_OPTIONS: PollOption[] = [
-  { id: "locking-in", label: "Locking in", baseVotes: 31 },
-  { id: "window-breeze", label: "Window breeze mode", baseVotes: 42 },
-  { id: "surviving-traffic", label: "Just surviving traffic", baseVotes: 27 },
-];
-
-export function computePollPercentages(
-  options: PollOption[],
-  selectedLabel: string | null
-): Record<string, number> {
-  const counts = options.map((opt) =>
-    selectedLabel === opt.label ? opt.baseVotes + 1 : opt.baseVotes
-  );
-  const total = counts.reduce((sum, val) => sum + val, 0);
-
-  if (total <= 0 || options.length === 0) {
-    return Object.fromEntries(options.map((opt) => [opt.label, 0]));
-  }
-
-  const rawPercents = counts.map((count) => Math.floor((count / total) * 100));
-  const remainder = 100 - rawPercents.reduce((sum, val) => sum + val, 0);
-
-  // Distribute remainder deterministically to the largest-fraction / selected option
-  const targetIdx =
-    selectedLabel !== null
-      ? Math.max(
-        0,
-        options.findIndex((opt) => opt.label === selectedLabel)
-      )
-      : 0;
-  rawPercents[targetIdx] = (rawPercents[targetIdx] ?? 0) + remainder;
-
-  return Object.fromEntries(
-    options.map((opt, idx) => [opt.label, rawPercents[idx] ?? 0])
-  );
-}
-
-interface PollBlockProps {
-  question: string;
-  options: PollOption[];
-  selected: string | null;
-  onSelect: (label: string) => void;
-}
-
-function PollBlock({ question, options, selected, onSelect }: PollBlockProps) {
-  const percentages = computePollPercentages(options, selected);
-  const isLocked = selected !== null;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-base font-bold tracking-[-0.02em] text-[#F4F4F5]">
-          {question}
-        </h2>
-        {isLocked && (
-          <motion.span
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="shrink-0 font-mono text-[10px] font-medium text-[#FCD144]"
-          >
-            Locked
-          </motion.span>
-        )}
-      </div>
-
-      <div className="mt-3 space-y-2">
-        {options.map((option, idx) => {
-          const isSelected = selected === option.label;
-          const displayPercent = percentages[option.label] ?? 0;
-
-          return (
-            <motion.button
-              key={option.id}
-              type="button"
-              disabled={isLocked}
-              whileTap={isLocked ? undefined : { scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              onClick={() => {
-                if (isLocked) return;
-                onSelect(option.label);
-              }}
-              className={`relative flex min-h-[48px] w-full items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left transition-[transform,border-color,background-color,opacity] duration-150 ease-out ${isSelected
-                  ? "cursor-default border-[#FCD144] bg-[#18181C]"
-                  : isLocked
-                    ? "cursor-default border-[#26262B]/70 bg-[#0A0A0B]/70 opacity-60"
-                    : "cursor-pointer border-[#26262B] bg-[#0A0A0B] hover:border-[#FCD144]/70 hover:bg-[#161619] active:border-[#FCD144]"
-                }`}
-            >
-              {selected && (
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: displayPercent / 100 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 320,
-                    damping: 30,
-                    delay: idx * 0.04,
-                  }}
-                  className={`pointer-events-none absolute inset-y-0 left-0 w-full origin-left ${isSelected ? "bg-[#FCD144]/20" : "bg-[#F4F4F5]/5"
-                    }`}
-                />
-              )}
-
-              <span className="relative z-10 flex items-center gap-2 text-sm font-semibold text-[#F4F4F5]">
-                {isSelected && (
-                  <CheckCircle2
-                    className="h-4 w-4 text-[#FCD144]"
-                    strokeWidth={2}
-                  />
-                )}
-                {option.label}
-              </span>
-
-              {selected ? (
-                <span
-                  className={`relative z-10 font-mono text-xs font-bold tabular-nums ${isSelected ? "text-[#FCD144]" : "text-[#A1A1AA]"
-                    }`}
-                >
-                  {displayPercent}%
-                </span>
-              ) : (
-                <span className="relative z-10 font-mono text-[11px] text-[#A1A1AA]">
-                  Select
-                </span>
-              )}
-            </motion.button>
-          );
-        })}
-      </div>
-    </div>
-  );
+export function getScoreIdentity(
+  score: number,
+  identities: TranslationDict["quiz"]["identities"]
+): ScoreIdentity {
+  if (score <= 1) return identities.low;
+  if (score <= 3) return identities.mid;
+  return identities.high;
 }
 
 interface CommuteMiniGameProps {
-  selectedVote: string | null;
-  selectedEnergy: string | null;
-  onVote: (optionLabel: string) => void;
-  onEnergyVote: (optionLabel: string) => void;
+  copy: TranslationDict["quiz"];
+  answers: Record<string, number>;
+  onAnswer: (questionId: string, optionIndex: number) => void;
 }
 
 export function CommuteMiniGame({
-  selectedVote,
-  selectedEnergy,
-  onVote,
-  onEnergyVote,
+  copy,
+  answers,
+  onAnswer,
 }: CommuteMiniGameProps) {
+  const answeredCount = copy.questions.filter(
+    (q) => answers[q.id] !== undefined
+  ).length;
+  const totalQuestions = copy.questions.length;
+  const score = copy.questions.reduce(
+    (acc, q) => (answers[q.id] === q.correctIndex ? acc + 1 : acc),
+    0
+  );
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 12 }}
@@ -169,27 +40,139 @@ export function CommuteMiniGame({
       transition={{ type: "spring", stiffness: 360, damping: 30 }}
       className="mt-6 w-full border-y border-[#2A2A30] bg-[#151518]/65 px-3 py-5"
     >
-      <div className="mb-4 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#FCD144]">
-          <Radio className="h-3.5 w-3.5" strokeWidth={1.75} />
-          Mumbai commute poll
-        </span>
+      <div className="mb-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] font-medium text-[#FCD144]">
+            {copy.badge}
+          </span>
+          <span className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
+            {answeredCount}/{totalQuestions} • {copy.scorePrefix} {score}/
+            {totalQuestions}
+          </span>
+        </div>
+
+        <h2 className="mt-1.5 font-display text-xl font-bold tracking-[-0.02em] text-[#F5F4F0]">
+          {copy.title}
+        </h2>
+        <p className="mt-0.5 text-xs text-[#A1A1AA]">{copy.subtitle}</p>
+
+        {/* GPU-composited progress hairline */}
+        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#2A2A30]">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{
+              scaleX: totalQuestions > 0 ? answeredCount / totalQuestions : 0,
+            }}
+            transition={{ type: "spring", stiffness: 320, damping: 30 }}
+            className="h-full w-full origin-left bg-[#FCD144]"
+          />
+        </div>
       </div>
 
-      <PollBlock
-        question="Which stretch tests your patience most today?"
-        options={ROUTE_OPTIONS}
-        selected={selectedVote}
-        onSelect={onVote}
-      />
+      <div className="divide-y divide-[#2A2A30]">
+        {copy.questions.map((q, qIdx) => {
+          const pickedIndex = answers[q.id];
+          const isLocked = pickedIndex !== undefined;
 
-      <div className="mt-5 border-t border-[#2A2A30] pt-4">
-        <PollBlock
-          question="Current backseat energy?"
-          options={ENERGY_OPTIONS}
-          selected={selectedEnergy}
-          onSelect={onEnergyVote}
-        />
+          return (
+            <div key={q.id} className="py-4 first:pt-2 last:pb-1">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-display text-sm leading-snug font-bold text-[#F5F4F0]">
+                  <span className="mr-1.5 font-mono text-xs text-[#FCD144]">
+                    {qIdx + 1}.
+                  </span>
+                  {q.question}
+                </h3>
+                {isLocked && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    className="shrink-0 font-mono text-[10px] font-medium text-[#FCD144]"
+                  >
+                    {copy.locked}
+                  </motion.span>
+                )}
+              </div>
+
+              <div className="mt-2.5 space-y-2">
+                {q.options.map((optLabel, optIdx) => {
+                  const isSelected = pickedIndex === optIdx;
+                  const isCorrect = optIdx === q.correctIndex;
+
+                  let stateStyle =
+                    "cursor-pointer border-[#2A2A30] bg-[#0D0D0F] hover:border-[#FCD144]/70 hover:bg-[#18181C] active:border-[#FCD144]";
+                  if (isLocked) {
+                    if (isSelected && isCorrect) {
+                      stateStyle =
+                        "cursor-default border-[#FCD144] bg-[#1D1D22]";
+                    } else if (isSelected && !isCorrect) {
+                      stateStyle =
+                        "cursor-default border-[#A1A1AA] bg-[#18181C]";
+                    } else if (isCorrect) {
+                      stateStyle =
+                        "cursor-default border-[#FCD144]/50 bg-[#0D0D0F]/80 opacity-85";
+                    } else {
+                      stateStyle =
+                        "cursor-default border-[#2A2A30]/60 bg-[#0D0D0F]/60 opacity-55";
+                    }
+                  }
+
+                  return (
+                    <motion.button
+                      key={`${q.id}-${optIdx}`}
+                      type="button"
+                      disabled={isLocked}
+                      whileTap={isLocked ? undefined : { scale: 0.98 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      onClick={() => {
+                        if (isLocked) return;
+                        onAnswer(q.id, optIdx);
+                      }}
+                      className={`relative flex min-h-[44px] w-full items-center justify-between overflow-hidden rounded-xl border px-3.5 py-2.5 text-left transition-[transform,border-color,background-color,opacity] duration-150 ease-out ${stateStyle}`}
+                    >
+                      <span className="relative z-10 flex items-center gap-2 text-sm font-medium text-[#F5F4F0]">
+                        {isLocked && isCorrect && (
+                          <CheckCircle2
+                            className="h-4 w-4 shrink-0 text-[#FCD144]"
+                            strokeWidth={2}
+                          />
+                        )}
+                        {isLocked && isSelected && !isCorrect && (
+                          <XCircle
+                            className="h-4 w-4 shrink-0 text-[#A1A1AA]"
+                            strokeWidth={2}
+                          />
+                        )}
+                        <span>{optLabel}</span>
+                      </span>
+
+                      {!isLocked && (
+                        <span className="relative z-10 font-mono text-[11px] text-[#A1A1AA]">
+                          {copy.selectHint}
+                        </span>
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence>
+                {isLocked && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="mt-2 font-mono text-xs text-[#FCD144]"
+                  >
+                    {q.comment}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
       </div>
     </motion.section>
   );
