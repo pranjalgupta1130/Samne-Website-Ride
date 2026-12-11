@@ -78,10 +78,45 @@ const APATHETIC_META_PHRASES = [
   "useless",
 ];
 
+const CONTACT_SOLICITATION_PHRASES = [
+  "contact me",
+  "dm me",
+  "text me",
+  "msg me",
+  "message me",
+  "call me",
+  "reach me",
+  "ping me",
+  "follow me",
+  "add me",
+  "hmu",
+  "hit me up",
+  "my ig",
+  "my insta",
+  "my instagram",
+  "my snap",
+  "my snapchat",
+  "my tg",
+  "my telegram",
+  "my wa",
+  "my whatsapp",
+  "my fb",
+  "my facebook",
+  "my linkedin",
+  "my yt",
+  "my youtube",
+  "my twitter",
+  "my id",
+  "my handle",
+];
+
 const SPAM_PATTERNS = [
   /https?:\/\/\S+/i,
   /www\.\S+/i,
   /\b[a-z0-9-]+\.(com|in|net|org|io|co|xyz|me)\b/i,
+  /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i,
+  /(^|\s)@[a-z0-9._]{2,}/i,
+  /\b(ig|insta|instagram|snap|snapchat|telegram|tg|whatsapp|wa|fb|facebook|linkedin|youtube|yt|twitter|x\.com)\b(?:\s*(?:is|id|handle|:|-|=)?\s*[_@a-z0-9][a-z0-9._]{2,})/i,
   /\b(?:\+?\d[\d\s\-().]{7,}\d)\b/,
   /\b(buy now|free money|click here|dm for|telegram me|whatsapp me)\b/i,
 ];
@@ -133,7 +168,7 @@ export function isAppropriateNote(raw: string): boolean {
   const compact = normalized.replace(/['’`\s]+/g, "");
   const collapsed = compact.replace(/(.)\1+/g, "$1");
 
-  for (const phrase of APATHETIC_META_PHRASES) {
+  for (const phrase of [...APATHETIC_META_PHRASES, ...CONTACT_SOLICITATION_PHRASES]) {
     const phraseCompact = phrase.replace(/['’`\s]+/g, "");
     const phraseCollapsed = phraseCompact.replace(/(.)\1+/g, "$1");
     if (
