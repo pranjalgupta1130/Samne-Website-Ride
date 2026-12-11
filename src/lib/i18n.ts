@@ -31,28 +31,13 @@ export interface TranslationDict {
     instantFallback: string;
     messages: LocalizedMessage[];
   };
-  relay: {
-    readPreviousBtn: string;
-    fromEarlierLabel: string;
-    recentRider: string;
-    sampleNote: string;
-    loadingNote: string;
-    fallbackNote: string;
-    leaveTitle: string;
-    leaveHint: string;
-    quickChips: [string, string, string];
-    inputPlaceholder: string;
-    saveBtn: string;
-    savingBtn: string;
-    savedFeedback: string;
-    addedLocalFeedback: string;
-    invalidFeedback: string;
-    moderatedFeedback: string;
-  };
   quiz: {
     badge: string;
     title: string;
     subtitle: string;
+    introHint: string;
+    startBtn: string;
+    questionPrefix: string;
     locked: string;
     selectHint: string;
     scorePrefix: string;
@@ -65,15 +50,11 @@ export interface TranslationDict {
   };
   scoreCard: {
     header: string;
-    stamp: string;
     istTimeLabel: string;
     areaLabel: string;
     areaValue: string;
     scoreLabel: string;
     revealedMsgLabel: string;
-    noteLabel: string;
-    defaultGoodVibes: string;
-    footerTag: string;
     downloadBtn: string;
     shareBtn: string;
     generatingBtn: string;
@@ -167,32 +148,13 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         },
       ],
     },
-    relay: {
-      readPreviousBtn: "Read the previous rider's message",
-      fromEarlierLabel: "From an earlier passenger",
-      recentRider: "Recent rider",
-      sampleNote: "Sample note",
-      loadingNote: "Loading note...",
-      fallbackNote: "Hope your driver takes the breezy lane and your chai is waiting.",
-      leaveTitle: "Leave a message for the next rider",
-      leaveHint: "Optional, max 90 characters. Tap a quick note or write your own.",
-      quickChips: [
-        "Have a smooth ride!",
-        "Grab a cutting chai after",
-        "You're right on time",
-      ],
-      inputPlaceholder: "Write a short note for the next passenger...",
-      saveBtn: "Save to Receipt / Pass It On",
-      savingBtn: "Saving...",
-      savedFeedback: "Saved to your receipt & passed on!",
-      addedLocalFeedback: "Added to your receipt!",
-      invalidFeedback: "Please enter a short note (2–90 chars).",
-      moderatedFeedback: "Let's keep notes friendly for the next passenger.",
-    },
     quiz: {
       badge: "MUMBAIKAR CHECK",
       title: "Are you a true Mumbaikar?",
-      subtitle: "Take this 60-second quiz to find out.",
+      subtitle: "Take a 60 sec Quiz",
+      introHint: "Tap to play",
+      startBtn: "Start Quiz",
+      questionPrefix: "Question",
       locked: "Locked",
       selectHint: "Select",
       scorePrefix: "Score",
@@ -250,19 +212,15 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     },
     scoreCard: {
       header: "MUMBAIKAR SCORE CARD",
-      stamp: "METER ACTIVE • ZERO SURGE",
       istTimeLabel: "IST TIME:",
       areaLabel: "AREA:",
       areaValue: "Western Suburbs",
       scoreLabel: "QUIZ SCORE:",
       revealedMsgLabel: "REVEALED MESSAGE",
-      noteLabel: "NOTE FOR NEXT RIDER",
-      defaultGoodVibes: "PASSED ON GOOD VIBES",
-      footerTag: "IN-AUTO TRANSIT MEDIA",
-      downloadBtn: "Download Card (PNG)",
+      downloadBtn: "Download Card",
       shareBtn: "Share",
-      generatingBtn: "Generating PNG...",
-      downloadedStatus: "Score card PNG downloaded!",
+      generatingBtn: "Generating...",
+      downloadedStatus: "Score card downloaded!",
       sharedStatus: "Shared!",
       errorStatus: "Tap & hold card or try again.",
     },
@@ -381,32 +339,13 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         },
       ],
     },
-    relay: {
-      readPreviousBtn: "पिछले यात्री का मैसेज पढ़ें",
-      fromEarlierLabel: "पिछले यात्री की ओर से",
-      recentRider: "ताज़ा यात्री",
-      sampleNote: "सैंपल नोट",
-      loadingNote: "मैसेज लोड हो रहा है...",
-      fallbackNote: "उम्मीद है आपका सफर सुहाना हो और आगे गरम चाय इंतज़ार कर रही हो।",
-      leaveTitle: "अगले यात्री के लिए एक मैसेज छोड़ें",
-      leaveHint: "वैकल्पिक, अधिकतम 90 अक्षर। जल्दी से एक विकल्प चुनें या खुद लिखें।",
-      quickChips: [
-        "आपका सफर शुभ हो!",
-        "उतरने के बाद एक कटिंग चाय पीना",
-        "आप बिल्कुल समय पर हैं",
-      ],
-      inputPlaceholder: "अगले यात्री के लिए छोटा सा नोट लिखें...",
-      saveBtn: "रसीद में सेव करें / आगे भेजें",
-      savingBtn: "सेव हो रहा है...",
-      savedFeedback: "रसीद में सेव हुआ और आगे भेजा गया!",
-      addedLocalFeedback: "आपकी रसीद में जुड़ गया!",
-      invalidFeedback: "कृपया 2 से 90 अक्षरों का छोटा नोट लिखें।",
-      moderatedFeedback: "कृपया अगले यात्री के लिए साफ और अच्छा संदेश लिखें।",
-    },
     quiz: {
       badge: "मुंबईकर टेस्ट",
-      title: "क्या आप असली मुंबईकर हैं?",
-      subtitle: "जानने के लिए यह 60-सेकंड का क्विज़ खेलें।",
+      title: "क्या आप सच्चे मुंबईकर हैं?",
+      subtitle: "60 सेकंड का क्विज़ खेलें",
+      introHint: "खेलने के लिए टैप करें",
+      startBtn: "क्विज़ शुरू करें",
+      questionPrefix: "सवाल",
       locked: "लॉक",
       selectHint: "चुनें",
       scorePrefix: "स्कोर",
@@ -464,19 +403,15 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     },
     scoreCard: {
       header: "मुंबईकर स्कोर कार्ड",
-      stamp: "मीटर चालू • जीरो सर्ज",
       istTimeLabel: "समय (IST):",
       areaLabel: "क्षेत्र:",
       areaValue: "वेस्टर्न सबर्ब्स",
       scoreLabel: "क्विज़ स्कोर:",
       revealedMsgLabel: "आपका मैसेज",
-      noteLabel: "अगले यात्री के लिए नोट",
-      defaultGoodVibes: "अच्छी वाइब्स आगे भेजीं",
-      footerTag: "इन-ऑटो ट्रांजिट मीडिया",
-      downloadBtn: "कार्ड डाउनलोड करें (PNG)",
+      downloadBtn: "कार्ड डाउनलोड करें",
       shareBtn: "शेयर करें",
-      generatingBtn: "PNG बन रहा है...",
-      downloadedStatus: "स्कोर कार्ड PNG डाउनलोड हो गया!",
+      generatingBtn: "तैयार हो रहा है...",
+      downloadedStatus: "स्कोर कार्ड डाउनलोड हो गया!",
       sharedStatus: "शेयर किया गया!",
       errorStatus: "कार्ड को दबाकर रखें या फिर प्रयास करें।",
     },
@@ -595,32 +530,13 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         },
       ],
     },
-    relay: {
-      readPreviousBtn: "मागील प्रवाशाचा संदेश वाचा",
-      fromEarlierLabel: "आधीच्या प्रवाशाकडून",
-      recentRider: "ताजा प्रवासी",
-      sampleNote: "नमुना संदेश",
-      loadingNote: "संदेश लोड होत आहे...",
-      fallbackNote: "तुमचा प्रवास सुखकर होवो आणि पुढे गरम चहा तुमची वाट पाहत असो.",
-      leaveTitle: "पुढच्या प्रवाशासाठी एक संदेश लिहा",
-      leaveHint: "ऐच्छिक, कमाल 90 अक्षरे. झटपट पर्याय निवडा किंवा स्वतः लिहा.",
-      quickChips: [
-        "तुमचा प्रवास सुखकर होवो!",
-        "उतरल्यावर एक कटिंग चहा घ्या",
-        "तुम्ही अगदी वेळेवर आहात",
-      ],
-      inputPlaceholder: "पुढच्या प्रवाशासाठी छोटा संदेश लिहा...",
-      saveBtn: "पावतीवर सेव्ह करा / पुढे पाठवा",
-      savingBtn: "सेव्ह होत आहे...",
-      savedFeedback: "पावतीवर सेव्ह झाला आणि पुढे पाठवला!",
-      addedLocalFeedback: "तुमच्या पावतीवर जोडला!",
-      invalidFeedback: "कृपया 2 ते 90 अक्षरांचा छोटा संदेश लिहा.",
-      moderatedFeedback: "कृपया पुढच्या प्रवाशासाठी छान आणि सभ्य संदेश लिहा.",
-    },
     quiz: {
       badge: "मुंबईकर परीक्षा",
       title: "तुम्ही खरे मुंबईकर आहात का?",
-      subtitle: "ओळखण्यासाठी ही 60-सेकंदांची प्रश्नमंजुषा खेळा.",
+      subtitle: "60 सेकंदांचा क्विझ खेळा",
+      introHint: "खेळण्यासाठी टॅप करा",
+      startBtn: "क्विझ सुरू करा",
+      questionPrefix: "प्रश्न",
       locked: "लॉक",
       selectHint: "निवडा",
       scorePrefix: "गुण",
@@ -678,19 +594,15 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     },
     scoreCard: {
       header: "मुंबईकर स्कोअर कार्ड",
-      stamp: "मीटर चालू • झिरो सर्ज",
       istTimeLabel: "वेळ (IST):",
       areaLabel: "परिसर:",
       areaValue: "वेस्टर्न सबर्ब्स",
       scoreLabel: "क्विझ गुण:",
       revealedMsgLabel: "तुमचा संदेश",
-      noteLabel: "पुढच्या प्रवाशासाठी संदेश",
-      defaultGoodVibes: "चांगल्या शुभेच्छा पुढे पाठवल्या",
-      footerTag: "इन-ऑटो ट्रान्झिट मीडिया",
-      downloadBtn: "कार्ड डाउनलोड करा (PNG)",
+      downloadBtn: "कार्ड डाउनलोड करा",
       shareBtn: "शेअर करा",
-      generatingBtn: "PNG तयार होत आहे...",
-      downloadedStatus: "स्कोअर कार्ड PNG डाउनलोड झाले!",
+      generatingBtn: "तयार होत आहे...",
+      downloadedStatus: "स्कोअर कार्ड डाउनलोड झाले!",
       sharedStatus: "शेअर केले!",
       errorStatus: "कार्ड दाबून धरा किंवा पुन्हा प्रयत्न करा.",
     },

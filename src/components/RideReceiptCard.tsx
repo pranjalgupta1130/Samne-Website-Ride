@@ -13,7 +13,6 @@ interface RideReceiptCardProps {
   score: number;
   totalQuestions: number;
   identity: ScoreIdentity;
-  riderNote: string | null;
 }
 
 export function RideReceiptCard({
@@ -23,7 +22,6 @@ export function RideReceiptCard({
   score,
   totalQuestions,
   identity,
-  riderNote,
 }: RideReceiptCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -101,9 +99,6 @@ export function RideReceiptCard({
             <span className="font-mono text-xs font-bold tracking-wider text-[#141416] uppercase">
               {copy.header}
             </span>
-            <span className="bg-[#FCD144] px-2 py-0.5 font-mono text-[10px] font-bold text-[#141416] uppercase">
-              {copy.stamp}
-            </span>
           </div>
 
           {/* Score & Identity */}
@@ -148,23 +143,7 @@ export function RideReceiptCard({
             </p>
           </div>
 
-          <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
-            <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
-              {copy.noteLabel}
-            </p>
-            {riderNote ? (
-              <p className="mt-1 text-xs leading-relaxed font-semibold text-[#141416]">
-                “{riderNote}”
-              </p>
-            ) : (
-              <p className="mt-1 inline-block border border-[#141416]/40 bg-[#FCD144]/40 px-2 py-0.5 font-mono text-[10px] font-bold text-[#141416] uppercase">
-                {copy.defaultGoodVibes}
-              </p>
-            )}
-          </div>
-
-          <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#6B675E]">
-            <span>{copy.footerTag}</span>
+          <div className="mt-3 flex items-center justify-end font-mono text-[10px] text-[#6B675E]">
             <span className="font-bold text-[#141416]">Samne • Mumbai</span>
           </div>
         </div>

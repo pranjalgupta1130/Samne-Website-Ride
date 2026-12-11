@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { Check, MessageSquareQuote, Send } from "lucide-react";
+import { MotionConfig } from "motion/react";
 import { TRANSLATIONS, type Lang } from "@/lib/i18n";
-import { isAppropriateNote, sanitizeRiderNote } from "@/lib/moderation";
 import { formatIstTimestamp, logScanEvent } from "@/lib/telemetry";
 import { HeaderBar } from "@/components/HeaderBar";
 import { ScratchRevealCard } from "@/components/ScratchRevealCard";
@@ -27,39 +25,17 @@ interface RideExperienceProps {
 const FLOATING_WHATSAPP_URL =
   "https://wa.me/917506698348?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20you";
 
-const QUICK_CHIPS = [
-  "Have a smooth ride!",
-  "Grab a cutting chai after",
-  "You're right on time",
-];
-
-const FALLBACK_PREVIOUS_NOTE =
-  "Hope your driver takes the breezy lane and your chai is waiting.";
-
 export function RideExperience({
   autoId,
   zone,
-  corridorLabel,
   initialMessageIndex,
 }: RideExperienceProps) {
   const [lang, setLang] = useState<Lang>("en");
   const t = TRANSLATIONS[lang];
 
   const [isRevealed, setIsRevealed] = useState(false);
-  const [showPrevNote, setShowPrevNote] = useState(false);
-  const [prevNote, setPrevNote] = useState<string | null>(null);
-  const [prevNoteSource, setPrevNoteSource] = useState<"live" | "fallback">(
-    "fallback"
-  );
-  const [loadingPrevNote, setLoadingPrevNote] = useState(false);
-
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
-
-  const [noteInput, setNoteInput] = useState("");
-  const [savedRiderNote, setSavedRiderNote] = useState<string | null>(null);
-  const [savingNote, setSavingNote] = useState(false);
-  const [noteFeedback, setNoteFeedback] = useState<string | null>(null);
-
+  const [quizCompleted, setQuizCompleted] = useState(false);
   const [istTimestamp, setIstTimestamp] = useState<string>("");
 
   useEffect(() => {
@@ -71,91 +47,10 @@ export function RideExperience({
     t.scratch.messages[initialMessageIndex % t.scratch.messages.length] ??
     t.scratch.messages[0];
 
-  const handleTogglePreviousNote = async () => {
-    if (showPrevNote) {
-      setShowPrevNote(false);
-      return;
-    }
-    setShowPrevNote(true);
-    if (prevNote) return;
+  const handleCompleteQuiz = useCallback(() => {
+    setQuizCompleted(true);
+  }, []);
 
-    setLoadingPrevNote(true);
-    try {
-      const res = await fetch("/api/note", {
-        cache: "no-store",
-        signal: AbortSignal.timeout(4000),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        source?: "live" | "fallback";
-        note?: string;
-      };
-      if (res.ok && data.ok && typeof data.note === "string" && data.note.trim()) {
-        setPrevNote(data.note);
-        setPrevNoteSource(data.source === "live" ? "live" : "fallback");
-      } else {
-        setPrevNote(t.relay.fallbackNote);
-        setPrevNoteSource("fallback");
-      }
-    } catch {
-      setPrevNote(t.relay.fallbackNote);
-      setPrevNoteSource("fallback");
-    } finally {
-      setLoadingPrevNote(false);
-    }
-  };
-
-  const handleSaveNote = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = sanitizeRiderNote(noteInput);
-    if (!trimmed || savingNote) return;
-
-    if (trimmed.length < 2) {
-      setNoteFeedback(t.relay.invalidFeedback);
-      return;
-    }
-
-    if (!isAppropriateNote(trimmed)) {
-      setNoteFeedback(t.relay.moderatedFeedback);
-      return;
-    }
-
-    setSavingNote(true);
-    setNoteFeedback(null);
-
-    try {
-      const res = await fetch("/api/note", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ note: trimmed }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        accepted?: boolean;
-        note?: string;
-        error?: string;
-      };
-      if (res.status === 422 || data.accepted === false) {
-        setNoteFeedback(t.relay.moderatedFeedback);
-      } else if (!res.ok || !data.ok || !data.note) {
-        setNoteFeedback(data.error ?? t.relay.invalidFeedback);
-      } else {
-        setSavedRiderNote(data.note);
-        setNoteInput("");
-        setNoteFeedback(t.relay.savedFeedback);
-      }
-    } catch {
-      setSavedRiderNote(trimmed.slice(0, 90));
-      setNoteInput("");
-      setNoteFeedback(t.relay.addedLocalFeedback);
-    } finally {
-      setSavingNote(false);
-    }
-  };
-
-  const allQuestionsAnswered = t.quiz.questions.every(
-    (q) => quizAnswers[q.id] !== undefined
-  );
   const quizScore = t.quiz.questions.reduce(
     (acc, q) => (quizAnswers[q.id] === q.correctIndex ? acc + 1 : acc),
     0
@@ -183,150 +78,37 @@ export function RideExperience({
             onReveal={() => setIsRevealed(true)}
           />
 
-          {/* Step 2: Read Previous Rider's Message */}
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={handleTogglePreviousNote}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#26262B] bg-[#121215] px-4 py-2.5 font-mono text-xs font-medium text-[#FCD144] transition-[transform,border-color,background-color] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#18181C] active:scale-[0.98]"
-            >
-              <MessageSquareQuote className="h-4 w-4" strokeWidth={1.75} />
-              <span>{t.relay.readPreviousBtn}</span>
-            </button>
+          {/* Step 2: Compact Single-Box 5-Question Quiz -> Shareable Score Card (Always visible below Scratch Card) */}
+          <CommuteMiniGame
+            copy={t.quiz}
+            answers={quizAnswers}
+            isCompleted={quizCompleted}
+            onAnswer={(questionId, optionIndex) => {
+              setQuizAnswers((prev) => {
+                if (prev[questionId] !== undefined) return prev;
+                return { ...prev, [questionId]: optionIndex };
+              });
+              if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
+            }}
+            onComplete={handleCompleteQuiz}
+          />
 
-            <AnimatePresence>
-              {showPrevNote && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="mt-2 rounded-xl border border-[#FCD144]/40 bg-[#121215] p-3.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="font-mono text-[10px] tracking-wider text-[#FCD144] uppercase">
-                      {t.relay.fromEarlierLabel}
-                    </p>
-                    {!loadingPrevNote && (
-                      <span className="font-mono text-[10px] text-[#A1A1AA]">
-                        {prevNoteSource === "live"
-                          ? t.relay.recentRider
-                          : t.relay.sampleNote}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm leading-relaxed text-[#F4F4F5]">
-                    {loadingPrevNote
-                      ? t.relay.loadingNote
-                      : `“${prevNote ?? t.relay.fallbackNote}”`}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Step 3–5: 5-Question Quiz -> Leave a Note -> Shareable Score Card */}
-          <AnimatePresence>
-            {isRevealed && (
-              <div>
-                <CommuteMiniGame
-                  copy={t.quiz}
-                  answers={quizAnswers}
-                  onAnswer={(questionId, optionIndex) => {
-                    setQuizAnswers((prev) => {
-                      if (prev[questionId] !== undefined) return prev;
-                      return { ...prev, [questionId]: optionIndex };
-                    });
-                    if (!istTimestamp) setIstTimestamp(formatIstTimestamp());
-                  }}
-                />
-
-                {/* Leave a Message for the Next Rider */}
-                <motion.section
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  className="mt-4 rounded-xl border border-[#26262B] bg-[#121215] p-4"
-                >
-                  <label
-                    htmlFor="next-rider-note"
-                    className="block font-display text-sm font-bold text-[#F4F4F5]"
-                  >
-                    {t.relay.leaveTitle}
-                  </label>
-                  <p className="mt-0.5 text-xs text-[#A1A1AA]">
-                    {t.relay.leaveHint}
-                  </p>
-
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {t.relay.quickChips.map((chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        onClick={() => setNoteInput(chip)}
-                        className="min-h-[36px] rounded-full border border-[#26262B] bg-[#0A0A0B] px-3 py-1.5 text-xs text-[#F4F4F5] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
-                      >
-                        {chip}
-                      </button>
-                    ))}
-                  </div>
-
-                  <form onSubmit={handleSaveNote} className="mt-3 space-y-2">
-                    <input
-                      id="next-rider-note"
-                      type="text"
-                      maxLength={90}
-                      value={noteInput}
-                      onChange={(e) => setNoteInput(e.target.value)}
-                      placeholder={t.relay.inputPlaceholder}
-                      className="min-h-[44px] w-full rounded-lg border border-[#26262B] bg-[#0A0A0B] px-3 text-sm text-[#F4F4F5] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={savingNote || !noteInput.trim()}
-                      className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FCD144] bg-[#0A0A0B] px-4 text-xs font-bold text-[#FCD144] transition-[transform,background-color,color,border-color] duration-150 ease-out hover:bg-[#FCD144] hover:text-[#0A0A0B] active:scale-[0.98] disabled:opacity-50"
-                    >
-                      <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      <span>
-                        {savingNote ? t.relay.savingBtn : t.relay.saveBtn}
-                      </span>
-                    </button>
-                  </form>
-
-                  <AnimatePresence>
-                    {noteFeedback && (
-                      <motion.p
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.18, ease: "easeOut" }}
-                        className="mt-2 flex items-center gap-1.5 font-mono text-[11px] text-[#FCD144]"
-                      >
-                        <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-                        <span>{noteFeedback}</span>
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.section>
-
-                {/* Shareable Mumbaikar Score Card (generated once all 5 questions are answered) */}
-                {allQuestionsAnswered && (
-                  <RideReceiptCard
-                    copy={t.scoreCard}
-                    istTimestamp={istTimestamp || formatIstTimestamp()}
-                    message={currentMessage}
-                    score={quizScore}
-                    totalQuestions={t.quiz.questions.length}
-                    identity={scoreIdentity}
-                    riderNote={savedRiderNote}
-                  />
-                )}
-              </div>
-            )}
-          </AnimatePresence>
+          {quizCompleted && (
+            <RideReceiptCard
+              copy={t.scoreCard}
+              istTimestamp={istTimestamp || formatIstTimestamp()}
+              message={currentMessage}
+              score={quizScore}
+              totalQuestions={t.quiz.questions.length}
+              identity={scoreIdentity}
+            />
+          )}
 
           {/* Open Editorial About Samne Section (Before Brands / Media Kit) */}
-          <section className="mt-8 w-full border-t border-[#2A2A30] pt-6">
+          <section
+            id="about-samne"
+            className="mt-8 scroll-mt-16 w-full border-t border-[#2A2A30] pt-6"
+          >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-[#F5F4F0]">
                 {t.about.heading}
