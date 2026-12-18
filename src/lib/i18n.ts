@@ -72,6 +72,9 @@ export interface TranslationDict {
     sendBtn: string;
     sending: string;
     requiredError: string;
+    sentSuccess: string;
+    queuedSuccess: string;
+    retryError: string;
     networkError: string;
     scannedEyebrow: string;
     scannedHeading: string;
@@ -220,6 +223,10 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sending: "Sending...",
       requiredError:
         "Company Name, Name, Email id, and Designation are required.",
+      sentSuccess: "Media kit sent to {email}. Please check your inbox.",
+      queuedSuccess:
+        "Request saved! Our team will email the media kit to {email} shortly.",
+      retryError: "Could not send your request right now. Please try again.",
       networkError: "Network error. Please try WhatsApp or retry.",
       scannedEyebrow: "What you just scanned",
       scannedHeading: "Mumbai's most captive attention network.",
@@ -367,6 +374,11 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sending: "भेजा जा रहा है...",
       requiredError:
         "कंपनी का नाम, नाम, ईमेल आईडी और पद आवश्यक हैं।",
+      sentSuccess:
+        "मीडिया किट {email} पर भेज दी गई है। कृपया अपना इनबॉक्स देखें।",
+      queuedSuccess:
+        "अनुरोध सहेजा गया! हमारी टीम जल्द ही {email} पर मीडिया किट भेजेगी।",
+      retryError: "अभी अनुरोध भेजा नहीं जा सका। कृपया पुनः प्रयास करें।",
       networkError: "नेटवर्क त्रुटि। कृपया WhatsApp करें या पुनः प्रयास करें।",
       scannedEyebrow: "आपने अभी जो स्कैन किया",
       scannedHeading: "मुंबई का सबसे ध्यान केंद्रित नेटवर्क।",
@@ -514,6 +526,11 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sending: "पाठवत आहे...",
       requiredError:
         "कंपनीचे नाव, नाव, ईमेल आयडी आणि पद आवश्यक आहे.",
+      sentSuccess:
+        "मीडिया किट {email} वर पाठवले आहे. कृपया तुमचा इनबॉक्स तपासा.",
+      queuedSuccess:
+        "विनंती जतन केली आहे! आमची टीम लवकरच {email} वर मीडिया किट पाठवेल.",
+      retryError: "सध्या विनंती पाठवता आली नाही. कृपया पुन्हा प्रयत्न करा.",
       networkError: "नेटवर्क त्रुटी. कृपया WhatsApp करा किंवा पुन्हा प्रयत्न करा.",
       scannedEyebrow: "तुम्ही आत्ता जे स्कॅन केले",
       scannedHeading: "मुंबईतील सर्वात लक्षवेधी जाहिरात नेटवर्क.",

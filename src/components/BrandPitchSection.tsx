@@ -70,12 +70,13 @@ export function BrandPitchSection({
       });
       const data = (await res.json()) as {
         ok?: boolean;
+        emailSent?: boolean;
         recorded_at?: string;
         message?: string;
         error?: string;
       };
       if (!res.ok || !data.ok) {
-        setSubmitError(data.error ?? copy.requiredError);
+        setSubmitError(data.error ?? copy.retryError);
       } else {
         const stamp = data.recorded_at
           ? ` (${new Date(data.recorded_at).toLocaleTimeString("en-IN", {
@@ -84,9 +85,11 @@ export function BrandPitchSection({
               minute: "2-digit",
             })} IST)`
           : "";
-        setSubmitSuccess(
-          `${data.message ?? "Media kit requested! We will reach out shortly."}${stamp}`
-        );
+        const statusMsg =
+          data.emailSent === false
+            ? copy.queuedSuccess.replace("{email}", cleanEmail)
+            : copy.sentSuccess.replace("{email}", cleanEmail);
+        setSubmitSuccess(`${statusMsg}${stamp}`);
         setBrandName("");
         setName("");
         setEmail("");
