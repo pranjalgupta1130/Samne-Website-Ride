@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import { MotionConfig } from "motion/react";
 import { TRANSLATIONS, type Lang } from "@/lib/i18n";
 import { formatIstTimestamp, logScanEvent } from "@/lib/telemetry";
@@ -22,8 +21,12 @@ interface RideExperienceProps {
   initialMessageIndex: number;
 }
 
-const FLOATING_WHATSAPP_URL =
-  "https://wa.me/917506698348?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20you";
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Hi there, I’m interested in exploring a campaign with Samne. My company is [_ _ _], and I’d love to understand whether the format could be a good fit for our brand. Could you share more details?";
+
+const FLOATING_WHATSAPP_URL = `https://wa.me/917506698348?text=${encodeURIComponent(
+  DEFAULT_WHATSAPP_MESSAGE
+)}`;
 
 export function RideExperience({
   autoId,
@@ -104,54 +107,10 @@ export function RideExperience({
             />
           )}
 
-          {/* Open Editorial About Samne Section (Before Brands / Media Kit) */}
-          <section
-            id="about-samne"
-            className="mt-8 scroll-mt-16 w-full border-t border-[#2A2A30] pt-6"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-[#F5F4F0]">
-                {t.about.heading}
-              </h2>
-              <a
-                href="https://www.linkedin.com/company/samne"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Samne on LinkedIn"
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-lg bg-[#0A66C2] text-[#FFFFFF] transition-[transform,filter] duration-150 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-95"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                >
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
-            </div>
-
-            <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
-              {t.about.body}
-            </p>
-
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]">
-              <div className="relative aspect-[4/3] w-full bg-[#0D0D0F]">
-                <Image
-                  src="/images/samne-auto-driver.jpg"
-                  alt="In-auto backlit display inside a Mumbai auto-rickshaw"
-                  fill
-                  sizes="(max-width: 430px) 92vw, 400px"
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Brands / Media Kit */}
+          {/* Brands / Captive Network & Media Kit */}
           <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />
 
-          {/* Proof, How It Works & Clean Footer */}
+          {/* Clean Footer */}
           <TrustAndProof copy={t.proof} />
         </main>
 
@@ -160,8 +119,8 @@ export function RideExperience({
           href={FLOATING_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#FFFFFF] shadow-lg transition-[transform,box-shadow,filter] duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 hover:shadow-xl active:translate-y-0 active:scale-95"
+          aria-label="Chat with Samne on WhatsApp"
+          className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] p-3 text-[#FFFFFF] shadow-lg shadow-black/30 transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-[#20BD5A] hover:shadow-xl hover:shadow-black/40 active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD144]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -169,7 +128,12 @@ export function RideExperience({
             className="h-6 w-6"
             aria-hidden="true"
           >
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.56.34.07.12.07.71-.17 1.39z" />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.14c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.69-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.23-8.22 8.23z"
+            />
+            <path d="M16.57 14.35c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.17 0-.44.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.07-.1-.23-.17-.48-.29z" />
           </svg>
         </a>
       </div>

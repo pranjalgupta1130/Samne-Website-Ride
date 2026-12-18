@@ -35,7 +35,6 @@ export interface TranslationDict {
     badge: string;
     title: string;
     subtitle: string;
-    introHint: string;
     startBtn: string;
     questionPrefix: string;
     locked: string;
@@ -62,46 +61,26 @@ export interface TranslationDict {
     sharedStatus: string;
     errorStatus: string;
   };
-  about: {
-    heading: string;
-    body: string;
-  };
   brands: {
-    eyebrow: string;
     heading: string;
-    subcopy: string;
-    popularBadge: string;
-    tiers: {
-      "20": { label: string; passengers: string; exposure: string; summary: string };
-      "50": { label: string; passengers: string; exposure: string; summary: string };
-      "100": { label: string; passengers: string; exposure: string; summary: string };
-    };
-    passengersLabel: string;
-    exposureLabel: string;
-    whatsappCta: string;
     mediaKitBtn: string;
-    brandPlaceholder: string;
-    personPlaceholder: string;
-    contactPlaceholder: string;
-    sendPrefix: string;
-    sendSuffix: string;
+    brandLabel: string;
+    personLabel: string;
+    emailLabel: string;
+    designationLabel: string;
+    notesLabel: string;
+    sendBtn: string;
     sending: string;
     requiredError: string;
     networkError: string;
+    scannedEyebrow: string;
+    scannedHeading: string;
+    scannedSubcopy: string;
+    chatPrompt: string;
   };
   proof: {
-    metrics: [
-      { value: string; label: string },
-      { value: string; label: string },
-      { value: string; label: string }
-    ];
-    howHeading: string;
-    steps: [
-      { step: string; title: string; description: string },
-      { step: string; title: string; description: string },
-      { step: string; title: string; description: string }
-    ];
-    footerTagline: string;
+    location: string;
+    copyright: string;
   };
 }
 
@@ -146,13 +125,18 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
           headline: "Mumbai traffic has its own plan.",
           body: "If your auto uncle takes a tiny detour, trust the process. Mumbai traffic has a mind of its own.",
         },
+        {
+          id: "m6",
+          tag: "TODAY'S COSMIC UPDATE",
+          headline: "You are exactly where you need to be.",
+          body: "You are exactly where you need to be. Even if where you need to be is stuck behind a bus.",
+        },
       ],
     },
     quiz: {
       badge: "MUMBAIKAR CHECK",
       title: "Are you a true Mumbaikar?",
       subtitle: "Take a 60 sec Quiz",
-      introHint: "Tap to play",
       startBtn: "Start Quiz",
       questionPrefix: "Question",
       locked: "Locked",
@@ -224,77 +208,28 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sharedStatus: "Shared!",
       errorStatus: "Tap & hold card or try again.",
     },
-    about: {
-      heading: "About Samne",
-      body: "Samne places eye-level, backlit brand displays inside Mumbai auto-rickshaws so brands capture 12–15 minutes of uninterrupted passenger attention. Everyday rides become measurable QR-tracked engagement instead of fleeting exterior wraps.",
-    },
     brands: {
-      eyebrow: "For brands and agencies",
-      heading: "Put your brand inside 50+ Mumbai autos",
-      subcopy:
-        "Commuters engage with what sits right in front of them. Run an illuminated, QR-tracked campaign with 12–15 minutes of eye-level attention per ride.",
-      popularBadge: "Popular",
-      tiers: {
-        "20": {
-          label: "20 Autos",
-          passengers: "21,600",
-          exposure: "~4,300+ hrs",
-          summary: "Hyperlocal corridor test",
-        },
-        "50": {
-          label: "50 Autos",
-          passengers: "54,000",
-          exposure: "~10,800+ hrs",
-          summary: "Western Suburbs dominance",
-        },
-        "100": {
-          label: "100 Autos",
-          passengers: "1,08,000",
-          exposure: "~21,600+ hrs",
-          summary: "High-frequency city cluster blitz",
-        },
-      },
-      passengersLabel: "Monthly captive passengers",
-      exposureLabel: "Eye-level exposure",
-      whatsappCta: "Book Pilot on WhatsApp",
-      mediaKitBtn: "Request Media Kit & Pricing",
-      brandPlaceholder: "Brand Name",
-      personPlaceholder: "Person Name",
-      contactPlaceholder: "Phone / Email",
-      sendPrefix: "Send",
-      sendSuffix: "-Auto Media Kit",
+      heading: "Put your brand inside auto rickshaw's across Mumbai",
+      mediaKitBtn: "Request Media Kit and Pricing",
+      brandLabel: "Company Name",
+      personLabel: "Name",
+      emailLabel: "Email id",
+      designationLabel: "Designation",
+      notesLabel: "Optional Notes",
+      sendBtn: "Send Media Kit Request",
       sending: "Sending...",
-      requiredError: "Brand Name, Person Name, and Phone / Email are required.",
+      requiredError:
+        "Company Name, Name, Email id, and Designation are required.",
       networkError: "Network error. Please try WhatsApp or retry.",
+      scannedEyebrow: "What you just scanned",
+      scannedHeading: "Mumbai's most captive attention network.",
+      scannedSubcopy: "Samne puts your brand inside every rickshaw ride.",
+      chatPrompt:
+        "Curious what this could do for your brand? We'd love to show you. Let's chat!",
     },
     proof: {
-      metrics: [
-        { value: "500+", label: "Organic QR scans logged in 50-auto pilot" },
-        { value: "12–15 Min", label: "Uninterrupted captive dwell time per ride" },
-        { value: "100%", label: "Geotagged photo verification & live QR analytics" },
-      ],
-      howHeading: "How it works",
-      steps: [
-        {
-          step: "01",
-          title: "Backlit Creative Prep",
-          description:
-            "Share your campaign goal and QR destination. We format your artwork for high-contrast, glare-free illumination inside the cabin.",
-        },
-        {
-          step: "02",
-          title: "Eye-Level Cabin Rollout",
-          description:
-            "Installed directly facing passengers across active Mumbai auto routes within 72 hours, capturing 12–15 minutes of undivided ride time.",
-        },
-        {
-          step: "03",
-          title: "Verified Proof & Live Scans",
-          description:
-            "Track real-time QR engagement alongside geotagged installation photos for complete on-ground accountability.",
-        },
-      ],
-      footerTagline: "Samne • Mumbai",
+      location: "Mumbai, Maharashtra",
+      copyright: "© 2026 Samne. All rights reserved.",
     },
   },
   hi: {
@@ -337,13 +272,18 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
           headline: "मुंबई ट्रैफिक का अपना मूड है।",
           body: "अगर ऑटो अंकल छोटा सा चक्कर काट लें, तो भरोसा रखें। मुंबई के ट्रैफिक की अपनी ही मर्जी चलती है।",
         },
+        {
+          id: "m6",
+          tag: "आज का कॉस्मिक अपडेट",
+          headline: "आप बिल्कुल वहीं हैं जहाँ आपको होना चाहिए।",
+          body: "आप बिल्कुल वहीं हैं जहाँ आपको होना चाहिए। भले ही वो जगह एक बस के ठीक पीछे फंसी हो।",
+        },
       ],
     },
     quiz: {
       badge: "मुंबईकर टेस्ट",
       title: "क्या आप सच्चे मुंबईकर हैं?",
       subtitle: "60 सेकंड का क्विज़ खेलें",
-      introHint: "खेलने के लिए टैप करें",
       startBtn: "क्विज़ शुरू करें",
       questionPrefix: "सवाल",
       locked: "लॉक",
@@ -415,77 +355,28 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sharedStatus: "शेयर किया गया!",
       errorStatus: "कार्ड को दबाकर रखें या फिर प्रयास करें।",
     },
-    about: {
-      heading: "Samne के बारे में",
-      body: "Samne मुंबई के ऑटो-रिक्शा के अंदर आंखों के स्तर पर बैकलिट ब्रांड डिस्प्ले लगाता है, जिससे ब्रांड्स को 12–15 मिनट का निर्बाध यात्री ध्यान मिलता है। रोज़मर्रा के सफर मापने योग्य QR जुड़ाव बन जाते हैं।",
-    },
     brands: {
-      eyebrow: "ब्रांड्स और एजेंसियों के लिए",
-      heading: "अपने ब्रांड को 50+ मुंबई ऑटो में पहुँचाएं",
-      subcopy:
-        "यात्री अपने ठीक सामने दिखने वाली चीज़ों से जुड़ते हैं। हर सफर में 12–15 मिनट के ध्यान के साथ QR-ट्रैक्ड अभियान चलाएं।",
-      popularBadge: "लोकप्रिय",
-      tiers: {
-        "20": {
-          label: "20 ऑटो",
-          passengers: "21,600",
-          exposure: "~4,300+ घंटे",
-          summary: "हाइपरलोकल कॉरिडोर टेस्ट",
-        },
-        "50": {
-          label: "50 ऑटो",
-          passengers: "54,000",
-          exposure: "~10,800+ घंटे",
-          summary: "वेस्टर्न सबर्ब्स में मज़बूत पकड़",
-        },
-        "100": {
-          label: "100 ऑटो",
-          passengers: "1,08,000",
-          exposure: "~21,600+ घंटे",
-          summary: "हाई-फ़्रीक्वेंसी सिटी क्लस्टर अभियान",
-        },
-      },
-      passengersLabel: "मासिक यात्री पहुंच",
-      exposureLabel: "आंखों के स्तर पर समय",
-      whatsappCta: "WhatsApp पर पायलट बुक करें",
+      heading: "मुंबई के ऑटो रिक्शा में अपना ब्रांड दिखाएं",
       mediaKitBtn: "मीडिया किट और कीमत मांगें",
-      brandPlaceholder: "ब्रांड का नाम",
-      personPlaceholder: "आपका नाम",
-      contactPlaceholder: "फ़ोन / ईमेल",
-      sendPrefix: "भेजें:",
-      sendSuffix: "ऑटो मीडिया किट",
+      brandLabel: "कंपनी का नाम",
+      personLabel: "नाम",
+      emailLabel: "ईमेल आईडी",
+      designationLabel: "पद (Designation)",
+      notesLabel: "वैकल्पिक नोट्स",
+      sendBtn: "मीडिया किट अनुरोध भेजें",
       sending: "भेजा जा रहा है...",
-      requiredError: "ब्रांड का नाम, आपका नाम और फ़ोन / ईमेल आवश्यक हैं।",
+      requiredError:
+        "कंपनी का नाम, नाम, ईमेल आईडी और पद आवश्यक हैं।",
       networkError: "नेटवर्क त्रुटि। कृपया WhatsApp करें या पुनः प्रयास करें।",
+      scannedEyebrow: "आपने अभी जो स्कैन किया",
+      scannedHeading: "मुंबई का सबसे ध्यान केंद्रित नेटवर्क।",
+      scannedSubcopy: "Samne आपके ब्रांड को हर रिक्शा सफर के अंदर पहुंचाता है।",
+      chatPrompt:
+        "जानना चाहते हैं कि यह आपके ब्रांड के लिए क्या कर सकता है? आइए बात करें!",
     },
     proof: {
-      metrics: [
-        { value: "500+", label: "50-ऑटो पायलट में ऑर्गेनिक QR स्कैन" },
-        { value: "12–15 Min", label: "प्रति सफर निर्बाध यात्री समय" },
-        { value: "100%", label: "जियोटैग फ़ोटो और लाइव QR एनालिटिक्स" },
-      ],
-      howHeading: "यह कैसे काम करता है",
-      steps: [
-        {
-          step: "01",
-          title: "बैकलिट क्रिएटिव तैयारी",
-          description:
-            "अपना अभियान लक्ष्य और QR लिंक साझा करें। हम केबिन के अंदर साफ और चमक-रहित रोशनी के लिए आर्टवर्क तैयार करते हैं।",
-        },
-        {
-          step: "02",
-          title: "आंखों के स्तर पर केबिन रोलआउट",
-          description:
-            "72 घंटों के भीतर सक्रिय मुंबई ऑटो रूट्स में यात्रियों के ठीक सामने इंस्टॉल, जिससे हर सफर में 12–15 मिनट का पूरा ध्यान मिले।",
-        },
-        {
-          step: "03",
-          title: "प्रमाणित प्रूफ़ और लाइव स्कैन",
-          description:
-            "जियोटैग इंस्टॉलेशन फ़ोटो के साथ रीयल-टाइम QR जुड़ाव ट्रैक करें।",
-        },
-      ],
-      footerTagline: "Samne • मुंबई",
+      location: "मुंबई, महाराष्ट्र",
+      copyright: "© 2026 Samne. सर्वाधिकार सुरक्षित।",
     },
   },
   mr: {
@@ -528,13 +419,18 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
           headline: "मुंबई ट्रॅफिकचा स्वतःचा मूड असतो.",
           body: "रिक्षा काकांनी थोडा वळसा घेतला तर विश्वास ठेवा. मुंबईच्या ट्रॅफिकचं स्वतःचं वेगळं डोकं असतं.",
         },
+        {
+          id: "m6",
+          tag: "आजचा कॉस्मिक अपडेट",
+          headline: "तुम्ही अगदी बरोबर ठिकाणी आहात.",
+          body: "तुम्ही अगदी बरोबर ठिकाणी आहात. मग ते ठिकाण एखाद्या बसच्या मागे अडकलेलं का असेना.",
+        },
       ],
     },
     quiz: {
       badge: "मुंबईकर परीक्षा",
       title: "तुम्ही खरे मुंबईकर आहात का?",
       subtitle: "60 सेकंदांचा क्विझ खेळा",
-      introHint: "खेळण्यासाठी टॅप करा",
       startBtn: "क्विझ सुरू करा",
       questionPrefix: "प्रश्न",
       locked: "लॉक",
@@ -606,77 +502,28 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       sharedStatus: "शेअर केले!",
       errorStatus: "कार्ड दाबून धरा किंवा पुन्हा प्रयत्न करा.",
     },
-    about: {
-      heading: "Samne बद्दल",
-      body: "Samne मुंबईतील रिक्षांच्या आत डोळ्यांच्या पातळीवर बॅकलिट ब्रँड डिस्प्ले लावते, ज्यामुळे ब्रँड्सना 12–15 मिनिटांचे अखंड प्रवासी लक्ष मिळते. रोजचे प्रवास मोजता येणाऱ्या QR संवादात बदलतात.",
-    },
     brands: {
-      eyebrow: "ब्रँड्स आणि एजन्सींसाठी",
-      heading: "तुमचा ब्रँड 50+ मुंबई रिक्षांमध्ये पोहोचवा",
-      subcopy:
-        "प्रवासी समोर असलेल्या गोष्टींशी जोडले जातात. प्रत्येक प्रवासात 12–15 मिनिटांच्या लक्षवेधी वेळेसह QR-ट्रॅक्ड मोहीम राबवा.",
-      popularBadge: "लोकप्रिय",
-      tiers: {
-        "20": {
-          label: "20 रिक्षा",
-          passengers: "21,600",
-          exposure: "~4,300+ तास",
-          summary: "हायपरलोकल कॉरिडॉर चाचणी",
-        },
-        "50": {
-          label: "50 रिक्षा",
-          passengers: "54,000",
-          exposure: "~10,800+ तास",
-          summary: "वेस्टर्न सबर्ब्समध्ये मजबूत पकड",
-        },
-        "100": {
-          label: "100 रिक्षा",
-          passengers: "1,08,000",
-          exposure: "~21,600+ तास",
-          summary: "हाय-फ्रिक्वेन्सी सिटी क्लस्टर मोहीम",
-        },
-      },
-      passengersLabel: "मासिक प्रवासी पोहोच",
-      exposureLabel: "डोळ्यांच्या पातळीवरील वेळ",
-      whatsappCta: "WhatsApp वर पायलट बुक करा",
+      heading: "मुंबईतील रिक्षांमध्ये तुमचा ब्रँड पोहोचवा",
       mediaKitBtn: "मीडिया किट आणि दर मागवा",
-      brandPlaceholder: "ब्रँडचे नाव",
-      personPlaceholder: "तुमचे नाव",
-      contactPlaceholder: "फोन / ईमेल",
-      sendPrefix: "पाठवा:",
-      sendSuffix: "रिक्षा मीडिया किट",
+      brandLabel: "कंपनीचे नाव",
+      personLabel: "नाव",
+      emailLabel: "ईमेल आयडी",
+      designationLabel: "पद (Designation)",
+      notesLabel: "ऐच्छिक नोंदी",
+      sendBtn: "मीडिया किट विनंती पाठवा",
       sending: "पाठवत आहे...",
-      requiredError: "ब्रँडचे नाव, तुमचे नाव आणि फोन / ईमेल आवश्यक आहे.",
+      requiredError:
+        "कंपनीचे नाव, नाव, ईमेल आयडी आणि पद आवश्यक आहे.",
       networkError: "नेटवर्क त्रुटी. कृपया WhatsApp करा किंवा पुन्हा प्रयत्न करा.",
+      scannedEyebrow: "तुम्ही आत्ता जे स्कॅन केले",
+      scannedHeading: "मुंबईतील सर्वात लक्षवेधी जाहिरात नेटवर्क.",
+      scannedSubcopy: "Samne तुमचा ब्रँड प्रत्येक रिक्षा प्रवासात पोहोचवते.",
+      chatPrompt:
+        "हे तुमच्या ब्रँडसाठी काय करू शकते हे जाणून घ्यायचे आहे का? चला बोलूया!",
     },
     proof: {
-      metrics: [
-        { value: "500+", label: "50-रिक्षा पायलटमधील ऑरगॅनिक QR स्कॅन" },
-        { value: "12–15 Min", label: "प्रत्येक प्रवासातील अखंड लक्षवेधी वेळ" },
-        { value: "100%", label: "जिओटॅग फोटो पडताळणी आणि लाइव्ह QR विश्लेषण" },
-      ],
-      howHeading: "हे कसे काम करते",
-      steps: [
-        {
-          step: "01",
-          title: "बॅकलिट क्रिएटिव्ह तयारी",
-          description:
-            "तुमचे मोहिमेचे उद्दिष्ट आणि QR लिंक शेअर करा. केबिनमध्ये स्पष्ट आणि चकाकी-रहित दिसण्यासाठी आम्ही डिझाइन तयार करतो.",
-        },
-        {
-          step: "02",
-          title: "डोळ्यांच्या पातळीवर केबिन रोलआउट",
-          description:
-            "72 तासांत सक्रिय मुंबई रिक्षा मार्गांवर प्रवाशांच्या समोर इन्स्टॉलेशन, प्रत्येक प्रवासात 12–15 मिनिटे अखंड लक्ष.",
-        },
-        {
-          step: "03",
-          title: "सत्यापित पुरावे आणि लाइव्ह स्कॅन",
-          description:
-            "जिओटॅग इन्स्टॉलेशन फोटोंसह रिअल-टाइम QR सहभाग ट्रॅक करा.",
-        },
-      ],
-      footerTagline: "Samne • मुंबई",
+      location: "मुंबई, महाराष्ट्र",
+      copyright: "© 2026 Samne. सर्व हक्क राखीव.",
     },
   },
 };

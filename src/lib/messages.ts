@@ -36,6 +36,12 @@ export const MUMBAI_MESSAGES: CommuteMessage[] = [
     headline: "Mumbai traffic has its own plan.",
     body: "If your auto uncle takes a tiny detour, trust the process. Mumbai traffic has a mind of its own.",
   },
+  {
+    id: "m6",
+    tag: "TODAY'S COSMIC UPDATE",
+    headline: "You are exactly where you need to be.",
+    body: "You are exactly where you need to be. Even if where you need to be is stuck behind a bus.",
+  },
 ];
 
 export function getIstHour(date: Date = new Date()): number {
@@ -58,14 +64,14 @@ export function getInitialMessageIndex(seedAuto?: string): number {
   let pool: number[];
 
   if (hour >= 19 || hour < 6) {
-    // Evening/Night: m3 (night), m2 (end of day), m5 (detour)
-    pool = [2, 1, 4];
+    // Evening/Night: m3 (night), m2 (end of day), m5 (detour), m6 (cosmic)
+    pool = [2, 1, 4, 5];
   } else if (hour >= 16) {
-    // Late afternoon / rush hour: m2 (end of day), m4 (traffic), m5 (detour)
-    pool = [1, 3, 4];
+    // Late afternoon / rush hour: m2 (end of day), m4 (traffic), m5 (detour), m6 (cosmic)
+    pool = [1, 3, 4, 5];
   } else {
-    // Morning / midday: m1 (shortcut), m4 (traffic), m5 (detour)
-    pool = [0, 3, 4];
+    // Morning / midday: m1 (shortcut), m4 (traffic), m5 (detour), m6 (cosmic)
+    pool = [0, 3, 4, 5];
   }
 
   let hash = 0;

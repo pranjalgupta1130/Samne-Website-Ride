@@ -86,26 +86,22 @@ export function CommuteMiniGame({
       }`}
     >
       {!hasStarted ? (
-        <div className="px-3 py-4 text-center">
-          <h2 className="font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#FBF8F1]">
+        <div className="px-3 py-5 text-center">
+          <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#FBF8F1] sm:text-[26px]">
             {copy.title}
           </h2>
-          <p className="mt-1.5 font-mono text-xs font-semibold tracking-wide text-[#FCD144]">
+          <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-[#FCD144]">
             {copy.subtitle}
           </p>
 
           <button
             type="button"
             onClick={() => setHasStarted(true)}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#FCD144] px-6 py-3 font-display text-sm font-semibold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_0_16px_rgba(252,209,68,0.28)] active:translate-y-0 active:scale-[0.98]"
+            className="mt-5 inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#FCD144] px-8 py-3.5 font-display text-base font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_0_16px_rgba(252,209,68,0.28)] active:translate-y-0 active:scale-[0.98]"
           >
             <span>{copy.startBtn}</span>
-            <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} />
+            <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={2.25} />
           </button>
-
-          <p className="mt-2.5 font-mono text-[10px] text-[#A1A1AA]">
-            {copy.introHint}
-          </p>
         </div>
       ) : (
         <div className="p-1">

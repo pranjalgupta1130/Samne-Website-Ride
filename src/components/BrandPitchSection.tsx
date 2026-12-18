@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, FileText, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, FileText } from "lucide-react";
 import type { TranslationDict } from "@/lib/i18n";
-
-type FleetTier = "20" | "50" | "100";
 
 interface BrandPitchSectionProps {
   autoId: string | null;
@@ -13,22 +12,28 @@ interface BrandPitchSectionProps {
   copy: TranslationDict["brands"];
 }
 
-export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps) {
-  const [selectedTier, setSelectedTier] = useState<FleetTier>("50");
+export function BrandPitchSection({
+  autoId,
+  zone,
+  copy,
+}: BrandPitchSectionProps) {
   const [showKitForm, setShowKitForm] = useState(false);
 
   const [brandName, setBrandName] = useState("");
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
+  const [designation, setDesignation] = useState("");
+  const [notes, setNotes] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const tier = copy.tiers[selectedTier];
-  const whatsappText = encodeURIComponent(
-    `Hi, I scanned the auto QR and want details for a ${selectedTier}-auto Mumbai campaign.`
-  );
-  const whatsappUrl = `https://wa.me/917506698348?text=${whatsappText}`;
+  const defaultWhatsappMessage =
+    "Hi there, I’m interested in exploring a campaign with Samne. My company is [_ _ _], and I’d love to understand whether the format could be a good fit for our brand. Could you share more details?";
+  const chatWhatsappUrl = `https://wa.me/917506698348?text=${encodeURIComponent(
+    defaultWhatsappMessage
+  )}`;
 
   const handleMediaKitSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,9 +41,11 @@ export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps
 
     const cleanBrand = brandName.trim();
     const cleanName = name.trim();
-    const cleanContact = contact.trim();
+    const cleanEmail = email.trim();
+    const cleanDesignation = designation.trim();
+    const cleanNotes = notes.trim();
 
-    if (!cleanBrand || !cleanName || !cleanContact) {
+    if (!cleanBrand || !cleanName || !cleanEmail || !cleanDesignation) {
       setSubmitError(copy.requiredError);
       return;
     }
@@ -54,8 +61,9 @@ export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps
         body: JSON.stringify({
           brandName: cleanBrand,
           name: cleanName,
-          contact: cleanContact,
-          fleetTier: selectedTier,
+          email: cleanEmail,
+          designation: cleanDesignation,
+          notes: cleanNotes || undefined,
           auto_id: autoId,
           zone,
         }),
@@ -67,21 +75,23 @@ export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps
         error?: string;
       };
       if (!res.ok || !data.ok) {
-        setSubmitError(data.error ?? "Please fill in all 3 fields.");
+        setSubmitError(data.error ?? copy.requiredError);
       } else {
         const stamp = data.recorded_at
           ? ` (${new Date(data.recorded_at).toLocaleTimeString("en-IN", {
-            timeZone: "Asia/Kolkata",
-            hour: "2-digit",
-            minute: "2-digit",
-          })} IST)`
+              timeZone: "Asia/Kolkata",
+              hour: "2-digit",
+              minute: "2-digit",
+            })} IST)`
           : "";
         setSubmitSuccess(
           `${data.message ?? "Media kit requested! We will reach out shortly."}${stamp}`
         );
         setBrandName("");
         setName("");
-        setContact("");
+        setEmail("");
+        setDesignation("");
+        setNotes("");
       }
     } catch {
       setSubmitError(copy.networkError);
@@ -95,176 +105,191 @@ export function BrandPitchSection({ autoId, zone, copy }: BrandPitchSectionProps
       id="for-brands"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       className="mt-8 w-full border-t-2 border-[#FCD144] bg-[#151518] px-4 py-5"
     >
-      <p className="font-mono text-xs font-medium text-[#FCD144]">
-        {copy.eyebrow}
-      </p>
+      {/* 1. What You Just Scanned Showcase (Right After Quiz) */}
+      <div>
+        <p className="font-mono text-xs font-medium text-[#FCD144]">
+          {copy.scannedEyebrow}
+        </p>
+        <h2 className="mt-1.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#F5F4F0]">
+          {copy.scannedHeading}
+        </h2>
+        <p className="mt-2 text-sm text-[#A1A1AA]">{copy.scannedSubcopy}</p>
 
-      <h2 className="mt-1.5 font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
-        {copy.heading}
-      </h2>
-
-      <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-        {copy.subcopy}
-      </p>
-
-      <div
-        role="tablist"
-        aria-label="Select Mumbai auto fleet size"
-        className="mt-4 grid grid-cols-3 gap-1.5 rounded-lg border border-[#26262B] bg-[#0A0A0B] p-1"
-      >
-        {(["20", "50", "100"] as FleetTier[]).map((key) => {
-          const item = copy.tiers[key];
-          const active = selectedTier === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelectedTier(key)}
-              className={`flex min-h-[44px] flex-col items-center justify-center rounded-md px-2 py-1.5 text-center transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.98] ${active
-                  ? "bg-[#FCD144] text-[#0A0A0B]"
-                  : "bg-transparent text-[#F4F4F5] hover:bg-[#18181C] active:bg-[#18181C]"
-                }`}
-            >
-              <span className="font-display text-xs font-bold">
-                {item.label}
-              </span>
-              {key === "50" && (
-                <span
-                  className={`font-mono text-[9px] uppercase ${active ? "text-[#000000]/80" : "text-[#FCD144]"
-                    }`}
-                >
-                  {copy.popularBadge}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <div className="mt-4 overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]">
+          <div className="relative aspect-square w-full bg-[#0D0D0F]">
+            <Image
+              src="/images/samne-cabin-night.jpg"
+              alt="Illuminated in-cabin Samne display inside a Mumbai auto-rickshaw"
+              fill
+              sizes="(max-width: 430px) 92vw, 400px"
+              className="object-cover"
+            />
+          </div>
+        </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={selectedTier}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-          className="mt-3 rounded-lg border border-[#26262B] bg-[#0A0A0B] p-3.5"
-        >
-          <div className="grid grid-cols-2 gap-3 border-b border-[#26262B] pb-2.5 tabular-nums">
-            <div>
-              <p className="font-mono text-lg font-bold text-[#FCD144]">
-                {tier.passengers}
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
-                {copy.passengersLabel}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-lg font-bold text-[#F4F4F5]">
-                {tier.exposure}
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
-                {copy.exposureLabel}
-              </p>
-            </div>
-          </div>
-          <p className="mt-2 font-mono text-xs text-[#FCD144]">
-            • {tier.summary}
-          </p>
-        </motion.div>
-      </AnimatePresence>
+      {/* 2. Put Your Brand Heading + Request Media Kit Form */}
+      <div className="mt-7 border-t border-[#2A2A30] pt-6">
+        <h3 className="font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
+          {copy.heading}
+        </h3>
 
-      <div className="mt-4 space-y-2.5">
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={() => setShowKitForm((prev) => !prev)}
+            aria-expanded={showKitForm}
+            className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
+          >
+            <FileText className="h-4 w-4 shrink-0" strokeWidth={2} />
+            <span>{copy.mediaKitBtn}</span>
+          </button>
+
+          <AnimatePresence>
+            {showKitForm && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                <form
+                  onSubmit={handleMediaKitSubmit}
+                  className="mt-3 space-y-3 rounded-xl border border-[#2A2A30] bg-[#0D0D0F] p-3.5"
+                >
+                  <div>
+                    <label
+                      htmlFor="lead-company-name"
+                      className="mb-1 block font-mono text-[11px] font-medium text-[#F5F4F0]"
+                    >
+                      {copy.brandLabel} <span className="text-[#FCD144]">*</span>
+                    </label>
+                    <input
+                      id="lead-company-name"
+                      type="text"
+                      required
+                      value={brandName}
+                      onChange={(e) => setBrandName(e.target.value)}
+                      placeholder={copy.brandLabel}
+                      className="min-h-[44px] w-full rounded-lg border border-[#2A2A30] bg-[#151518] px-3 text-sm text-[#F5F4F0] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="lead-person-name"
+                      className="mb-1 block font-mono text-[11px] font-medium text-[#F5F4F0]"
+                    >
+                      {copy.personLabel} <span className="text-[#FCD144]">*</span>
+                    </label>
+                    <input
+                      id="lead-person-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={copy.personLabel}
+                      className="min-h-[44px] w-full rounded-lg border border-[#2A2A30] bg-[#151518] px-3 text-sm text-[#F5F4F0] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="lead-email-id"
+                      className="mb-1 block font-mono text-[11px] font-medium text-[#F5F4F0]"
+                    >
+                      {copy.emailLabel} <span className="text-[#FCD144]">*</span>
+                    </label>
+                    <input
+                      id="lead-email-id"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={copy.emailLabel}
+                      className="min-h-[44px] w-full rounded-lg border border-[#2A2A30] bg-[#151518] px-3 text-sm text-[#F5F4F0] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="lead-designation"
+                      className="mb-1 block font-mono text-[11px] font-medium text-[#F5F4F0]"
+                    >
+                      {copy.designationLabel}{" "}
+                      <span className="text-[#FCD144]">*</span>
+                    </label>
+                    <input
+                      id="lead-designation"
+                      type="text"
+                      required
+                      value={designation}
+                      onChange={(e) => setDesignation(e.target.value)}
+                      placeholder={copy.designationLabel}
+                      className="min-h-[44px] w-full rounded-lg border border-[#2A2A30] bg-[#151518] px-3 text-sm text-[#F5F4F0] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="lead-optional-notes"
+                      className="mb-1 block font-mono text-[11px] font-medium text-[#A1A1AA]"
+                    >
+                      {copy.notesLabel}
+                    </label>
+                    <input
+                      id="lead-optional-notes"
+                      type="text"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder={copy.notesLabel}
+                      className="min-h-[44px] w-full rounded-lg border border-[#2A2A30] bg-[#151518] px-3 text-sm text-[#F5F4F0] placeholder:text-[#A1A1AA] focus:border-[#FCD144] focus:outline-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FCD144] px-4 text-xs font-bold text-[#0D0D0F] transition-[transform,background-color] duration-150 ease-out hover:bg-[#E2B82E] active:scale-[0.98] disabled:opacity-60"
+                  >
+                    {submitting ? copy.sending : copy.sendBtn}
+                  </button>
+
+                  {submitSuccess && (
+                    <p className="flex items-center gap-1.5 text-xs text-[#FCD144]">
+                      <Check className="h-4 w-4 shrink-0" strokeWidth={2} />
+                      <span>{submitSuccess}</span>
+                    </p>
+                  )}
+                  {submitError && (
+                    <p className="text-xs text-[#FCD144]">{submitError}</p>
+                  )}
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* 3. Callout Prompt Card (At the End Above the Footer) */}
+      <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#2A2A30] bg-[#0D0D0F] p-4">
+        <p className="text-xs leading-relaxed font-medium text-[#F5F4F0]">
+          {copy.chatPrompt}
+        </p>
         <a
-          href={whatsappUrl}
+          href={chatWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#0A0A0B] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
+          aria-label="Chat on WhatsApp"
+          className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#FCD144] text-[#0D0D0F] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-95"
         >
-          <MessageCircle className="h-4 w-4" strokeWidth={2} />
-          <span>{copy.whatsappCta}</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={2.25} />
         </a>
-
-        <button
-          type="button"
-          onClick={() => setShowKitForm((prev) => !prev)}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#26262B] bg-[#0A0A0B] px-4 py-3 font-display text-sm font-semibold text-[#F4F4F5] transition-[transform,border-color,color] duration-150 ease-out hover:border-[#FCD144] hover:text-[#FCD144] active:scale-[0.98]"
-        >
-          <FileText className="h-4 w-4 text-[#FCD144]" strokeWidth={1.75} />
-          <span>{copy.mediaKitBtn}</span>
-        </button>
       </div>
-
-      <AnimatePresence>
-        {showKitForm && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ type: "spring", stiffness: 360, damping: 30 }}
-            className="overflow-hidden"
-          >
-            <form
-              onSubmit={handleMediaKitSubmit}
-              className="mt-3 space-y-2.5 rounded-lg border border-[#222222] bg-[#000000] p-3.5"
-            >
-              <input
-                type="text"
-                required
-                value={brandName}
-                onChange={(e) => setBrandName(e.target.value)}
-                placeholder={copy.brandPlaceholder}
-                aria-label={copy.brandPlaceholder}
-                className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
-              />
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={copy.personPlaceholder}
-                aria-label={copy.personPlaceholder}
-                className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
-              />
-              <input
-                type="text"
-                required
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder={copy.contactPlaceholder}
-                aria-label={copy.contactPlaceholder}
-                className="min-h-[44px] w-full rounded-lg border border-[#222222] bg-[#0D0D0D] px-3 text-sm text-[#FFFFFF] placeholder:text-[#A3A3A3] focus:border-[#FCD144] focus:outline-none"
-              />
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#FCD144] px-4 text-xs font-bold text-[#000000] transition-[transform,background-color] duration-150 ease-out hover:bg-[#E2B82E] active:scale-[0.98] disabled:opacity-60"
-              >
-                {submitting
-                  ? copy.sending
-                  : `${copy.sendPrefix} ${selectedTier}${copy.sendSuffix}`}
-              </button>
-
-              {submitSuccess && (
-                <p className="flex items-center gap-1.5 text-xs text-[#FCD144]">
-                  <Check className="h-4 w-4 shrink-0" strokeWidth={2} />
-                  <span>{submitSuccess}</span>
-                </p>
-              )}
-              {submitError && (
-                <p className="text-xs text-[#FCD144]">{submitError}</p>
-              )}
-            </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.section>
   );
 }

@@ -143,7 +143,55 @@ export function RideReceiptCard({
             </p>
           </div>
 
-          <div className="mt-3 flex items-center justify-end font-mono text-[10px] text-[#6B675E]">
+          <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#6B675E]">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#141416]">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="ig-brand-grad"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stopColor="#F58529" />
+                    <stop offset="35%" stopColor="#DD2A7B" />
+                    <stop offset="70%" stopColor="#8134AF" />
+                    <stop offset="100%" stopColor="#515BD4" />
+                  </linearGradient>
+                </defs>
+                <rect
+                  width="24"
+                  height="24"
+                  rx="6"
+                  fill="url(#ig-brand-grad)"
+                />
+                <rect
+                  x="5.25"
+                  y="5.25"
+                  width="13.5"
+                  height="13.5"
+                  rx="4"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.8"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.2"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.8"
+                />
+                <circle cx="16.2" cy="7.8" r="1" fill="#FFFFFF" />
+              </svg>
+              <span>samne.hq</span>
+            </span>
             <span className="font-bold text-[#141416]">Samne • Mumbai</span>
           </div>
         </div>

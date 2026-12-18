@@ -9,8 +9,10 @@ import {
 interface LeadPayload {
   brandName?: unknown;
   name?: unknown;
+  email?: unknown;
   contact?: unknown;
-  fleetTier?: unknown;
+  designation?: unknown;
+  notes?: unknown;
   auto_id?: unknown;
   zone?: unknown;
 }
@@ -43,28 +45,44 @@ export async function POST(request: NextRequest) {
 
   const brandName = stripHtmlAndControl(parsed.data.brandName, 80);
   const name = stripHtmlAndControl(parsed.data.name, 80);
-  const contact = stripHtmlAndControl(parsed.data.contact, 100);
+  const email = stripHtmlAndControl(
+    parsed.data.email ?? parsed.data.contact,
+    100
+  );
+  const designation = stripHtmlAndControl(parsed.data.designation, 80);
+  const notes = stripHtmlAndControl(parsed.data.notes, 240) || null;
 
-  if (!brandName || !name || !contact || contact.length < 3) {
+  if (!brandName || !name || !email || !designation) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Brand Name, Person Name, and Phone / Email are required.",
+        error: "Company Name, Name, Email id, and Designation are required.",
         recorded_at: recordedAt,
       },
       { status: 400 }
     );
   }
 
-  const fleetTier = stripHtmlAndControl(parsed.data.fleetTier, 10) || "50";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Please enter a valid Email ID.",
+        recorded_at: recordedAt,
+      },
+      { status: 400 }
+    );
+  }
+
   const autoId = stripHtmlAndControl(parsed.data.auto_id, 24) || null;
   const zone = stripHtmlAndControl(parsed.data.zone, 32) || null;
 
   const payload = {
     brandName,
     name,
-    contact,
-    fleetTier,
+    email,
+    designation,
+    notes,
     auto_id: autoId,
     zone,
     recorded_at: recordedAt,

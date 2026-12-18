@@ -3,8 +3,12 @@
 import Image from "next/image";
 import type { Lang } from "@/lib/i18n";
 
-const CONTACT_WHATSAPP_URL =
-  "https://wa.me/917506698348?text=Hi%2C%20I%20would%20like%20to%20connect%20with%20you";
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Hi there, I’m interested in exploring a campaign with Samne. My company is [_ _ _], and I’d love to understand whether the format could be a good fit for our brand. Could you share more details?";
+
+const CONTACT_WHATSAPP_URL = `https://wa.me/917506698348?text=${encodeURIComponent(
+  DEFAULT_WHATSAPP_MESSAGE
+)}`;
 
 const LANG_OPTIONS: Array<{ code: Lang; label: string }> = [
   { code: "en", label: "EN" },
