@@ -40,18 +40,18 @@ export function HeaderBar({
           <Image
             src="/images/samne-logo.png"
             alt="Samne"
-            width={98}
-            height={28}
-            priority
-            className="h-7 w-auto object-contain mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110"
+            width={153}
+            height={36}
+            preload
+            className="h-8 w-auto object-contain mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110 min-[390px]:h-9"
           />
         </a>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <div
             role="group"
             aria-label="Select language"
-            className="inline-flex items-center rounded-full border border-[#2A2A30] bg-[#151518] p-0.5"
+            className="inline-flex items-center rounded-full border border-[#2A2A30]/80 bg-[#151518]/80 p-0.5"
           >
             {LANG_OPTIONS.map((opt) => {
               const active = lang === opt.code;
@@ -59,11 +59,12 @@ export function HeaderBar({
                 <button
                   key={opt.code}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => onChangeLang(opt.code)}
-                  className={`min-h-[36px] whitespace-nowrap rounded-full px-2 py-1 font-mono text-[11px] font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+                  className={`min-h-[28px] whitespace-nowrap rounded-full px-1.5 py-0.5 font-mono text-[10px] transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                     active
-                      ? "bg-[#FCD144] text-[#0D0D0F]"
-                      : "text-[#A1A1AA] hover:text-[#F5F4F0]"
+                      ? "bg-[#FCD144] font-semibold text-[#0D0D0F]"
+                      : "font-medium text-[#8E8E98] hover:text-[#E4E4E7]"
                   }`}
                 >
                   {opt.label}
@@ -76,7 +77,7 @@ export function HeaderBar({
             href={CONTACT_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border border-[#FCD144]/80 bg-[#151518] px-3 py-2 font-mono text-[11px] font-semibold tracking-tight text-[#FCD144] transition-[transform,background-color,color,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#FCD144] hover:text-[#0D0D0F] hover:shadow-[0_0_0_1px_#FCD144] active:scale-[0.98] active:bg-[#E2B82E]"
+            className="inline-flex min-h-[32px] shrink-0 items-center whitespace-nowrap rounded-lg border border-[#FCD144]/75 bg-[#151518] px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-tight text-[#FCD144] transition-[transform,background-color,color,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144] hover:bg-[#FCD144] hover:text-[#0D0D0F] hover:shadow-[0_0_0_1px_#FCD144] active:scale-[0.98] active:bg-[#E2B82E]"
           >
             {contactLabel}
           </a>
