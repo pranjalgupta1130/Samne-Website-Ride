@@ -19,6 +19,8 @@ interface RideExperienceProps {
   zone: string | null;
   corridorLabel: string;
   initialMessageIndex: number;
+  showScratchCard?: boolean;
+  quizTitleOverride?: string;
 }
 
 const DEFAULT_WHATSAPP_MESSAGE =
@@ -32,6 +34,8 @@ export function RideExperience({
   autoId,
   zone,
   initialMessageIndex,
+  showScratchCard = true,
+  quizTitleOverride,
 }: RideExperienceProps) {
   const [lang, setLang] = useState<Lang>("en");
   const t = TRANSLATIONS[lang];
@@ -60,6 +64,10 @@ export function RideExperience({
   );
   const scoreIdentity = getScoreIdentity(quizScore, t.quiz.identities);
 
+  const quizCopy = quizTitleOverride
+    ? { ...t.quiz, title: quizTitleOverride }
+    : t.quiz;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#0D0D0F] text-[#F5F4F0]">
@@ -71,19 +79,21 @@ export function RideExperience({
 
         <main className="mx-auto w-full max-w-[430px] px-4">
           {/* Step 1: Interactive Scratch-to-Reveal */}
-          <ScratchRevealCard
-            message={currentMessage}
-            foilLine1={t.scratch.foilLine1}
-            foilLine2={t.scratch.foilLine2}
-            foilHint={t.scratch.foilHint}
-            instantFallback={t.scratch.instantFallback}
-            isRevealed={isRevealed}
-            onReveal={() => setIsRevealed(true)}
-          />
+          {showScratchCard && (
+            <ScratchRevealCard
+              message={currentMessage}
+              foilLine1={t.scratch.foilLine1}
+              foilLine2={t.scratch.foilLine2}
+              foilHint={t.scratch.foilHint}
+              instantFallback={t.scratch.instantFallback}
+              isRevealed={isRevealed}
+              onReveal={() => setIsRevealed(true)}
+            />
+          )}
 
-          {/* Step 2: Compact Single-Box 5-Question Quiz -> Shareable Score Card (Always visible below Scratch Card) */}
+          {/* Step 2: Compact Single-Box 5-Question Quiz -> Shareable Score Card */}
           <CommuteMiniGame
-            copy={t.quiz}
+            copy={quizCopy}
             answers={quizAnswers}
             isCompleted={quizCompleted}
             onAnswer={(questionId, optionIndex) => {
@@ -104,6 +114,7 @@ export function RideExperience({
               score={quizScore}
               totalQuestions={t.quiz.questions.length}
               identity={scoreIdentity}
+              showRevealedMessage={showScratchCard}
             />
           )}
 

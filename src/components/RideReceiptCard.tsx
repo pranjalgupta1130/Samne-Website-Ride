@@ -13,6 +13,7 @@ interface RideReceiptCardProps {
   score: number;
   totalQuestions: number;
   identity: ScoreIdentity;
+  showRevealedMessage?: boolean;
 }
 
 export function RideReceiptCard({
@@ -22,6 +23,7 @@ export function RideReceiptCard({
   score,
   totalQuestions,
   identity,
+  showRevealedMessage = true,
 }: RideReceiptCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -134,14 +136,16 @@ export function RideReceiptCard({
             </div>
           </div>
 
-          <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
-            <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
-              {copy.revealedMsgLabel}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed font-medium text-[#141416]">
-              {message.body}
-            </p>
-          </div>
+          {showRevealedMessage && (
+            <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
+              <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
+                {copy.revealedMsgLabel}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed font-medium text-[#141416]">
+                {message.body}
+              </p>
+            </div>
+          )}
 
           <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#6B675E]">
             <span className="inline-flex items-center gap-1.5 font-semibold text-[#141416]">
