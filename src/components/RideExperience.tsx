@@ -71,11 +71,7 @@ export function RideExperience({
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#0D0D0F] text-[#F5F4F0]">
-        <HeaderBar
-          lang={lang}
-          onChangeLang={setLang}
-          contactLabel={t.header.contactUs}
-        />
+        <HeaderBar lang={lang} onChangeLang={setLang} />
 
         <main className="mx-auto w-full max-w-[430px] px-4">
           {/* Step 1: Interactive Scratch-to-Reveal */}

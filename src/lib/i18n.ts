@@ -212,7 +212,7 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       errorStatus: "Tap & hold card or try again.",
     },
     brands: {
-      heading: "Put your brand inside auto rickshaw's across Mumbai",
+      heading: "Put your brand inside auto rickshaws across Mumbai",
       mediaKitBtn: "Request Media Kit and Pricing",
       brandLabel: "Company Name",
       personLabel: "Name",

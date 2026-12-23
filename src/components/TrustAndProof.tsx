@@ -25,14 +25,14 @@ export function TrustAndProof({ copy }: TrustAndProofProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Visit Samne website"
-            className="group inline-flex min-h-[44px] items-center rounded-lg border border-transparent px-1.5 py-1 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98]"
+            className="group inline-flex min-h-[44px] items-center rounded-lg border border-transparent py-1 pr-1.5 pl-0 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98]"
           >
             <Image
               src="/images/samne-logo.png"
               alt="Samne"
-              width={153}
-              height={36}
-              className="h-8 w-auto object-contain mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110 min-[390px]:h-9"
+              width={108}
+              height={22}
+              className="h-5 w-auto object-contain object-left mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110 min-[390px]:h-[22px]"
             />
           </a>
 

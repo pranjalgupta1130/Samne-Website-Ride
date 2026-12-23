@@ -33,6 +33,10 @@ export function ScratchRevealCard({
   const isDrawingRef = useRef(false);
   const hasTriggeredRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const dprRef = useRef(1);
+  const lastCanvasSizeRef = useRef<{ w: number; h: number; dpr: number } | null>(
+    null
+  );
   const [foilFaded, setFoilFaded] = useState(isRevealed);
   const [scratchRatio, setScratchRatio] = useState(0);
 
@@ -63,45 +67,59 @@ export function ScratchRevealCard({
     if (!canvas || !container) return;
 
     const rect = container.getBoundingClientRect();
-    const width = Math.max(280, Math.floor(rect.width));
-    const height = Math.max(210, Math.floor(rect.height));
+    const cssWidth = Math.max(280, Math.round(rect.width));
+    const cssHeight = Math.max(210, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    dprRef.current = dpr;
 
-    canvas.width = width;
-    canvas.height = height;
+    const backingWidth = Math.round(cssWidth * dpr);
+    const backingHeight = Math.round(cssHeight * dpr);
+
+    if (canvas.width !== backingWidth || canvas.height !== backingHeight) {
+      canvas.width = backingWidth;
+      canvas.height = backingHeight;
+    }
+
+    lastCanvasSizeRef.current = { w: cssWidth, h: cssHeight, dpr };
 
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) return;
 
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#FCD144";
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, cssWidth, cssHeight);
 
     ctx.strokeStyle = "rgba(0, 0, 0, 0.06)";
     ctx.lineWidth = 12;
-    for (let x = -height; x < width + height; x += 36) {
+    for (let x = -cssHeight; x < cssWidth + cssHeight; x += 36) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
-      ctx.lineTo(x + height, height);
+      ctx.lineTo(x + cssHeight, cssHeight);
       ctx.stroke();
     }
 
     ctx.strokeStyle = "rgba(0, 0, 0, 0.22)";
     ctx.lineWidth = 1.5;
     ctx.setLineDash([5, 5]);
-    ctx.strokeRect(12, 12, width - 24, height - 24);
+    ctx.strokeRect(12, 12, cssWidth - 24, cssHeight - 24);
     ctx.setLineDash([]);
+
+    const computedFont =
+      getComputedStyle(container).fontFamily ||
+      "system-ui, -apple-system, sans-serif";
 
     ctx.fillStyle = "#000000";
     ctx.textAlign = "center";
-    const maxTextWidth = Math.max(200, width - 40);
+    const maxTextWidth = Math.max(200, cssWidth - 40);
 
-    ctx.font = "700 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText(foilLine1, width / 2, height / 2 - 6, maxTextWidth);
-    ctx.fillText(foilLine2, width / 2, height / 2 + 20, maxTextWidth);
+    ctx.font = `700 20px ${computedFont}`;
+    ctx.fillText(foilLine1, cssWidth / 2, cssHeight / 2 - 6, maxTextWidth);
+    ctx.fillText(foilLine2, cssWidth / 2, cssHeight / 2 + 20, maxTextWidth);
 
-    ctx.font = "500 12px system-ui, -apple-system, sans-serif";
+    ctx.font = `500 12px ${computedFont}`;
     ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
-    ctx.fillText(foilHint, width / 2, height / 2 + 52, maxTextWidth);
+    ctx.fillText(foilHint, cssWidth / 2, cssHeight / 2 + 52, maxTextWidth);
   }, [foilLine1, foilLine2, foilHint]);
 
   useEffect(() => {
@@ -110,7 +128,49 @@ export function ScratchRevealCard({
       setFoilFaded(true);
       return;
     }
+
     drawFoil();
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      void document.fonts.ready.then(() => {
+        if (!cancelled && !hasTriggeredRef.current) {
+          drawFoil();
+        }
+      });
+    }
+
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") {
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      if (cancelled || hasTriggeredRef.current) return;
+      const entry = entries[0];
+      if (!entry) return;
+      const nextW = Math.max(280, Math.round(entry.contentRect.width));
+      const nextH = Math.max(210, Math.round(entry.contentRect.height));
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
+      const prev = lastCanvasSizeRef.current;
+      if (
+        !prev ||
+        prev.w !== nextW ||
+        prev.h !== nextH ||
+        prev.dpr !== nextDpr
+      ) {
+        drawFoil();
+      }
+    });
+
+    observer.observe(container);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [drawFoil, isRevealed]);
 
   const checkScratchProgress = useCallback(() => {
@@ -148,9 +208,11 @@ export function ScratchRevealCard({
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
-    const x = ((clientX - rect.left) / rect.width) * canvas.width;
-    const y = ((clientY - rect.top) / rect.height) * canvas.height;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const dpr = dprRef.current;
 
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "destination-out";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
