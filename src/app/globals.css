@@ -69,3 +69,17 @@
   background-repeat: repeat-x;
   height: 8px;
 }
+
+/* Auto-rickshaw partition bar & fare-meter housing */
+.meter-rail {
+  background-image: linear-gradient(#5B5A57, #26262A 35%, #08080A);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
+}
+
+.meter-body {
+  background-image: linear-gradient(#2B2B2F, #161619);
+  box-shadow:
+    inset 0 1px 0 #5A5A60,
+    inset 0 -3px 0 #050506,
+    0 16px 0 -6px rgb(0 0 0 / 0.22);
+}

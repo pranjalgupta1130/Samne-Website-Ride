@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import type { ScoreIdentity, TranslationDict } from "@/lib/i18n";
+import { LedCounter } from "@/components/LedCounter";
 
 const ADVANCE_DELAY_MS = 1300;
 
@@ -81,53 +82,79 @@ export function CommuteMiniGame({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-      className={`mt-5 w-full rounded-xl border border-[#2A2A30] bg-[#151518]/85 p-3 ${
-        !hasStarted ? "border-l-2 border-l-[#FCD144]/70" : ""
-      }`}
+      className="mt-5 w-full overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]"
     >
-      {!hasStarted ? (
-        <div className="px-3 py-5 text-center">
-          <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#FBF8F1] sm:text-[26px]">
-            {copy.title}
-          </h2>
-          <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-[#FCD144]">
-            {copy.subtitle}
-          </p>
+      {/* Samne yellow hero/band header */}
+      <div
+        className={`bg-[#FCD144] text-[#0D0D0F] ${
+          !hasStarted ? "px-4 pt-5 pb-4 text-center" : "h-3"
+        }`}
+      >
+        {!hasStarted && (
+          <>
+            <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#0D0D0F] sm:text-[26px]">
+              {copy.title}
+            </h2>
+            <p className="mt-1.5 font-mono text-xs font-semibold tracking-wide text-[#0D0D0F]/80">
+              {copy.subtitle}
+            </p>
+          </>
+        )}
+      </div>
 
-          <button
-            type="button"
-            onClick={() => setHasStarted(true)}
-            className="mt-5 inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#FCD144] px-8 py-3.5 font-display text-base font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_0_16px_rgba(252,209,68,0.28)] active:translate-y-0 active:scale-[0.98]"
-          >
-            <span>{copy.startBtn}</span>
-            <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={2.25} />
-          </button>
-        </div>
-      ) : (
-        <div className="p-1">
-          <div className="mb-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-medium text-[#A1A1AA] tabular-nums">
-                {copy.questionPrefix} {activeIndex + 1}/{totalQuestions}
-              </span>
-              <span className="font-mono text-xs font-semibold text-[#FCD144] tabular-nums">
-                {copy.scorePrefix} {score}/{totalQuestions}
-              </span>
-            </div>
+      {/* Auto-rickshaw partition bar & meter housing */}
+      <div className="relative px-3 pt-3 pb-4">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-16 bg-[#FCD144]"
+        />
+        <div
+          aria-hidden="true"
+          className="meter-rail absolute inset-x-0 top-7 h-3"
+        />
 
-            {/* Clearly visible progress bar outline & track even at 0/5 */}
-            <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full border border-[#52525B] bg-[#18181B]">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{
-                  scaleX:
-                    totalQuestions > 0 ? answeredCount / totalQuestions : 0,
-                }}
-                transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                className="h-full w-full origin-left bg-[#FCD144]"
-              />
-            </div>
+        <div className="meter-body relative rounded-[16px] p-3">
+          <div className="flex items-end justify-between rounded-[10px] bg-[#120302] px-3.5 py-2.5 shadow-[inset_0_2px_8px_#000]">
+            <LedCounter
+              label={copy.scorePrefix}
+              value={score}
+              total={totalQuestions}
+            />
+            <LedCounter
+              label={copy.questionPrefix}
+              value={hasStarted ? activeIndex + 1 : "-"}
+              total={totalQuestions}
+              align="right"
+            />
           </div>
+
+          {!hasStarted ? (
+            <div className="pt-4 pb-1 text-center">
+              <button
+                type="button"
+                onClick={() => setHasStarted(true)}
+                className="inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#FCD144] px-8 py-3.5 font-display text-base font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_0_16px_rgba(252,209,68,0.28)] active:translate-y-0 active:scale-[0.98]"
+              >
+                <span>{copy.startBtn}</span>
+                <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={2.25} />
+              </button>
+            </div>
+          ) : (
+            <div className="px-0.5 pt-3.5 pb-1">
+              <div className="mb-3.5">
+                {/* Clearly visible progress bar outline & track even at 0/5 */}
+                <div className="h-2 w-full overflow-hidden rounded-full border border-[#52525B] bg-[#18181B]">
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{
+                      scaleX:
+                        totalQuestions > 0 ? answeredCount / totalQuestions : 0,
+                    }}
+                    transition={{ type: "spring", stiffness: 320, damping: 30 }}
+                    className="h-full w-full origin-left bg-[#FCD144]"
+                  />
+                </div>
+              </div>
 
           {currentQuestion && (
             <AnimatePresence mode="wait">
@@ -236,6 +263,8 @@ export function CommuteMiniGame({
           )}
         </div>
       )}
-    </motion.section>
+    </div>
+  </div>
+</motion.section>
   );
 }
