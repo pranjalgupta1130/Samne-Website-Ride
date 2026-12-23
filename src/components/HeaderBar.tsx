@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import type { Lang } from "@/lib/i18n";
+import { SamneLogo } from "@/components/SamneLogo";
 
 const LANG_OPTIONS: Array<{ code: Lang; label: string }> = [
   { code: "en", label: "EN" },
@@ -25,14 +25,7 @@ export function HeaderBar({ lang, onChangeLang }: HeaderBarProps) {
           className="group flex min-h-[44px] shrink-0 items-center rounded-lg border border-transparent bg-transparent py-1 pr-1 pl-0 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98] focus:outline-none"
           aria-label="Visit Samne website"
         >
-          <Image
-            src="/images/samne-logo.png"
-            alt="Samne"
-            width={108}
-            height={22}
-            preload
-            className="h-5 w-auto object-contain object-left mix-blend-lighten transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110 min-[390px]:h-[22px]"
-          />
+          <SamneLogo className="transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110" />
         </a>
 
         <div
