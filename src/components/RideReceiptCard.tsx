@@ -52,6 +52,9 @@ export function RideReceiptCard({
         typeof navigator !== "undefined" &&
         typeof navigator.share === "function"
       ) {
+        const shareUrl = "https://mumbai.samne.in/ride";
+        const shareText = `I got ${score}/${totalQuestions} on the Mumbaikar Quiz!\n\nThink you know Mumbai better than me? 🤔\n\nTake the quiz: ${shareUrl}`;
+
         const canShareFile =
           typeof navigator.canShare === "function" &&
           navigator.canShare({ files: [file] });
@@ -59,7 +62,7 @@ export function RideReceiptCard({
         if (canShareFile) {
           await navigator.share({
             title: `${score}/${totalQuestions} — ${identity.title}`,
-            text: `${identity.title}: ${identity.tagline} (${score}/${totalQuestions}) samne.in/ride`,
+            text: shareText,
             files: [file],
           });
           setExportStatus(copy.sharedStatus);
@@ -68,7 +71,7 @@ export function RideReceiptCard({
 
         await navigator.share({
           title: `${score}/${totalQuestions} — ${identity.title}`,
-          text: `${identity.title}: ${identity.tagline} (${score}/${totalQuestions}) — https://samne.in/ride`,
+          text: shareText,
         });
         setExportStatus(copy.sharedStatus);
         return;
