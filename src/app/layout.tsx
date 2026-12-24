@@ -49,6 +49,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://open.spotify.com" />
+        <link rel="dns-prefetch" href="https://open.spotify.com" />
+      </head>
       <body className="min-h-screen bg-[#000000] text-[#FFFFFF] antialiased selection:bg-[#FCD144] selection:text-[#000000]">
         {children}
       </body>
