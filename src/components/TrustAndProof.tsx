@@ -15,7 +15,7 @@ export function TrustAndProof({ copy }: TrustAndProofProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-      className="mt-7 w-full pb-20"
+      className="mt-7 w-full pb-6"
     >
       {/* Clean Simplified Editorial Footer */}
       <footer className="border-t border-[#2A2A30] pt-6">

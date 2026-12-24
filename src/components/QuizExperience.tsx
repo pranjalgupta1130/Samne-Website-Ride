@@ -89,15 +89,10 @@ export function QuizExperience({ autoId, zone }: QuizExperienceProps) {
 
           <SpotifyThemeCard />
 
-          <MadeByNote copy={t.madeBy} isSharedPage />
+          <MadeByNote copy={t.madeBy} />
 
           {/* Brands / Captive Network & Media Kit */}
-          <BrandPitchSection
-            autoId={autoId}
-            zone={zone}
-            copy={t.brands}
-            eyebrowOverride={t.brands.quizEyebrow}
-          />
+          <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />
 
           {/* Clean Footer */}
           <TrustAndProof copy={t.proof} />

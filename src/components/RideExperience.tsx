@@ -113,7 +113,7 @@ export function RideExperience({
               totalQuestions={t.quiz.questions.length}
               identity={scoreIdentity}
               showRevealedMessage={showScratchCard}
-              shareUrl="https://mumbai.samne.in/ride"
+              shareUrl="https://mumbai.samne.in/quiz"
             />
           )}
 

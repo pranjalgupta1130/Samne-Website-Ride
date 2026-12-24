@@ -1,23 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, FileText } from "lucide-react";
+import { Check, FileText } from "lucide-react";
 import type { TranslationDict } from "@/lib/i18n";
 
 interface BrandPitchSectionProps {
   autoId: string | null;
   zone: string | null;
   copy: TranslationDict["brands"];
-  eyebrowOverride?: string;
 }
+
+const MEDIA_KIT_WHATSAPP_URL = `https://wa.me/917506698348?text=${encodeURIComponent(
+  "Hi Samne, send Media Kit and Pricing"
+)}`;
 
 export function BrandPitchSection({
   autoId,
   zone,
   copy,
-  eyebrowOverride,
 }: BrandPitchSectionProps) {
   const [showKitForm, setShowKitForm] = useState(false);
 
@@ -30,12 +31,6 @@ export function BrandPitchSection({
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  const defaultWhatsappMessage =
-    "Hi there, I’m interested in exploring a campaign with Samne. My company is [_ _ _], and I’d love to understand whether the format could be a good fit for our brand. Could you share more details?";
-  const chatWhatsappUrl = `https://wa.me/917506698348?text=${encodeURIComponent(
-    defaultWhatsappMessage
-  )}`;
 
   const handleMediaKitSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,6 +92,15 @@ export function BrandPitchSection({
         setEmail("");
         setDesignation("");
         setNotes("");
+
+        const popup = window.open(
+          MEDIA_KIT_WHATSAPP_URL,
+          "_blank",
+          "noopener,noreferrer"
+        );
+        if (!popup) {
+          window.location.href = MEDIA_KIT_WHATSAPP_URL;
+        }
       }
     } catch {
       setSubmitError(copy.networkError);
@@ -114,31 +118,8 @@ export function BrandPitchSection({
       transition={{ type: "spring", stiffness: 380, damping: 30 }}
       className="mt-8 w-full border-t-2 border-[#FCD144] bg-[#151518] px-4 py-5"
     >
-      {/* 1. What You Just Scanned Showcase (Right After Quiz) */}
+      {/* Put Your Brand Heading + Request Media Kit Form */}
       <div>
-        <p className="font-mono text-xs font-medium text-[#FCD144]">
-          {eyebrowOverride ?? copy.scannedEyebrow}
-        </p>
-        <h2 className="mt-1.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#F5F4F0]">
-          {copy.scannedHeading}
-        </h2>
-        <p className="mt-2 text-sm text-[#A1A1AA]">{copy.scannedSubcopy}</p>
-
-        <div className="mt-4 overflow-hidden rounded-xl border border-[#2A2A30] bg-[#0D0D0F]">
-          <div className="relative aspect-square w-full bg-[#0D0D0F]">
-            <Image
-              src="/images/samne-cabin-night.jpg"
-              alt="Illuminated in-cabin Samne display inside a Mumbai auto-rickshaw"
-              fill
-              sizes="(max-width: 430px) 92vw, 400px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Put Your Brand Heading + Request Media Kit Form */}
-      <div className="mt-7 border-t border-[#2A2A30] pt-6">
         <h3 className="font-display text-xl leading-snug font-bold tracking-[-0.02em] text-[#F4F4F5]">
           {copy.heading}
         </h3>
@@ -278,22 +259,6 @@ export function BrandPitchSection({
             )}
           </AnimatePresence>
         </div>
-      </div>
-
-      {/* 3. Callout Prompt Card (At the End Above the Footer) */}
-      <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#2A2A30] bg-[#0D0D0F] p-4">
-        <p className="text-xs leading-relaxed font-medium text-[#F5F4F0]">
-          {copy.chatPrompt}
-        </p>
-        <a
-          href={chatWhatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#FCD144] text-[#0D0D0F] transition-[transform,background-color] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-95"
-        >
-          <ArrowRight className="h-4 w-4" strokeWidth={2.25} />
-        </a>
       </div>
     </motion.section>
   );

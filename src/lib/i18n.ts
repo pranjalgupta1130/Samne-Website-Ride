@@ -83,11 +83,10 @@ export interface TranslationDict {
     chatPrompt: string;
   };
   madeBy: {
-    metaLeft: string;
-    metaRight: string;
     heading: string;
-    sharedHeading: string;
-    body: string;
+    line1: string;
+    line2: string;
+    /** `{email}` marks where the contact email link goes. */
     ask: string;
   };
   proof: {
@@ -245,12 +244,12 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         "Curious what this could do for your brand? We'd love to show you. Let's chat!",
     },
     madeBy: {
-      metaLeft: "FARE STUB // SAMNE HQ",
-      metaRight: "MUMBAI • AUTO RICKSHAWS",
       heading: "Who put this in your auto?",
-      sharedHeading: "Who put this in Mumbai's auto rickshaws?",
-      body: "We're a small Mumbai team trying to make auto rides a little more interesting than another boring ad.",
-      ask: "How did we do? Tell us at {email}",
+      line1:
+        "We're Samne, a small team in Mumbai that spends an unhealthy amount of time thinking about how to make auto rides a little more interesting.",
+      line2:
+        "We thought your ride deserved better than another boring ad. So we decided to try something different.",
+      ask: "Hope you had a little fun. How did we do? Write to us at {email}.",
     },
     proof: {
       location: "Mumbai, Maharashtra",
@@ -406,12 +405,12 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         "जानना चाहते हैं कि यह आपके ब्रांड के लिए क्या कर सकता है? आइए बात करें!",
     },
     madeBy: {
-      metaLeft: "फेयर स्टब // SAMNE HQ",
-      metaRight: "मुंबई • ऑटो रिक्शा",
       heading: "यह आपके ऑटो में किसने लगाया?",
-      sharedHeading: "यह मुंबई के ऑटो रिक्शा में किसने लगाया?",
-      body: "हम मुंबई की एक छोटी सी टीम हैं जो एक और बोरिंग विज्ञापन के बजाय आपके सफर को थोड़ा और मज़ेदार बनाने की कोशिश कर रही है।",
-      ask: "कैसा लगा? हमें {email} पर बताइए।",
+      line1:
+        "हम Samne हैं, मुंबई की एक छोटी सी टीम, जो ऑटो के सफर को थोड़ा और मज़ेदार बनाने के तरीकों पर ज़रूरत से ज़्यादा समय लगाती है।",
+      line2:
+        "हमें लगा कि आपका सफर एक और बोरिंग विज्ञापन से कुछ बेहतर का हकदार है। इसलिए हमने कुछ अलग करने की कोशिश की।",
+      ask: "उम्मीद है आपको मज़ा आया। कैसा लगा? हमें {email} पर लिखें।",
     },
     proof: {
       location: "मुंबई, महाराष्ट्र",
@@ -567,12 +566,12 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
         "हे तुमच्या ब्रँडसाठी काय करू शकते हे जाणून घ्यायचे आहे का? चला बोलूया!",
     },
     madeBy: {
-      metaLeft: "फेअर स्टब // SAMNE HQ",
-      metaRight: "मुंबई • रिक्षा",
       heading: "हे तुमच्या रिक्षात कोणी लावलं?",
-      sharedHeading: "हे मुंबईच्या रिक्षांमध्ये कोणी लावलं?",
-      body: "आम्ही मुंबईतली एक छोटीशी टीम आहोत—आणखी एका कंटाळवाण्या जाहिरातीपेक्षा तुमचा प्रवास थोडा मजेदार करण्याचा हा प्रयत्न.",
-      ask: "कसं वाटलं? आम्हाला {email} वर कळवा.",
+      line1:
+        "आम्ही Samne, मुंबईतली एक छोटीशी टीम. रिक्षाचा प्रवास थोडा मजेदार कसा करता येईल यावर आम्ही गरजेपेक्षा जास्त वेळ विचार करत असतो.",
+      line2:
+        "तुमच्या प्रवासाला आणखी एका कंटाळवाण्या जाहिरातीपेक्षा काहीतरी चांगलं मिळायला हवं असं आम्हाला वाटलं. म्हणून आम्ही काहीतरी वेगळं करून पाहिलं.",
+      ask: "तुम्हाला थोडी मजा आली असेल अशी आशा आहे. कसं वाटलं? आम्हाला {email} वर लिहा.",
     },
     proof: {
       location: "मुंबई, महाराष्ट्र",

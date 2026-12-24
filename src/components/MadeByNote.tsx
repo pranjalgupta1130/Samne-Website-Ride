@@ -1,60 +1,44 @@
 "use client";
 
 import { useId } from "react";
-import { ArrowUpRight } from "lucide-react";
 import type { TranslationDict } from "@/lib/i18n";
 
 const CONTACT_EMAIL = "dillan@samne.in";
 
 interface MadeByNoteProps {
   copy: TranslationDict["madeBy"];
-  /** "/quiz" is where shared links land, so those visitors may not be in an auto. */
-  isSharedPage?: boolean;
 }
 
 /** Paper permit closing note with an inline circular red SAMNE ink stamp. */
-export function MadeByNote({ copy, isSharedPage = false }: MadeByNoteProps) {
+export function MadeByNote({ copy }: MadeByNoteProps) {
   const uid = useId().replace(/:/g, "");
   const topArcId = `samne-stamp-top-${uid}`;
   const bottomArcId = `samne-stamp-bottom-${uid}`;
   const grainMaskId = `samne-stamp-grain-${uid}`;
 
   const [beforeEmail, afterEmail] = copy.ask.split("{email}");
-  const promptText = `${beforeEmail ?? ""}${afterEmail ?? ""}`
-    .replace(/\s+/g, " ")
-    .trim();
 
   return (
-    <section
-      aria-label={isSharedPage ? copy.sharedHeading : copy.heading}
-      className="mt-6 w-full"
-    >
+    <section aria-label={copy.heading} className="mt-6 w-full">
       <div className="rounded-xl bg-[#0D0D0F] p-1">
         <div className="flex flex-col items-start justify-between gap-4 rounded-[10px] bg-[#FAF8F3] px-4 py-4 text-[#111114] min-[390px]:flex-row min-[390px]:items-center">
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[10px] font-semibold tracking-wider text-[#991B1B] uppercase">
-              PERMIT // VERIFIED IN-CABIN
-            </p>
-
-            <h2 className="mt-1 font-display text-lg leading-snug font-bold tracking-[-0.015em] text-[#111114]">
-              {isSharedPage ? copy.sharedHeading : copy.heading}
+            <h2 className="font-display text-[22px] leading-tight font-bold tracking-[-0.02em] text-[#111114] sm:text-2xl">
+              {copy.heading}
             </h2>
-
-            <p className="mt-1.5 text-xs leading-relaxed text-[#4B4840]">
-              {copy.body}
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs">
-              {promptText && (
-                <span className="text-[11px] text-[#4B4840]">{promptText}</span>
-              )}
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex min-h-[32px] items-center gap-0.5 font-semibold text-[#111114] underline decoration-[#B91C1B]/55 underline-offset-4 transition-colors duration-150 hover:text-[#B91C1B] hover:decoration-[#B91C1B]"
-              >
-                <span>{CONTACT_EMAIL}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.25} />
-              </a>
+            <div className="mt-2 space-y-2 text-xs leading-relaxed text-[#27272A]">
+              <p className="font-medium text-[#111114]">{copy.line1}</p>
+              <p>{copy.line2}</p>
+              <p>
+                {beforeEmail}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-mono font-semibold text-[#111114] underline decoration-[#B91C1B]/60 underline-offset-4 transition-colors duration-150 hover:text-[#B91C1B] hover:decoration-[#B91C1B]"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+                {afterEmail}
+              </p>
             </div>
           </div>
 
