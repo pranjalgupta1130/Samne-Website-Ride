@@ -25,7 +25,7 @@ export function RideReceiptCard({
   totalQuestions,
   identity,
   showRevealedMessage = true,
-  shareUrl = "https://mumbai.samne.in/ride",
+  shareUrl = "https://mumbai.samne.in/quiz",
 }: RideReceiptCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);

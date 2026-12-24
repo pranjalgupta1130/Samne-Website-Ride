@@ -11,6 +11,7 @@ import {
   getScoreIdentity,
 } from "@/components/CommuteMiniGame";
 import { RideReceiptCard } from "@/components/RideReceiptCard";
+import { SpotifyThemeCard } from "@/components/SpotifyThemeCard";
 import { BrandPitchSection } from "@/components/BrandPitchSection";
 import { TrustAndProof } from "@/components/TrustAndProof";
 
@@ -113,6 +114,8 @@ export function RideExperience({
               showRevealedMessage={showScratchCard}
             />
           )}
+
+          <SpotifyThemeCard />
 
           {/* Brands / Captive Network & Media Kit */}
           <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />

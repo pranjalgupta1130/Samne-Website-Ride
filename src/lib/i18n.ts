@@ -139,7 +139,7 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     quiz: {
       badge: "MUMBAIKAR CHECK",
       title: "Are you a true Mumbaikar?",
-      subtitle: "Take a 60 sec Quiz",
+      subtitle: "Take a 30 sec Quiz",
       startBtn: "Start Quiz",
       questionPrefix: "Question",
       locked: "Locked",
@@ -290,7 +290,7 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     quiz: {
       badge: "मुंबईकर टेस्ट",
       title: "क्या आप सच्चे मुंबईकर हैं?",
-      subtitle: "60 सेकंड का क्विज़ खेलें",
+      subtitle: "30 सेकंड का क्विज़ खेलें",
       startBtn: "क्विज़ शुरू करें",
       questionPrefix: "सवाल",
       locked: "लॉक",
@@ -442,7 +442,7 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
     quiz: {
       badge: "मुंबईकर परीक्षा",
       title: "तुम्ही खरे मुंबईकर आहात का?",
-      subtitle: "60 सेकंदांचा क्विझ खेळा",
+      subtitle: "30 सेकंदांचा क्विझ खेळा",
       startBtn: "क्विझ सुरू करा",
       questionPrefix: "प्रश्न",
       locked: "लॉक",
