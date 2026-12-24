@@ -25,7 +25,7 @@ export function HeaderBar({ lang, onChangeLang }: HeaderBarProps) {
           className="group flex min-h-[44px] shrink-0 items-center rounded-lg border border-transparent bg-transparent py-1 pr-1 pl-0 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:border-[#FCD144]/50 hover:shadow-[0_0_12px_rgba(252,209,68,0.2)] active:scale-[0.98] focus:outline-none"
           aria-label="Visit Samne website"
         >
-          <SamneLogo className="transition-[transform,filter] duration-150 ease-out group-hover:scale-[1.03] group-hover:brightness-110" />
+          <SamneLogo className="transition-transform duration-150 ease-out group-hover:scale-[1.03]" />
         </a>
 
         <div
