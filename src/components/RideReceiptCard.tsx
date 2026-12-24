@@ -9,11 +9,12 @@ import type { LocalizedMessage, ScoreIdentity, TranslationDict } from "@/lib/i18
 interface RideReceiptCardProps {
   copy: TranslationDict["scoreCard"];
   istTimestamp: string;
-  message: LocalizedMessage;
+  message?: LocalizedMessage;
   score: number;
   totalQuestions: number;
   identity: ScoreIdentity;
   showRevealedMessage?: boolean;
+  shareUrl?: string;
 }
 
 export function RideReceiptCard({
@@ -24,6 +25,7 @@ export function RideReceiptCard({
   totalQuestions,
   identity,
   showRevealedMessage = true,
+  shareUrl = "https://mumbai.samne.in/ride",
 }: RideReceiptCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -52,7 +54,6 @@ export function RideReceiptCard({
         typeof navigator !== "undefined" &&
         typeof navigator.share === "function"
       ) {
-        const shareUrl = "https://mumbai.samne.in/ride";
         const shareText = `I got ${score}/${totalQuestions} on the Mumbaikar Quiz!\n\nThink you know Mumbai better than me? 🤔\n\nTake the quiz: ${shareUrl}`;
 
         const canShareFile =
@@ -139,7 +140,7 @@ export function RideReceiptCard({
             </div>
           </div>
 
-          {showRevealedMessage && (
+          {showRevealedMessage && message && (
             <div className="mt-3 border-b border-dashed border-[#D6D0C4] pb-3">
               <p className="font-mono text-[10px] font-semibold tracking-wider text-[#6B675E] uppercase">
                 {copy.revealedMsgLabel}
