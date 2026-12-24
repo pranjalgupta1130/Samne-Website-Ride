@@ -10,12 +10,14 @@ interface BrandPitchSectionProps {
   autoId: string | null;
   zone: string | null;
   copy: TranslationDict["brands"];
+  eyebrowOverride?: string;
 }
 
 export function BrandPitchSection({
   autoId,
   zone,
   copy,
+  eyebrowOverride,
 }: BrandPitchSectionProps) {
   const [showKitForm, setShowKitForm] = useState(false);
 
@@ -115,7 +117,7 @@ export function BrandPitchSection({
       {/* 1. What You Just Scanned Showcase (Right After Quiz) */}
       <div>
         <p className="font-mono text-xs font-medium text-[#FCD144]">
-          {copy.scannedEyebrow}
+          {eyebrowOverride ?? copy.scannedEyebrow}
         </p>
         <h2 className="mt-1.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-[#F5F4F0]">
           {copy.scannedHeading}

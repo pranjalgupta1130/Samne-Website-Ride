@@ -12,6 +12,7 @@ import {
 } from "@/components/CommuteMiniGame";
 import { RideReceiptCard } from "@/components/RideReceiptCard";
 import { SpotifyThemeCard } from "@/components/SpotifyThemeCard";
+import { MadeByNote } from "@/components/MadeByNote";
 import { BrandPitchSection } from "@/components/BrandPitchSection";
 import { TrustAndProof } from "@/components/TrustAndProof";
 
@@ -112,10 +113,13 @@ export function RideExperience({
               totalQuestions={t.quiz.questions.length}
               identity={scoreIdentity}
               showRevealedMessage={showScratchCard}
+              shareUrl="https://mumbai.samne.in/ride"
             />
           )}
 
           <SpotifyThemeCard />
+
+          <MadeByNote copy={t.madeBy} />
 
           {/* Brands / Captive Network & Media Kit */}
           <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />

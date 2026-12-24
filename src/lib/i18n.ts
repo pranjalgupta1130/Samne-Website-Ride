@@ -77,9 +77,18 @@ export interface TranslationDict {
     retryError: string;
     networkError: string;
     scannedEyebrow: string;
+    quizEyebrow: string;
     scannedHeading: string;
     scannedSubcopy: string;
     chatPrompt: string;
+  };
+  madeBy: {
+    metaLeft: string;
+    metaRight: string;
+    heading: string;
+    sharedHeading: string;
+    body: string;
+    ask: string;
   };
   proof: {
     location: string;
@@ -229,10 +238,19 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       retryError: "Could not send your request right now. Please try again.",
       networkError: "Network error. Please try WhatsApp or retry.",
       scannedEyebrow: "What you just scanned",
+      quizEyebrow: "Samne Presents",
       scannedHeading: "Mumbai's most captive attention network.",
       scannedSubcopy: "Samne puts your brand inside every rickshaw ride.",
       chatPrompt:
         "Curious what this could do for your brand? We'd love to show you. Let's chat!",
+    },
+    madeBy: {
+      metaLeft: "FARE STUB // SAMNE HQ",
+      metaRight: "MUMBAI • AUTO RICKSHAWS",
+      heading: "Who put this in your auto?",
+      sharedHeading: "Who put this in Mumbai's auto rickshaws?",
+      body: "We're a small Mumbai team trying to make auto rides a little more interesting than another boring ad.",
+      ask: "How did we do? Tell us at {email}",
     },
     proof: {
       location: "Mumbai, Maharashtra",
@@ -381,10 +399,19 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       retryError: "अभी अनुरोध भेजा नहीं जा सका। कृपया पुनः प्रयास करें।",
       networkError: "नेटवर्क त्रुटि। कृपया WhatsApp करें या पुनः प्रयास करें।",
       scannedEyebrow: "आपने अभी जो स्कैन किया",
+      quizEyebrow: "Samne प्रस्तुत",
       scannedHeading: "मुंबई का सबसे ध्यान केंद्रित नेटवर्क।",
       scannedSubcopy: "Samne आपके ब्रांड को हर रिक्शा सफर के अंदर पहुंचाता है।",
       chatPrompt:
         "जानना चाहते हैं कि यह आपके ब्रांड के लिए क्या कर सकता है? आइए बात करें!",
+    },
+    madeBy: {
+      metaLeft: "फेयर स्टब // SAMNE HQ",
+      metaRight: "मुंबई • ऑटो रिक्शा",
+      heading: "यह आपके ऑटो में किसने लगाया?",
+      sharedHeading: "यह मुंबई के ऑटो रिक्शा में किसने लगाया?",
+      body: "हम मुंबई की एक छोटी सी टीम हैं जो एक और बोरिंग विज्ञापन के बजाय आपके सफर को थोड़ा और मज़ेदार बनाने की कोशिश कर रही है।",
+      ask: "कैसा लगा? हमें {email} पर बताइए।",
     },
     proof: {
       location: "मुंबई, महाराष्ट्र",
@@ -533,10 +560,19 @@ export const TRANSLATIONS: Record<Lang, TranslationDict> = {
       retryError: "सध्या विनंती पाठवता आली नाही. कृपया पुन्हा प्रयत्न करा.",
       networkError: "नेटवर्क त्रुटी. कृपया WhatsApp करा किंवा पुन्हा प्रयत्न करा.",
       scannedEyebrow: "तुम्ही आत्ता जे स्कॅन केले",
+      quizEyebrow: "Samne प्रस्तुत",
       scannedHeading: "मुंबईतील सर्वात लक्षवेधी जाहिरात नेटवर्क.",
       scannedSubcopy: "Samne तुमचा ब्रँड प्रत्येक रिक्षा प्रवासात पोहोचवते.",
       chatPrompt:
         "हे तुमच्या ब्रँडसाठी काय करू शकते हे जाणून घ्यायचे आहे का? चला बोलूया!",
+    },
+    madeBy: {
+      metaLeft: "फेअर स्टब // SAMNE HQ",
+      metaRight: "मुंबई • रिक्षा",
+      heading: "हे तुमच्या रिक्षात कोणी लावलं?",
+      sharedHeading: "हे मुंबईच्या रिक्षांमध्ये कोणी लावलं?",
+      body: "आम्ही मुंबईतली एक छोटीशी टीम आहोत—आणखी एका कंटाळवाण्या जाहिरातीपेक्षा तुमचा प्रवास थोडा मजेदार करण्याचा हा प्रयत्न.",
+      ask: "कसं वाटलं? आम्हाला {email} वर कळवा.",
     },
     proof: {
       location: "मुंबई, महाराष्ट्र",

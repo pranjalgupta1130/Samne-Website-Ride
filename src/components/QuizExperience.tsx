@@ -11,6 +11,7 @@ import {
 } from "@/components/CommuteMiniGame";
 import { RideReceiptCard } from "@/components/RideReceiptCard";
 import { SpotifyThemeCard } from "@/components/SpotifyThemeCard";
+import { MadeByNote } from "@/components/MadeByNote";
 import { BrandPitchSection } from "@/components/BrandPitchSection";
 import { TrustAndProof } from "@/components/TrustAndProof";
 
@@ -88,8 +89,15 @@ export function QuizExperience({ autoId, zone }: QuizExperienceProps) {
 
           <SpotifyThemeCard />
 
+          <MadeByNote copy={t.madeBy} isSharedPage />
+
           {/* Brands / Captive Network & Media Kit */}
-          <BrandPitchSection autoId={autoId} zone={zone} copy={t.brands} />
+          <BrandPitchSection
+            autoId={autoId}
+            zone={zone}
+            copy={t.brands}
+            eyebrowOverride={t.brands.quizEyebrow}
+          />
 
           {/* Clean Footer */}
           <TrustAndProof copy={t.proof} />
