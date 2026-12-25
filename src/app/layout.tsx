@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import {
   Space_Grotesk,
   Plus_Jakarta_Sans,
@@ -28,6 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mumbai.samne.in"),
   title: "Samne Ride • Scan to Reveal Your Mumbai Auto Message",
   description:
     "Interactive passenger reveal & Mumbai commute pulse inside Samne's Bandra–Khar–Andheri illuminated auto-rickshaw displays.",
@@ -55,6 +57,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#000000] text-[#FFFFFF] antialiased selection:bg-[#FCD144] selection:text-[#000000]">
         {children}
+        <GoogleAnalytics gaId="G-29PRFPB91X" />
       </body>
     </html>
   );

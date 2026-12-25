@@ -1,5 +1,6 @@
 "use client";
 
+import { sendGAEvent } from "@next/third-parties/google";
 import { motion } from "motion/react";
 import type { TranslationDict } from "@/lib/i18n";
 import { SamneLogo } from "@/components/SamneLogo";
@@ -80,6 +81,7 @@ export function TrustAndProof({ copy }: TrustAndProofProps) {
           </span>
           <a
             href="mailto:info@samne.in"
+            onClick={() => sendGAEvent("event", "email_click", {})}
             className="w-fit text-[#D4D4D8] no-underline underline-offset-4 transition-colors duration-150 hover:text-[#FCD144] hover:underline md:justify-self-end md:text-right"
           >
             info@samne.in

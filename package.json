@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@next/third-parties": "^16.5.3",
     "canvas-confetti": "^1.9.4",
     "html-to-image": "^1.11.13",
     "lucide-react": "^1.87.0",

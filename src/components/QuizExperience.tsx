@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { MotionConfig } from "motion/react";
 import { TRANSLATIONS, type Lang } from "@/lib/i18n";
 import { formatIstTimestamp, logScanEvent } from "@/lib/telemetry";
@@ -103,6 +104,7 @@ export function QuizExperience({ autoId, zone }: QuizExperienceProps) {
           href={FLOATING_WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => sendGAEvent("event", "whatsapp_click", {})}
           aria-label="Chat with Samne on WhatsApp"
           className="fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] p-3 text-[#FFFFFF] shadow-lg shadow-black/30 transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-[#20BD5A] hover:shadow-xl hover:shadow-black/40 active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD144]"
         >

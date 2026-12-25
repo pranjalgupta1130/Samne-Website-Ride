@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { motion } from "motion/react";
 import { toPng } from "html-to-image";
 import { Download, Share2 } from "lucide-react";
@@ -33,6 +34,9 @@ export function RideReceiptCard({
 
   const exportImage = async (mode: "download" | "share") => {
     if (!cardRef.current || isExporting) return;
+    if (mode === "share") {
+      sendGAEvent("event", "quiz_share", {});
+    }
     setIsExporting(true);
     setExportStatus(null);
 

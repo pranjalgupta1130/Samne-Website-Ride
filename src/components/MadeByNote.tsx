@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import type { TranslationDict } from "@/lib/i18n";
 
 const CONTACT_EMAIL = "dillan@samne.in";
@@ -33,6 +34,7 @@ export function MadeByNote({ copy }: MadeByNoteProps) {
                 {beforeEmail}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
+                  onClick={() => sendGAEvent("event", "email_click", {})}
                   className="font-mono font-semibold text-[#111114] underline decoration-[#B91C1B]/60 underline-offset-4 transition-colors duration-150 hover:text-[#B91C1B] hover:decoration-[#B91C1B]"
                 >
                   {CONTACT_EMAIL}

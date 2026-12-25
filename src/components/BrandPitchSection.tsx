@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, FileText } from "lucide-react";
 import type { TranslationDict } from "@/lib/i18n";
@@ -127,7 +128,10 @@ export function BrandPitchSection({
         <div className="mt-4">
           <button
             type="button"
-            onClick={() => setShowKitForm((prev) => !prev)}
+            onClick={() => {
+              sendGAEvent("event", "media_kit_click", {});
+              setShowKitForm((prev) => !prev);
+            }}
             aria-expanded={showKitForm}
             className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FCD144] px-4 py-3 font-display text-sm font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#E2B82E] active:translate-y-0 active:scale-[0.98]"
           >

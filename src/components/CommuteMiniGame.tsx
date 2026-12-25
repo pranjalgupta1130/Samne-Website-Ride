@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import type { ScoreIdentity, TranslationDict } from "@/lib/i18n";
@@ -34,6 +35,7 @@ export function CommuteMiniGame({
 }: CommuteMiniGameProps) {
   const [hasStarted, setHasStarted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const hasSentCompleteRef = useRef(false);
 
   const totalQuestions = copy.questions.length;
   const answeredCount = copy.questions.filter(
@@ -57,6 +59,10 @@ export function CommuteMiniGame({
 
     const timer = window.setTimeout(() => {
       if (activeIndex >= totalQuestions - 1) {
+        if (!hasSentCompleteRef.current) {
+          hasSentCompleteRef.current = true;
+          sendGAEvent("event", "quiz_complete", { score });
+        }
         onComplete();
       } else {
         setActiveIndex((prev) => Math.min(totalQuestions - 1, prev + 1));
@@ -70,6 +76,7 @@ export function CommuteMiniGame({
     isCompleted,
     activeIndex,
     totalQuestions,
+    score,
     onComplete,
   ]);
 
@@ -132,7 +139,12 @@ export function CommuteMiniGame({
             <div className="pt-4 pb-1 text-center">
               <button
                 type="button"
-                onClick={() => setHasStarted(true)}
+                onClick={() => {
+                  if (!hasStarted) {
+                    sendGAEvent("event", "quiz_start", {});
+                  }
+                  setHasStarted(true);
+                }}
                 className="inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-[#FCD144] px-8 py-3.5 font-display text-base font-bold text-[#0D0D0F] transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:bg-[#FDE047] hover:shadow-[0_0_16px_rgba(252,209,68,0.28)] active:translate-y-0 active:scale-[0.98]"
               >
                 <span>{copy.startBtn}</span>
